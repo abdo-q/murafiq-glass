@@ -11,6 +11,7 @@
         </activity>
         <provider android:authorities="com.rafeeq.almuslim.audio" android:exported="true" android:name="com.rafeeq.almuslim.Adhan"/>
         <receiver android:exported="false" android:name="com.rafeeq.almuslim.Alarms"/>
+        <receiver android:exported="false" android:name="com.rafeeq.almuslim.Quiet"/>
         <receiver android:exported="false" android:name="com.rafeeq.almuslim.BootReceiver">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
@@ -31,6 +32,7 @@
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT"/>
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY"/>
     <uses-permission android:name="android.permission.VIBRATE"/>
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>

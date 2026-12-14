@@ -16,6 +16,10 @@
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v0
     if-nez v0, :app
+    const-string v0, "silence"
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    if-nez v0, :silence
     const-string v0, "pinWidget"
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v0
@@ -61,6 +65,12 @@
     move-result-object v2
     invoke-direct {v0, v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
     invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+    goto :yes
+
+    :silence
+    invoke-static {p0}, Lcom/rafeeq/almuslim/Quiet;->start(Landroid/content/Context;)Z
+    move-result v0
+    if-eqz v0, :no
     goto :yes
 
     :pin

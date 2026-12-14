@@ -4308,14 +4308,18 @@ function pzSheet(){const on=pzOn();
 let MUTE=0;
 const _sfx=sfx;sfx=function(k){if(Date.now()<MUTE)return;return _sfx(k)};
 function mqAsk(i){const d=document.createElement('div');d.className='dlg p2dlg';
- d.innerHTML=`<div role="alertdialog" aria-modal="true"><h3>هل أنت في المسجد؟</h3><p>حان وقت صلاة ${PN[i]}. إن كنت في المسجد نحسبها لك تلقائيًا ونكتم أصوات التطبيق قليلًا.</p><nav><button class="no">لا</button><button class="yes">نعم</button></nav></div>`;
+ d.innerHTML=`<div role="alertdialog" aria-modal="true"><h3>هل أنت في المسجد؟</h3><p>حان وقت صلاة ${PN[i]}. إن كنت في المسجد نحسبها لك تلقائيًا ونحوّل الهاتف إلى الصامت ٣٠ دقيقة.</p><nav><button class="no">لا</button><button class="yes">نعم</button></nav></div>`;
  $('app').append(d);
  d.onclick=e=>{const y=e.target.closest('.yes'),n=e.target.closest('.no');if(!y&&!n)return;d.remove();
-  if(y){const k=i>1?i-1:i;PR()[k]=1;save();sfx('done');MUTE=Date.now()+30*6e4;try{render(false)}catch(_){}}else sfx('tap')}}
+  if(y){const k=i>1?i-1:i;PR()[k]=1;save();sfx('done');MUTE=Date.now()+30*6e4;if(window.AndroidBridge){try{if(!JSON.parse(AndroidBridge.call('silence','{}')).ok)axToast('الوضع الصامت','اسمح للتطبيق بالوصول إلى «عدم الإزعاج»، ثم فعّل الصامت هذه المرة يدويًا')}catch(_){}}try{render(false)}catch(_){}}else sfx('tap')}}
 function mqCheck(){try{if(!S.onb||nx().mq===false||document.hidden||document.querySelector('.p2dlg'))return;
  const n=new Date(),t=times(dayOf(n));if(!S.mqa||S.mqa.d!==TD)S.mqa={d:TD,v:{}};
- for(const i of [0,2,3,4,5]){const T=+t[i];if(n>=T&&n-T<20*6e4){const k=i>1?i-1:i;if(PR()[k]||S.mqa.v[i])continue;S.mqa.v[i]=1;save();mqAsk(i);break}}}catch(e){}}
-setInterval(mqCheck,20000);setTimeout(mqCheck,4000);
+ for(const i of [0,2,3,4,5]){const T=+t[i];if(n>=T&&n-T<40*6e4){const k=i>1?i-1:i;if(PR()[k]||S.mqa.v[i])continue;S.mqa.v[i]=1;save();mqAsk(i);break}}}catch(e){}}
+setInterval(mqCheck,20000);
+const _bsm=buildSchedule;buildSchedule=function(){const l=_bsm();if(nx().mq===false||!CFG().on)return l;const now=Date.now(),day0=dayOf(new Date());
+ for(let off=0;off<7;off++){const d=new Date(day0);d.setDate(d.getDate()+off);const t=times(d),key=(+iso(d).replace(/-/g,''))%1000000;
+  [0,2,3,4,5].forEach((p,i)=>{const T=+t[p]+3*6e4;if(T>now)l.push({id:key*100+90+i,title:'هل أنت في المسجد؟',body:'اضغط ثم اختر «نعم» لتفعيل الصامت واحتساب صلاة '+PN[p],schedule:{at:new Date(T),allowWhileIdle:true},channelId:'pre'})})}
+ return l};setTimeout(mqCheck,4000);
 /* ---------- أزرار في صفحة الإعدادات ---------- */
 const _r3=render;
 render=function(a){_r3(a);try{p2set()}catch(e){}};
@@ -4340,13 +4344,12 @@ const ORDER=['المظهر','الوضع الليلي','الحركات','المؤ
 const btn=(k,t)=>`<button class="card glass a set" data-nx="${k}" style="margin-top:12px;width:100%"><span>${t}</span></button>`;
 const prev=pages.set;
 pages.set=function(){const h=prev.apply(this,arguments);if(!h.includes('v13card'))return h;
- const d=document.createElement('div');d.innerHTML=h+btn('pinWidget','إضافة الويدجت للشاشة الرئيسية')+btn('battery','السماح بالعمل في الخلفية');
+ const d=document.createElement('div');d.innerHTML=h+btn('pinWidget','إضافة الويدجت للشاشة الرئيسية')+(call('batteryState')?'':btn('battery','السماح بالعمل في الخلفية'));
  const c=[...d.children].filter(e=>e.classList.contains('card'));
  const rank=e=>{const t=(e.querySelector('.v13t,span,b')||e).textContent;const i=ORDER.findIndex(x=>t.includes(x));return i<0?99:i};
  const mark=document.createComment('');if(!c.length)return h;c[0].before(mark);
  c.map(e=>[rank(e),e]).sort((a,b)=>a[0]-b[0]).forEach(x=>mark.before(x[1]));return d.innerHTML};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-nx]');if(!b)return;
- if(b.dataset.nx==='battery'&&call('batteryState')){axToast('العمل في الخلفية','مسموح بالفعل. ستفتح صفحة التطبيق: في شاومي فعّل «التشغيل التلقائي»');setTimeout(()=>call('appSettings'),1800);return}
  if(!call(b.dataset.nx))axToast('تعذّر الطلب','هاتفك لا يدعم الإضافة من هنا، أضفها يدويًا من الشاشة الرئيسية')});
 })();</script>
 <style>
