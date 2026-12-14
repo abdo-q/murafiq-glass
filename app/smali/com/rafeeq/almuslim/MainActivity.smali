@@ -160,7 +160,6 @@
 
     invoke-virtual {v0, v1}, Landroid/webkit/WebView;->loadUrl(Ljava/lang/String;)V
 
-    invoke-static {p0}, Lcom/rafeeq/almuslim/AdhanService;->askBattery(Landroid/app/Activity;)V
 
     return-void
 .end method

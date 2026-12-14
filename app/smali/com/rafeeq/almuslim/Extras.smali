@@ -12,6 +12,10 @@
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v0
     if-nez v0, :state
+    const-string v0, "appSettings"
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    if-nez v0, :app
     const-string v0, "pinWidget"
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v0
@@ -34,6 +38,20 @@
     :battery
     new-instance v0, Landroid/content/Intent;
     const-string v1, "android.settings.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+    invoke-virtual {p0}, Landroid/app/Activity;->getPackageName()Ljava/lang/String;
+    move-result-object v2
+    const-string v3, "package:"
+    invoke-virtual {v3, v2}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v2
+    invoke-static {v2}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+    move-result-object v2
+    invoke-direct {v0, v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+    goto :yes
+
+    :app
+    new-instance v0, Landroid/content/Intent;
+    const-string v1, "android.settings.APPLICATION_DETAILS_SETTINGS"
     invoke-virtual {p0}, Landroid/app/Activity;->getPackageName()Ljava/lang/String;
     move-result-object v2
     const-string v3, "package:"

@@ -2227,7 +2227,7 @@ function axOnb(mode,keys){if($('axob'))return;const full=mode!=='perm';
   const show=n=>{cur=n;O.querySelectorAll('.axst').forEach(x=>{const i=+x.dataset.s;x.classList.toggle('on',i===n);x.classList.toggle('prev',i<n)});
     const sec=O.querySelector(`.axst[data-s="${n}"]`);if(sec.dataset.k)AXP[sec.dataset.k].st().then(s=>paint(sec,sec.dataset.k,s,true));
     if(n===1&&full)setTimeout(()=>$('axnm').focus(),500);pxAll(O)};
-  const skipKey=async k=>{const s=await AXP[k].st();if(s==='granted'||s==='unsupported')return true;if(k==='exact'&&(await AXP.notif.st())!=='granted')return true;return false};
+  const skipKey=async k=>{if(k==='batt'&&full&&window.AndroidBridge)return false;const s=await AXP[k].st();if(s==='granted'||s==='unsupported')return true;if(k==='exact'&&(await AXP.notif.st())!=='granted')return true;return false};
   const fin=()=>{if(full){S.onb=1;save()}
     NT.state().then(s=>{if(s==='granted'){CFG().on=true;const r=AU().rm;if(!r.last)r.last=Date.now();save()}ntSync()});
     sfx(full?'welcome':'granted');O.classList.add('out');
@@ -2255,7 +2255,8 @@ async function axPermCheck(){if(axChk||$('axob')||!(S.onb&&S.gender))return;axCh
    if(sn!=='granted'&&sn!=='unsupported')ks.push('notif');
    if(sl!=='granted'&&sl!=='unsupported')ks.push('loc');
    if(sn==='granted'&&NT.native&&(await AXP.exact.st())==='prompt')ks.push('exact');
-   if(ks.length)axOnb('perm',ks)}catch(e){}finally{axChk=0}}
+   if(AXP.batt&&(await AXP.batt.st())==='prompt')ks.push('batt');
+    if(ks.length)axOnb('perm',ks)}catch(e){}finally{axChk=0}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){axHid=Date.now();return}const O=$('axob');if(O){O._re&&O._re();return}if(S.onb&&S.gender&&Date.now()-axHid>3e5)axPermCheck()});
 
 /* ---------- تغيّر اليوم / العودة من الخلفية أو بعد إغلاق الجهاز ---------- */
@@ -4345,6 +4346,7 @@ pages.set=function(){const h=prev.apply(this,arguments);if(!h.includes('v13card'
  const mark=document.createComment('');if(!c.length)return h;c[0].before(mark);
  c.map(e=>[rank(e),e]).sort((a,b)=>a[0]-b[0]).forEach(x=>mark.before(x[1]));return d.innerHTML};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-nx]');if(!b)return;
+ if(b.dataset.nx==='battery'&&call('batteryState')){axToast('العمل في الخلفية','مسموح بالفعل. ستفتح صفحة التطبيق: في شاومي فعّل «التشغيل التلقائي»');setTimeout(()=>call('appSettings'),1800);return}
  if(!call(b.dataset.nx))axToast('تعذّر الطلب','هاتفك لا يدعم الإضافة من هنا، أضفها يدويًا من الشاشة الرئيسية')});
 })();</script>
 <style>
