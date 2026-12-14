@@ -7,7 +7,7 @@ This repository is the full, editable project: change anything, run one command,
 هذا المشروع كامل وقابل للتعديل: عدّل أي شيء، شغّل أمر واحد، يطلع لك APK جاهز للتثبيت.
 
 - Package / الحزمة: `com.rafeeq.almuslim`
-- Version / الإصدار: 2.3.0 (code 18) · minSdk 26 · targetSdk 34
+- Version / الإصدار: 2.3.1 (code 19) · minSdk 26 · targetSdk 34
 
 ## Build / البناء
 
@@ -44,8 +44,6 @@ Output / الناتج: `dist/murafiq-glass.apk` (signed and zip-aligned, ready t
 app/                       <- the whole app (Apktool project)
   assets/
     index.html             <- main UI / الواجهة الرئيسية
-    bridge.js              <- JS <-> Android bridge glue
-    asr/*.js               <- prayer logic: qibla, calendar, learning, alignment…
     audio/{adhan,fajr,ayat}/*.mp3   <- adhan sounds / أصوات الأذان (replace or add files)
   res/                     <- icons, widget layout (layout/widget_prayer.xml), widget info
   AndroidManifest.xml      <- permissions, services, receivers, widget
