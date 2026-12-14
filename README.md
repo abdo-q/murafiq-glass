@@ -7,7 +7,7 @@ This repository is the full, editable project: change anything, run one command,
 هذا المشروع كامل وقابل للتعديل: عدّل أي شيء، شغّل أمر واحد، يطلع لك APK جاهز للتثبيت.
 
 - Package / الحزمة: `com.rafeeq.almuslim`
-- Version / الإصدار: 2.2.2 (code 15) · minSdk 26 · targetSdk 34
+- Version / الإصدار: 2.2.3 (code 16) · minSdk 26 · targetSdk 34
 
 ## Build / البناء
 
@@ -30,6 +30,12 @@ Output / الناتج: `dist/murafiq-glass.apk` (signed and zip-aligned, ready t
   KS_PASS=yourpassword ./build.sh      # optional: KS_ALIAS, KEY_PASS
   ```
 - ⚠️ Android only updates an installed app when the new APK is signed with the **same key**. A build signed with your key differs from the original release, so uninstall the old one first (app data is lost) or keep using your key from now on. Never commit `keystore/` (it is in `.gitignore`).
+
+## Home-screen widget / الويدجت
+
+- Layout: `app/res/layout/widget_prayer.xml` · glass background: `app/res/drawable/widget_glass.xml` · flip animations: `app/res/anim/wg_in.xml`, `wg_out.xml`.
+- Data flow: the web UI calls `AndroidBridge.call('widget', json)` -> `WidgetData.smali` stores it -> `PrayerWidgetProvider.fill` writes the streak / today's prayers / best streak into the flipper.
+- الويدجت زجاجي بأرقام متحركة: الستريك، صلوات اليوم، أفضل سلسلة.
 
 ## Project layout / هيكل المشروع
 
