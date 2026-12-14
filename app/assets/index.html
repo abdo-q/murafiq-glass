@@ -3336,7 +3336,7 @@ function applyTheme(){
  const h=document.documentElement,th=S.th||'g';
  h.classList.toggle('mono',th!=='g');h.classList.toggle('md',th==='d');h.classList.toggle('ml',th==='l');
  if(th!=='g')h.classList.remove('night');
- const fz=(S.fz||100)/100;h.style.setProperty('--fz',fz);h.style.setProperty('--fzt',Math.min(fz,1.12));
+ const dk=Math.max(.8,Math.min(1.35,Math.min(innerWidth,innerHeight*.62)/390)),fz=(S.fz||100)/100*dk;h.style.setProperty('--fz',fz);h.style.setProperty('--fzt',Math.min(fz,1.12));
  document.body.classList.toggle('noanim',!S.anim);
  try{dirty=1}catch(e){}
 }
@@ -3347,6 +3347,7 @@ function setTheme(t){
  S.th=t;save();applyTheme();try{sync()}catch(e){}
 }
 applyTheme();
+addEventListener('resize',applyTheme);
 
 /* ---------- تعديل المهام ---------- */
 const _tr=taskRow;
@@ -4346,5 +4347,12 @@ pages.set=function(){const h=prev.apply(this,arguments);if(!h.includes('v13card'
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-nx]');if(!b)return;
  if(!call(b.dataset.nx))axToast('تعذّر الطلب','هاتفك لا يدعم الإضافة من هنا، أضفها يدويًا من الشاشة الرئيسية')});
 })();</script>
+<style>
+html.droid body #app{max-width:none!important;width:100%!important;height:100%!important;border-radius:0!important;box-shadow:none!important}
+html.droid :is(#sb,#isl,#hi){display:none!important}
+@media(min-width:600px){html.droid .screen{padding-top:24px}html.droid .tabbar{bottom:14px}}
+#app .axst{zoom:var(--fz,1)}
+</style>
+<script>if(window.AndroidBridge){document.documentElement.classList.add('droid');dispatchEvent(new Event('resize'))}</script>
 </body>
 </html>
