@@ -637,8 +637,16 @@ html.mono #app canvas.wat{background:#f2f2f2!important;border-radius:50%!importa
 .sheet .sub bdi,.sheet .sub{unicode-bidi:plaintext}
 </style>
 <style id="edge">
-#app .screen .mq.mq,#app .screen .axbar-edge,#app .screen.screen .pg-edge{margin-inline:calc(50% - 50vw)!important;border-radius:0!important}
-#app.pg-set .screen .card.set,#app.pg-set .screen .v13card{margin-inline:calc(50% - 50vw)!important;width:100vw!important;box-sizing:border-box;border-radius:0!important}
+#screen .hero{flex-wrap:wrap;justify-content:center;text-align:center}#screen .hero>*{max-width:100%}
+#app .screen .ax-st.ax-st{margin-inline:calc(50% - 50vw / var(--fz,1))!important;width:calc(100vw / var(--fz,1))!important;box-sizing:border-box;border-radius:0!important}
+#screen,#sheet{overflow-x:hidden;overflow-wrap:break-word}
+#screen .card:has(canvas){flex-wrap:wrap;justify-content:center}
+#screen .card:has(canvas)>*{white-space:nowrap}
+#screen .st span,#screen .st small{font-size:12px;white-space:nowrap}
+#screen .screen,#screen .st b{font-variant-numeric:tabular-nums}
+html.mono #app canvas.ax-fl.ax-fl{filter:none!important}
+#app .screen .mq.mq,#app .screen .axbar-edge,#app .screen.screen .pg-edge{margin-inline:calc(50% - 50vw / var(--fz,1))!important;border-radius:0!important}
+#app.pg-set .screen .card.set,#app.pg-set .screen .v13card{margin-inline:calc(50% - 50vw / var(--fz,1))!important;width:calc(100vw / var(--fz,1))!important;box-sizing:border-box;border-radius:0!important}
 #app .mq{-webkit-mask-image:none!important;mask-image:none!important}
 html.night.night:root #app .add{background:linear-gradient(145deg,#3f9b63,#1f5a37)!important}
 </style>
@@ -790,7 +798,7 @@ function render(anim){const s=$('screen'),A=$('app');s.innerHTML=pages[tab]();A.
  {const pl=$('tabs').querySelector('.pill');if(PK!==null&&PK!==k&&S.anim){pl.style.setProperty('--i',PK);void pl.offsetWidth;pl.style.setProperty('--i',k);pl.classList.add('gl')}PK=k}
  if(tab==='set')$('tabs').querySelector('.pill').style.opacity=0;
  document.body.classList.toggle('noanim',!S.anim);prep()}
-function go(t){sfx('tab');tab=t;edit=false;render(true)}
+function go(t){try{if(AZ.auto||AZ.playing){AZ.auto=false;azStop()}}catch(e){}sfx('tab');tab=t;edit=false;render(true)}
 
 function openSheet(h){sfx('open');$('sheet').innerHTML='<div class="grab"></div>'+h;$('ov').classList.add('on');requestAnimationFrame(()=>$('sheet').classList.add('open'))}
 function closeSheet(){if($('sheet').classList.contains('open')&&performance.now()-LS>260)sfx('close');$('sheet').classList.remove('open');$('ov').classList.remove('on')}
@@ -4191,7 +4199,7 @@ function reader(){const c=CATS.find(x=>x.id===AZ.cat),n=c.items.length,it=c.item
 function doneView(){const c=CATS.find(x=>x.id===AZ.cat);return `<div class="azw az2">${bgSvg()}<div class="azrh">${leafBtn('list')}<b>${c.t}</b><span style="width:62px"></span></div><div class="azok"><i><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-.18em"><path d="M5 12l5 5L19 7"/></svg></i><h2>تقبّل الله منك</h2><p>أتممت ${c.t}</p><button class="azdl" data-az="list">رجوع للأذكار</button><button class="azrow" data-az="again">إعادة من البداية</button></div></div>`}
 pages.azkar=function(){const h=AZ.v==='read'?reader():AZ.v==='done'?doneView():home();AZ.dir=0;return h};
 function azToast(m){try{axToast('الأذكار',m)}catch(e){alert(m)}}
-function azOpen(id,i){const c=CATS.find(x=>x.id===id);if(!c)return;AZ.cat=id;const a=az();if(i==null){i=c.items.findIndex((_,j)=>!a.done[key(id,j)]);if(i<0)i=0}AZ.i=+i;AZ.dir=1;AZ.v='read';azStop();render(false)}
+function azOpen(id,i){const c=CATS.find(x=>x.id===id);if(!c)return;AZ.cat=id;const a=az();if(i==null){i=c.items.findIndex((_,j)=>!a.done[key(id,j)]);if(i<0)i=0}AZ.i=+i;AZ.dir=1;AZ.v='read';AZ.auto=false;azStop();render(false)}
 /* الصوت */
 let AUD=null;
 function azStop(){AZ.playing=false;try{AUD&&AUD.pause()}catch(e){}AUD=null;const v=$('azv');if(v)v.innerHTML=sv('spk')}
@@ -4207,22 +4215,23 @@ async function azPlay(){const c=CATS.find(x=>x.id===AZ.cat),it=c.items[AZ.i];azS
  if(!ok&&AZ.playing&&it.a)ok=await playSeq([lUrl(it.a)]);
   if(!ok&&AZ.playing&&it.u)ok=await playSeq([it.u]);
  if(!ok&&AZ.playing)azToast('تعذّر تشغيل التسجيل، تأكد من اتصال الإنترنت');
- AZ.playing=false;const v2=$('azv');if(v2)v2.innerHTML=sv('spk')}
+ AZ.playing=false;const v2=$('azv');if(v2)v2.innerHTML=sv('spk');
+ if(AZ.auto&&ok&&tab==='azkar'&&AZ.v==='read')step(1);else AZ.auto=false}
 async function azDl(btn){const ids=[...new Set(CATS.flatMap(c=>c.items.flatMap(i=>i.q||[])))],r=az().rd;let n=0;try{const c=await caches.open('azk1');for(const id of ids){const u=aUrl(id,r);if(!(await c.match(u))){const rs=await fetch(u);if(!rs.ok)throw new Error('http');await c.put(u,rs)}n++;btn.textContent='جارٍ التنزيل '+AR(n)+' / '+AR(ids.length)}btn.textContent='تم التنزيل — يعمل بدون إنترنت'}catch(e){btn.textContent='تعذّر التنزيل ('+AR(n)+' / '+AR(ids.length)+') — أعد المحاولة'}}
 async function dlCount(){try{const c=await caches.open('azk1'),ks=await c.keys(),r=az().rd;return ks.filter(k=>k.url.includes('/'+r+'/')).length}catch(e){return 0}}
 function sheetCfg(){const a=az();openSheet(`<div class="azsh"><h3>إعدادات الأذكار</h3><button class="azrd" data-az="appset"><span>إعدادات التطبيق</span><span>‹</span></button><b>القارئ (لأذكار القرآن)</b>${RDS.map(r=>`<button class="azrd ${a.rd===r[0]?'on':''}" data-az="rd" data-id="${r[0]}"><span>${r[1]}</span><span>${a.rd===r[0]?'✓':''}</span></button>`).join('')}<button class="azdl" id="azdl" data-az="dl">تنزيل تلاوات الآيات على الجهاز</button><p style="color:var(--sub);font-size:13px">التلاوة بصوت القارئ المختار للآيات، وباقي الأذكار بتسجيلات مضمّنة، وأقسام حصن المسلم صوتها يحتاج إنترنت.</p></div>`);dlCount().then(n=>{const b=$('azdl');if(b&&n)b.textContent='تم تنزيل '+AR(n)+' ملف لهذا القارئ — تحديث'})}
-function step(d){const c=CATS.find(x=>x.id===AZ.cat);const n=AZ.i+d;if(n<0)return;if(n>=c.items.length){AZ.v='done';azStop();sfx('done');render(true);return}AZ.dir=d;AZ.i=n;azStop();render(false)}
+function step(d){const c=CATS.find(x=>x.id===AZ.cat);const n=AZ.i+d;if(n<0)return;if(n>=c.items.length){AZ.v='done';azStop();sfx('done');render(true);return}AZ.dir=d;AZ.i=n;azStop();render(false);if(AZ.auto)azPlay()}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-az]');if(!b)return;if(!(tab==='azkar'||b.dataset.az==='open'||b.closest('#sheet')))return;
  e.stopPropagation();e.preventDefault();const k=b.dataset.az,a=az();
  if(k==='open'){if(tab!=='azkar'){AZ.v='home';AZ.q='';AZ.f='all';if(!b.dataset.id){tab='azkar';render(true);sfx('tab');return}}
    if(b.dataset.id){tab='azkar';azOpen(b.dataset.id,b.dataset.i);sfx('tab')}else{tab='azkar';render(true)}return}
- if(k==='home'){azStop();if(AZ.v!=='home'){AZ.v='home'}else{go('tasks');return}render(true);return}
- if(k==='list'){azStop();AZ.v='home';render(true);return}
+ if(k==='home'){AZ.auto=false;azStop();if(AZ.v!=='home'){AZ.v='home'}else{go('tasks');return}render(true);return}
+ if(k==='list'){AZ.auto=false;azStop();AZ.v='home';render(true);return}
  if(k==='chip'){AZ.f=b.dataset.id;AZ.q='';render(false);return}
  if(k==='cfg'){sheetCfg();return}
  if(k==='rd'){a.rd=b.dataset.id;save();sfx('tab');sheetCfg();return}
  if(k==='dl'){azDl(b);return}
- if(k==='voice'){AZ.playing?azStop():azPlay();return}
+ if(k==='voice'){if(AZ.playing){AZ.auto=false;azStop()}else{AZ.auto=true;azPlay()}return}
  if(k==='again'){const c=CATS.find(x=>x.id===AZ.cat);c.items.forEach((_,j)=>{delete a.cnt[key(c.id,j)];delete a.done[key(c.id,j)]});save();azOpen(c.id,0);return}
   if(k==='appset'){closeSheet();SX=true;go('set');return}
   if(k==='prev'){step(-1);return}if(k==='next'){step(1);return}
