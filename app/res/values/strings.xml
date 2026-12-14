@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">مرافق المسلم</string>
+    <string name="title_activity_main">مرافق المسلم</string>
+    <string name="package_name">com.rafeeq.almuslim</string>
+    <string name="custom_url_scheme">com.rafeeq.almuslim</string>
+    <string name="lock_channel_name">قفل التطبيقات وقت الصلاة</string>
+    <string name="lock_notif_title">قفل الصلاة مفعّل</string>
+    <string name="lock_notif_text">ستُقفل التطبيقات المختارة وقت الصلاة</string>
+    <string name="accessibility_service_description">يعرف التطبيق المفتوح ليقفل التطبيقات التي اخترتها وقت الصلاة. لا يقرأ محتوى الشاشة.</string>
+</resources>

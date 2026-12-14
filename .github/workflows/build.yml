@@ -1,0 +1,23 @@
+name: Build APK
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - name: Build + sign (debug key)
+        run: ./build.sh
+      - name: Publish rolling release "latest"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest dist/murafiq-glass.apk --title "Murafiq Glass (latest build)" --notes "Automatic build of the latest commit on main. Direct link: https://github.com/${{ github.repository }}/releases/latest/download/murafiq-glass.apk" --target "${{ github.sha }}"

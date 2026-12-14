@@ -1,0 +1,128 @@
+Manifest-Version: 1.0
+
+Name: AndroidManifest.xml
+SHA-256-Digest: NZqSkeNkvosNaHEwXgRDEb8m+JirPzNy7FsRes48C9w=
+
+Name: assets/asr/align.js
+SHA-256-Digest: JR7q9b2fR54hBMzJM8RCuirqZJgaTJ0HM+N60EVXSN8=
+
+Name: assets/asr/bgcal.js
+SHA-256-Digest: rEbT/aDhlRvnrg1a8F7UEq3jFOkDFNS0EN6l+4jS46A=
+
+Name: assets/asr/learn.js
+SHA-256-Digest: TOUmyyMiczCzWVAXgCH0/idZZUPX6wE59dp9BvulIFE=
+
+Name: assets/asr/qibla.js
+SHA-256-Digest: wGMm2XXMRXfmKqJSbTISzb50tUDFJJGh+t7flGULEI4=
+
+Name: assets/asr/v13.js
+SHA-256-Digest: SaW9uxE2N43O23d3pT9Ep09sm2SOkzemhc+dus/QoyI=
+
+Name: assets/audio/adhan/ayah.mp3
+SHA-256-Digest: 53EHNlM2r1aqc9CHOySAfEZXkgaXFgWcPsaeXwtf/Mk=
+
+Name: assets/audio/adhan/hussary.mp3
+SHA-256-Digest: mL01Zk6M2EuISxlxadiwGUjqK55w6PZSrCgUhl1LwOQ=
+
+Name: assets/audio/adhan/madani.mp3
+SHA-256-Digest: YZYFuYU2Jk9hQ9C51NJyXPIO6FqCfkwDjcbkJYMnKVg=
+
+Name: assets/audio/adhan/makki.mp3
+SHA-256-Digest: uBbKAtRFZHpt2dm1GeIlX01qNZeViQf2qcurI33NW2c=
+
+Name: assets/audio/adhan/minshawi.mp3
+SHA-256-Digest: lbSPAT+p9hGSLMntq8V2c0/H4M8PzgzPhsU5YLl1Izo=
+
+Name: assets/audio/adhan/mustafa.mp3
+SHA-256-Digest: 12nxgIPLBcKiYYPQqEldTs129g2k/HATqnH/MT2mmZI=
+
+Name: assets/audio/ayat/033056.mp3
+SHA-256-Digest: 53EHNlM2r1aqc9CHOySAfEZXkgaXFgWcPsaeXwtf/Mk=
+
+Name: assets/audio/fajr/cairo.mp3
+SHA-256-Digest: c0Fa60tpmZGhxY7bIP8SaSK9YDlSuKxwXOnHRWEsi14=
+
+Name: assets/audio/fajr/madani.mp3
+SHA-256-Digest: DfQz2Qk4ixGk/lVvj3Z4bMI0n8q1tJt9FN8Elu1PPy8=
+
+Name: assets/audio/fajr/makki.mp3
+SHA-256-Digest: 2mikgQCDTKpXfu5UT9NnOA0adElMPy/CPiw+Oytnqew=
+
+Name: assets/audio/fajr/mishary.mp3
+SHA-256-Digest: I652Qku4pDmPwO3eEeaz0P9cqAvLHiBuaR+YkXmjcEU=
+
+Name: assets/bridge.js
+SHA-256-Digest: /Wn4hRurFrOyY6CIGg9v/54ztppCfpbXPd3GYc1zeAU=
+
+Name: assets/index.html
+SHA-256-Digest: NvX+MW9UXyB8Q4GjXc2noBljhXLg80hLeHrocq9QHdM=
+
+Name: classes.dex
+SHA-256-Digest: 4VEAbKJCiwcZXI3/nNn0uqrFRhuEg8DeRsMVqQujcC0=
+
+Name: classes2.dex
+SHA-256-Digest: BvVoAY0TatyDl2qd/4uyLm97UougeL+YHsch3agDXNA=
+
+Name: classes3.dex
+SHA-256-Digest: 8NrjwZzYeezKWwWCMIkHznFbICP5yKKHsOXfipxDRhg=
+
+Name: res/layout/widget_prayer.xml
+SHA-256-Digest: yLXIAAzSN8Dp45jl+zmlXE7TP65yqReWdD3urKRIC3Q=
+
+Name: res/mipmap-anydpi-v21/ic_launcher.xml
+SHA-256-Digest: 4gLq+LKyfTsie1W5v/SjWp3YzztJFbKfzgWjF37N8Ns=
+
+Name: res/mipmap-anydpi-v21/ic_launcher_round.xml
+SHA-256-Digest: 4gLq+LKyfTsie1W5v/SjWp3YzztJFbKfzgWjF37N8Ns=
+
+Name: res/mipmap-hdpi-v4/ic_launcher.png
+SHA-256-Digest: wNOmBGfSZgPZjQ7+PNnC1Mcn6fz6+prNd4+wUMK+Wjw=
+
+Name: res/mipmap-hdpi-v4/ic_launcher_foreground.png
+SHA-256-Digest: biSbU/UHq78H13npAxGZP4JcXNNQTyhcoaOCkq35Au8=
+
+Name: res/mipmap-hdpi-v4/ic_launcher_round.png
+SHA-256-Digest: q+nvhLOCMtGyKQwNNNDPFhK/ejjno8ZM6qY6FeGKDhc=
+
+Name: res/mipmap-mdpi-v4/ic_launcher.png
+SHA-256-Digest: p5/BSbP2VQclXK6gKDSRUYvmWglyLNrVMLzFgBJ7dfQ=
+
+Name: res/mipmap-mdpi-v4/ic_launcher_foreground.png
+SHA-256-Digest: 0G/VP9pMplFkFR4BgOh9fCm6ML3ZFakqa3oUhGpk+Zo=
+
+Name: res/mipmap-mdpi-v4/ic_launcher_round.png
+SHA-256-Digest: esqEoOeZlSQ0JzRXYAA9c6dJgZA0NuspYLPy3UCcfXM=
+
+Name: res/mipmap-xhdpi-v4/ic_launcher.png
+SHA-256-Digest: jTcEzlXhh29+k7CbooNSs4cF5EztkK83TrYzRxiuD4E=
+
+Name: res/mipmap-xhdpi-v4/ic_launcher_foreground.png
+SHA-256-Digest: vJLJct59EFSupS/HDd6pd+dfVVp0aZJUGNPcJwD1fdo=
+
+Name: res/mipmap-xhdpi-v4/ic_launcher_round.png
+SHA-256-Digest: NpBS8jZ1glJjG2XKgFWbGN7ctH1jbrIsrWtmyjiKp+k=
+
+Name: res/mipmap-xxhdpi-v4/ic_launcher.png
+SHA-256-Digest: MlkaJP0YEjT9VcRCNIsrBkd/qBf0Mwykb/h7j2HZFsY=
+
+Name: res/mipmap-xxhdpi-v4/ic_launcher_foreground.png
+SHA-256-Digest: spRykiKYbBfVlaly+0r2HTqA8SlYuPUruUMG07sFceo=
+
+Name: res/mipmap-xxhdpi-v4/ic_launcher_round.png
+SHA-256-Digest: Bhf69v7Awtqj3YioA9I/2UgEk2t4MHhLOfBPBMLpclM=
+
+Name: res/mipmap-xxxhdpi-v4/ic_launcher.png
+SHA-256-Digest: Y4gVSiohO5bnZyFxBbb9mZwrjX1cO42NX4JuYBXYQ58=
+
+Name: res/mipmap-xxxhdpi-v4/ic_launcher_foreground.png
+SHA-256-Digest: H+p2VAB/2JyV0pgJOysas/wA1IgDlWZLHsbe3COzXSQ=
+
+Name: res/mipmap-xxxhdpi-v4/ic_launcher_round.png
+SHA-256-Digest: YbaSyIMU5bM+qMW/nuFYODip4WTd5xmXmlmfl4ziMA0=
+
+Name: res/xml/prayer_widget_info.xml
+SHA-256-Digest: 7OWIiprwg2nrKPfpoKYdZRONHj/W0Qj8PSKXm+UJEHk=
+
+Name: resources.arsc
+SHA-256-Digest: gYkR2RCRmdEaY5K2TXIO58ioVHnBuiix4E9cIHwcHo8=
+

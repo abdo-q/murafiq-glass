@@ -1,0 +1,38 @@
+version: 2.10.0
+apkFileName: app.apk
+isFrameworkApk: false
+usesFramework:
+  ids:
+  - 1
+  tag: null
+sdkInfo:
+  minSdkVersion: 26
+  targetSdkVersion: 34
+packageInfo:
+  forcedPackageId: 127
+  renameManifestPackage: null
+versionInfo:
+  versionCode: 13
+  versionName: 2.2
+resourcesAreCompressed: false
+sharedLibrary: false
+sparseResources: false
+doNotCompress:
+- AndroidManifest.xml
+- classes.dex
+- classes2.dex
+- classes3.dex
+- resources.arsc
+- assets/bridge.js
+- assets/index.html
+- assets/asr/align.js
+- assets/asr/bgcal.js
+- assets/asr/learn.js
+- assets/asr/qibla.js
+- assets/asr/v13.js
+- mp3
+- res/layout/widget_prayer.xml
+- res/mipmap-anydpi/ic_launcher.xml
+- res/mipmap-anydpi/ic_launcher_round.xml
+- png
+- res/xml/prayer_widget_info.xml
