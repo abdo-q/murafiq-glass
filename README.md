@@ -7,7 +7,7 @@ This repository is the full, editable project: change anything, run one command,
 هذا المشروع كامل وقابل للتعديل: عدّل أي شيء، شغّل أمر واحد، يطلع لك APK جاهز للتثبيت.
 
 - Package / الحزمة: `com.rafeeq.almuslim`
-- Version / الإصدار: 2.2.3 (code 16) · minSdk 26 · targetSdk 34
+- Version / الإصدار: 2.2.4 (code 17) · minSdk 26 · targetSdk 34
 
 ## Build / البناء
 

@@ -316,7 +316,7 @@
 .end method
 
 .method static fill(Landroid/content/Context;Landroid/widget/RemoteViews;)V
-    .locals 9
+    .locals 12
 
     const-string v0, "alarms"
 
@@ -413,6 +413,51 @@
 
     invoke-virtual {p1, v6, v7}, Landroid/widget/RemoteViews;->setTextViewText(ILjava/lang/CharSequence;)V
 
+    const-string v4, "widget_flame"
+
+    const-string v5, "id"
+
+    invoke-virtual {v3, v4, v5, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v6
+
+    const-string v7, "t"
+
+    const-string v8, "fr"
+
+    invoke-virtual {v1, v7, v8}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v7
+
+    new-instance v8, Ljava/lang/StringBuilder;
+
+    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v4, "wg_flame_"
+
+    invoke-virtual {v8, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    invoke-virtual {v8, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v7
+
+    const-string v5, "drawable"
+
+    invoke-virtual {v3, v7, v5, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v7
+
+    if-eqz v7, :cond_nf
+
+    invoke-virtual {p1, v6, v7}, Landroid/widget/RemoteViews;->setImageViewResource(II)V
+
+    :cond_nf
     return-void
 .end method
 

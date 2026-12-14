@@ -7,6 +7,7 @@
     <public type="id" name="widget_num1" id="0x7f010004" />
     <public type="id" name="widget_num2" id="0x7f010005" />
     <public type="id" name="widget_num3" id="0x7f010006" />
+    <public type="id" name="widget_flame" id="0x7f010007" />
     <public type="mipmap" name="ic_launcher" id="0x7f020000" />
     <public type="mipmap" name="ic_launcher_foreground" id="0x7f020001" />
     <public type="mipmap" name="ic_launcher_round" id="0x7f020002" />

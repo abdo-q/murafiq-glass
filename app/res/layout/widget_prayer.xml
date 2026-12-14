@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/widget_root" android:background="@drawable/widget_glass" android:padding="14.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent"
   xmlns:android="http://schemas.android.com/apk/res/android">
-    <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:gravity="center" android:id="@id/widget_text1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="مرافق المسلم" />
-    <TextView android:textSize="13.0sp" android:textColor="#ffe8efe9" android:gravity="center" android:id="@id/widget_text2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="..." />
+    <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="#ff111111" android:gravity="center" android:id="@id/widget_text1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="مرافق المسلم" />
+    <TextView android:textSize="13.0sp" android:textColor="#ff4a4f55" android:gravity="center" android:id="@id/widget_text2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="..." />
     <ImageView android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginTop="8.0dip" android:layout_marginBottom="4.0dip" android:src="@drawable/widget_line" />
-    <ViewFlipper android:id="@id/widget_flip" android:layout_width="fill_parent" android:layout_height="46.0dip" android:autoStart="true" android:flipInterval="3200" android:inAnimation="@anim/wg_in" android:outAnimation="@anim/wg_out">
+    <ViewFlipper android:id="@id/widget_flip" android:layout_width="fill_parent" android:layout_height="50.0dip" android:autoStart="true" android:flipInterval="3200" android:inAnimation="@anim/wg_in" android:outAnimation="@anim/wg_out">
         <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="fill_parent">
-            <TextView android:textSize="24.0sp" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🔥" />
-            <TextView android:textSize="30.0sp" android:textStyle="bold" android:textColor="#ffffd27a" android:gravity="center" android:id="@id/widget_num1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8.0dip" android:layout_marginRight="8.0dip" android:text="٠" />
-            <TextView android:textSize="13.0sp" android:textColor="#ffe8efe9" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="يوم متتالية" />
+            <ImageView android:id="@id/widget_flame" android:layout_width="30.0dip" android:layout_height="34.0dip" android:scaleType="fitCenter" android:src="@drawable/wg_flame_fr" />
+            <TextView android:textSize="30.0sp" android:textStyle="bold" android:textColor="#ff111111" android:gravity="center" android:id="@id/widget_num1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10.0dip" android:layout_marginRight="10.0dip" android:text="٠" />
+            <TextView android:textSize="13.0sp" android:textColor="#ff4a4f55" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="يوم متتالية" />
         </LinearLayout>
         <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="fill_parent">
-            <TextView android:textSize="24.0sp" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="✅" />
-            <TextView android:textSize="30.0sp" android:textStyle="bold" android:textColor="#ff9bf0c0" android:gravity="center" android:id="@id/widget_num2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8.0dip" android:layout_marginRight="8.0dip" android:text="٠" />
-            <TextView android:textSize="13.0sp" android:textColor="#ffe8efe9" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="صلوات اليوم" />
+            <ImageView android:layout_width="30.0dip" android:layout_height="34.0dip" android:scaleType="fitCenter" android:src="@drawable/wg_ic_check" />
+            <TextView android:textSize="30.0sp" android:textStyle="bold" android:textColor="#ff111111" android:gravity="center" android:id="@id/widget_num2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10.0dip" android:layout_marginRight="10.0dip" android:text="٠" />
+            <TextView android:textSize="13.0sp" android:textColor="#ff4a4f55" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="صلوات اليوم" />
         </LinearLayout>
         <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="fill_parent">
-            <TextView android:textSize="24.0sp" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🏆" />
-            <TextView android:textSize="30.0sp" android:textStyle="bold" android:textColor="#ffffe9a8" android:gravity="center" android:id="@id/widget_num3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8.0dip" android:layout_marginRight="8.0dip" android:text="٠" />
-            <TextView android:textSize="13.0sp" android:textColor="#ffe8efe9" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="أفضل سلسلة" />
+            <ImageView android:layout_width="30.0dip" android:layout_height="34.0dip" android:scaleType="fitCenter" android:src="@drawable/wg_ic_trophy" />
+            <TextView android:textSize="30.0sp" android:textStyle="bold" android:textColor="#ff111111" android:gravity="center" android:id="@id/widget_num3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10.0dip" android:layout_marginRight="10.0dip" android:text="٠" />
+            <TextView android:textSize="13.0sp" android:textColor="#ff4a4f55" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="أفضل سلسلة" />
         </LinearLayout>
     </ViewFlipper>
 </LinearLayout>
