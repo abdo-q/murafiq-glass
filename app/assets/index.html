@@ -2059,7 +2059,6 @@ function axHideBar(){const b=$('axbar');if(b)b.remove()}
 function axPlay(list,o){o=o||{};if(axCur)axStop();axQ=list.slice();axCur={tag:o.tag||'',onend:o.onend,done:o.done,vol:o.vol==null?AU().vol:o.vol};if(o.bar)axBar(o.label||'');if(o.max)axTm=setTimeout(axStop,o.max);axNext()}
 function axNext(){const s=axQ.shift();if(!s){const c=axCur;axStop();c&&c.onend&&c.onend();return}AXA.dataset.fb='';AXA.src=s;AXA.volume=Math.max(0,Math.min(1,axCur.vol));const p=AXA.play();p&&p.catch(e=>{if(e&&e.name==='NotAllowedError'){axPend={list:[s,...axQ],cur:axCur};axToast('المس الشاشة مرة لتفعيل الصوت','سيبدأ التشغيل فورًا')}else axNext()})}
 function axStop(){clearTimeout(axTm);try{AXA.pause()}catch(e){}axQ=[];const c=axCur;axCur=null;axPend=null;axHideBar();c&&c.done&&c.done()}
-AXFB['audio/ayat/033056.mp3']='https://everyayah.com/data/Minshawy_Murattal_128kbps/033056.mp3';
 AXA.addEventListener('ended',()=>{if(axCur)axNext()});
 AXA.addEventListener('error',()=>{if(!axCur)return;const rel=AXA.getAttribute('src'),fb=AXFB[rel];if(fb&&AXA.dataset.fb!=='1'){AXA.dataset.fb='1';AXA.src=fb;AXA.play().catch(()=>axNext())}else axNext()});
 ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{if(axPend){const p=axPend;axPend=null;axCur=p.cur;axQ=p.list;axNext()}if(!axUn&&!axCur){axUn=1;try{AXA.muted=true;AXA.src=SIL;const r=AXA.play();r&&r.then(()=>{AXA.pause();AXA.muted=false}).catch(()=>{AXA.muted=false})}catch(e){AXA.muted=false}}},{passive:true}));
