@@ -2202,13 +2202,17 @@ const AXP={
  exact:{img:'phone',t:'السماح بالتنبيه الدقيق',p:'كي يصلك الأذان في لحظته بالضبط حتى لو كان التطبيق مغلقًا.',b:'فتح الإعدادات',w:'جارٍ الفتح…',m:'فعّل «المنبهات والتذكيرات» من الإعدادات ثم ارجع للتطبيق.',
   st:axExactState,
   ask:async()=>{await NT.exact();return axExactState()}}};
+const axB=n=>{try{return !!JSON.parse(AndroidBridge.call(n,'{}')).ok}catch(e){return false}};
+AXP.batt={img:'phone',t:'العمل في الخلفية',p:'استثنِ التطبيق من توفير البطارية حتى لا يتأخر الأذان والتذكير.',b:'السماح',w:'جارٍ الطلب…',m:'وافق على الطلب ثم ارجع للتطبيق.',
+ st:async()=>!window.AndroidBridge?'unsupported':axB('batteryState')?'granted':'prompt',
+ ask:async()=>{axB('battery');await new Promise(r=>setTimeout(r,2500));return AXP.batt.st()}};
 {const _l=locate;locate=async function(manual){if(!manual&&(await axLocState())!=='granted')return;return _l.apply(this,arguments)}}
 const axDots=(i,n)=>`<div class="axdots">${Array.from({length:n},(_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>`;
 const axPermSec=(k,i,tot)=>{const P=AXP[k];return `<section class="axst" data-s="${i}" data-k="${k}">${axDots(i,tot)}<img class="axbig ax-keep" src="${AXI[P.img]}" alt=""><h1>${P.t}</h1><p>${P.p}</p><button class="pxb pri" data-pa="1"><span>${P.b}</span></button><p class="pnote axmsg"></p><div class="axsp"></div><p class="pnote axnote">إن لم تفعّله سنذكّرك به عند كل دخول للتطبيق.</p><button class="axlink" data-o="skip">لاحقًا</button></section>`};
 
 /* ---------- ترحيب أول مرة: النوع ← الاسم ← (كل إذن في صفحة) ---------- */
 function axOnb(mode,keys){if($('axob'))return;const full=mode!=='perm';
-  const pk=keys||['notif','loc'].concat(NT.native?['exact']:[]),tot=(full?2:0)+pk.length;let h='';
+  const pk=keys||['notif','loc','batt'].concat(NT.native?['exact']:[]),tot=(full?2:0)+pk.length;let h='';
   if(full)h+=`<section class="axst" data-s="0">${axDots(0,tot)}<img class="axlg ax-keep" src="${LOGO_SRC}" alt=""><p>أهلًا بك في <b>مرافق المسلم</b>.<br>للبدء، اختر:</p>
    <div class="axch"><button class="pxb axc" data-g="m"><img class="ax-keep" src="${AXI.man}" alt=""><span>رجل</span></button><button class="pxb axc" data-g="f"><img class="ax-keep" src="${AXI.woman}" alt=""><span>امرأة</span></button></div></section>
   <section class="axst" data-s="1">${axDots(1,tot)}<img class="axbig ax-keep" id="axav" src="${AXI.man}" alt=""><h1 id="axh2">أهلًا بك</h1><p>اكتب اسمك لنناديك به.</p><input class="axin" id="axnm" maxlength="${NAME_MAX}" placeholder="اكتب اسمك (حتى ${axN(NAME_MAX)} حرفًا)" autocomplete="off" value="${esc(S.name||'')}"><button class="pxb pri" id="axok" disabled>تأكيد</button><button class="axlink" data-o="back">رجوع</button></section>`;
@@ -4328,5 +4332,19 @@ window.__p2={mqCheck,pzOn,mqAsk};
 })();
 </script>
 <script id="p3js">(()=>{let last='';const wgT=()=>{const o=[];for(let k=-1;k<30;k++){const d=dayOf(new Date());d.setDate(d.getDate()+k);o.push(times(d).map(x=>x.getTime()))}return o};const wg=()=>{try{if(!window.AndroidBridge||!S.onb||typeof axStreak!=='function')return;const I=axStreak(),m=JSON.stringify({s:axN(I.n),d:axN(I.cnt)+'/'+axN(5),b:axN(S.best||0),t:I.tier,p:wgT(),tz:LOC().tz||'',dd:new Date().toDateString()});if(m===last)return;last=m;AndroidBridge.call('widget',m)}catch(e){}};setInterval(wg,20000);setTimeout(wg,2500);document.addEventListener('visibilitychange',()=>{if(document.hidden){last='';wg()}});window.__p3={wg}})();</script>
+<script>(()=>{
+const call=n=>{try{return JSON.parse(AndroidBridge.call(n,'{}')).ok}catch(e){return false}};
+const ORDER=['المظهر','الوضع الليلي','الحركات','المؤثرات','مواقيت','الأذان','إشعار','نافذة','إيقاف','الويدجت','الخلفية','وضع الاستراحة'];
+const btn=(k,t)=>`<button class="card glass a set" data-nx="${k}" style="margin-top:12px;width:100%"><span>${t}</span></button>`;
+const prev=pages.set;
+pages.set=function(){const h=prev.apply(this,arguments);if(!h.includes('v13card'))return h;
+ const d=document.createElement('div');d.innerHTML=h+btn('pinWidget','إضافة الويدجت للشاشة الرئيسية')+btn('battery','السماح بالعمل في الخلفية');
+ const c=[...d.children].filter(e=>e.classList.contains('card'));
+ const rank=e=>{const t=(e.querySelector('.v13t,span,b')||e).textContent;const i=ORDER.findIndex(x=>t.includes(x));return i<0?99:i};
+ const mark=document.createComment('');if(!c.length)return h;c[0].before(mark);
+ c.map(e=>[rank(e),e]).sort((a,b)=>a[0]-b[0]).forEach(x=>mark.before(x[1]));return d.innerHTML};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-nx]');if(!b)return;
+ if(!call(b.dataset.nx))axToast('تعذّر الطلب','هاتفك لا يدعم الإضافة من هنا، أضفها يدويًا من الشاشة الرئيسية')});
+})();</script>
 </body>
 </html>

@@ -185,6 +185,12 @@
 
     .prologue
     iget-object v0, p0, Lcom/rafeeq/almuslim/Bridge;->a:Lcom/rafeeq/almuslim/MainActivity;
+    invoke-static {v0, p1}, Lcom/rafeeq/almuslim/Extras;->handle(Landroid/app/Activity;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
+    if-eqz v0, :skip_extras
+    return-object v0
+    :skip_extras
+    iget-object v0, p0, Lcom/rafeeq/almuslim/Bridge;->a:Lcom/rafeeq/almuslim/MainActivity;
 
     invoke-static {v0, p1, p2}, Lcom/rafeeq/almuslim/ModelPack;->handle(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
