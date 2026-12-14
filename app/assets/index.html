@@ -3887,12 +3887,6 @@ html.mono .chip.on{background:#000!important;color:#fff!important}
 .azchips button{padding:7px 16px;border-radius:20px;font-size:14px;font-weight:700;white-space:nowrap;background:var(--g);border:1px solid var(--bd)}
 .azchips button.on{background:var(--ink);color:#fff}
 .azg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.azt{display:flex;align-items:center;gap:10px;padding:16px 14px;text-align:start;border-radius:26px 38px 28px 40px/36px 26px 40px 28px;min-height:84px;position:relative;overflow:hidden}
-.azt:nth-child(even){border-radius:38px 26px 40px 28px/28px 40px 26px 36px}
-.azt b{font-size:16px;line-height:1.35;flex:1}
-.azt svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.azt small{display:block;font-size:11px;color:var(--sub);font-weight:600;margin-top:2px}
-.azt::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:var(--ink);opacity:.8;width:var(--p,0%);transition:width .5s;inset-inline-start:0;inset-inline-end:auto}
 .azres{margin-top:10px}.azres .row{cursor:pointer}
 /* القارئ */
 .azrh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
@@ -3920,6 +3914,69 @@ html.mono .chip.on{background:#000!important;color:#fff!important}
 .azrd{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;margin-top:8px;border-radius:18px;font-weight:700;width:100%;text-align:start}
 .azrd.on{background:var(--ink);color:#fff}
 .azdl{display:block;width:100%;padding:13px;margin-top:12px;border-radius:18px;font-weight:800;background:var(--ink);color:#fff}
+/* ===== p2: أشكال لوحة التصميم ===== */
+:root{--azf:rgba(255,255,255,.84);--azb:rgba(255,255,255,.5);--azl:rgba(0,0,0,.22)}
+html.night:not(.mono){--azf:rgba(255,255,255,.09);--azb:rgba(255,255,255,.05);--azl:rgba(255,255,255,.3)}
+.az2{position:relative;min-height:72vh;overflow:visible}
+.az2>*:not(.azbg){position:relative;z-index:1}
+.az2 .azbg{position:absolute;left:-20px;right:-20px;bottom:-40px;width:calc(100% + 40px);height:62%;z-index:0;pointer-events:none}
+.azbg .w1{fill:var(--ink);fill-opacity:.05}.azbg .w2{fill:var(--ink);fill-opacity:.08}
+.azf{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);overflow:visible;z-index:0;pointer-events:none}
+.azf .bk{fill:var(--azb);stroke:var(--azl);stroke-width:1;vector-effect:non-scaling-stroke}
+.azf .fr{fill:var(--azf);stroke:var(--ink);stroke-width:1.3;vector-effect:non-scaling-stroke}
+.azleaf{width:62px;height:44px;flex:none;position:relative}
+.azleaf svg{width:100%;height:100%;overflow:visible}
+.azleaf .bk{fill:var(--azb);stroke:none}.azleaf .fr{fill:var(--azf);stroke:var(--ink);stroke-width:1.3}.azleaf .ch{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.az2 .azh,.az2 .azrh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 10px}
+.az2 .azh h1{margin:0;font-size:34px}.az2 .azttl{display:flex;align-items:center;gap:8px}
+.az2 .azc.dk{background:var(--ink);border:0;box-shadow:none}.az2 .azc.dk svg{stroke:var(--azf)}
+.azsr2{display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:14px;background:var(--azf);border:1.5px solid var(--ink);margin:8px 2px 0;position:relative}
+.azsr2 input{flex:1;min-width:0;border:0;background:none;outline:0;font:inherit;font-size:16px;color:var(--ink)}
+.azsr2 svg{width:20px;height:20px;stroke:var(--sub);fill:none;stroke-width:2;stroke-linecap:round}
+.azsw{display:block;width:140px;height:22px;margin:-2px 0 4px 6px}
+.azsw path{fill:none;stroke-linecap:round}.azsw .a{stroke:var(--ink);stroke-width:3.5}.azsw .b{stroke:var(--ink);stroke-opacity:.35;stroke-width:2}
+.azd2{position:relative;margin:14px 6px 4px;padding:22px 18px;min-height:118px}
+.azdi{position:relative;z-index:1;display:flex;align-items:center;gap:10px}
+.azdt{flex:1}.azdt b{font-size:21px;display:block}.azdt small{color:var(--sub);font-size:13px}
+.azsg{width:76px;height:76px;flex:none}
+.azsg path{fill:none;stroke:var(--ink);stroke-opacity:.14;stroke-width:11}.azsg path.part{stroke-opacity:.5}.azsg path.full{stroke-opacity:1}
+.azsg text{font-size:13px;font-weight:800;fill:var(--ink);text-anchor:middle}
+.az2 .azring{width:94px;height:94px;flex:none}
+.az2 .azring circle{fill:none}.az2 .azring .o{stroke:var(--ink);stroke-opacity:.55;stroke-width:1}
+.az2 .azring .t{stroke:var(--ink);stroke-opacity:.12;stroke-width:14}.az2 .azring .p{stroke:var(--ink);stroke-width:14;stroke-linecap:round}
+.az2 .azring text{font-weight:800;font-size:20px;fill:var(--ink);text-anchor:middle}
+.az2 .azchips{display:flex;gap:8px;margin:16px 2px 12px;overflow-x:auto;scrollbar-width:none}
+.az2 .azchips button{padding:8px 18px;border-radius:22px;font-size:14px;font-weight:700;white-space:nowrap;background:var(--azf);border:1.5px solid var(--azl);color:var(--ink)}
+.az2 .azchips button.on{background:var(--ink);color:var(--azf);border-color:var(--ink)}
+.az2 .azg{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;padding:4px 6px}
+.azt{position:relative;min-height:92px;padding:16px 14px 18px;text-align:start;display:block;border-radius:0}
+.azti{position:relative;z-index:1;display:flex;align-items:center;gap:10px}
+.azti b{font-size:16px;line-height:1.35;flex:1}.azti small{display:block;font-size:11px;color:var(--sub);font-weight:600;margin-top:2px}
+.azti svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.azt::after{display:none}
+.azpg{position:absolute;z-index:1;left:16px;right:16px;bottom:9px;width:calc(100% - 32px);height:6px}
+.azpg path{fill:none;stroke-linecap:round;stroke-width:2}.azpg .b{stroke:var(--ink);stroke-opacity:.15}.azpg .f{stroke:var(--ink)}
+.azres2{display:flex;flex-direction:column;gap:8px}.azrow{text-align:start;padding:14px 16px;border-radius:16px;background:var(--azf);border:1px solid var(--azl)}
+.azrow b{display:block;font-size:15px}.azrow small{color:var(--sub)}
+.az2 .azrh b{flex:1;text-align:center;font-size:15px}
+.az2 .azwv{width:100%;height:34px;display:block;margin:4px 0 14px;overflow:visible}
+.azwv .b{stroke:var(--ink);stroke-opacity:.25;fill:none;stroke-width:2;stroke-linecap:round}.azwv .f{stroke:var(--ink);fill:none;stroke-width:2.6;stroke-linecap:round}
+.azwv circle{fill:var(--azf);stroke:var(--ink);stroke-opacity:.6;stroke-width:1.5}.azwv circle.d{fill:var(--ink);stroke-opacity:1}
+.azfr{position:relative;margin:10px 8px 0}
+.az2 .azcard{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0;position:relative;z-index:1;margin:0;padding:38px 26px;min-height:250px}
+.az2 .azpill{position:relative;z-index:2;margin:-12px auto 0;background:var(--azf);border:1.5px solid var(--azl);color:var(--ink)}
+.az2 .azs .wb{fill:var(--azf);stroke:var(--azl)}.az2 .azs .bd{fill:#111;stroke:none}.az2 .azs .in{stroke:rgba(0,0,0,.35);stroke-width:1.2}
+.az2 .azs .s1,.az2 .azs .s0{stroke:var(--ink);stroke-opacity:.35}
+.azbar2{position:sticky;bottom:6px;margin:16px 0 0;padding:26px 10px 12px}
+.azbi{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-around;gap:4px}
+.azib{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;width:58px;height:58px;justify-content:center;font-size:10.5px;font-weight:700;color:var(--sub)}
+.azib svg:not(.azbr){width:21px;height:21px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.azib.on svg:not(.azbr){fill:var(--ink)}
+.azbr{position:absolute;inset:0;width:100%;height:100%}.azbr path{fill:none;stroke:var(--ink);stroke-opacity:.45;stroke-width:1.4;stroke-linecap:round}
+.azcb{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--azf);border:1.5px solid var(--ink)}
+.azcb svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.azcb.big{box-shadow:0 0 0 5px var(--azb),0 0 0 6px var(--azl);background:var(--ink)}.azcb.big svg{stroke:var(--azf);fill:var(--azf)}
+.az2 .azcard{color:var(--ink)}
 </style><script id="p1js">const AZD=(()=>{
 const KUR="اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ";
 const IKH="قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ﴿٤﴾";
@@ -4023,34 +4080,50 @@ function prog(){const a=az();let d=0,t=0;DAILY.forEach(c=>c.items.forEach((_,i)=
 function catDone(c){const a=az();return c.items.filter((_,i)=>a.done[key(c.id,i)]).length}
 function azEntry(){const p=prog();return `<button class="card glass set a" style="--i:9;width:100%;margin-top:14px" data-az="open"><span style="display:flex;align-items:center;gap:12px"><span class="azc" style="width:44px;height:44px">${sv('book')}</span><span><b style="display:block;font-size:18px">الأذكار</b><small style="color:var(--sub)">صباح · مساء · نوم · بعد الصلاة · وأكثر · اليوم ${AR(p.p)}٪</small></span></span><i style="font-style:normal;font-size:24px;color:var(--red)">‹</i></button>`}
 const _pt2=pages.tasks;pages.tasks=function(){return _pt2()+azEntry()};
-function sealSvg(done,tot){const w=(R,a,n=10)=>{let d='';for(let k=0;k<=140;k++){const th=k/140*6.2832,r=R+a*Math.cos(n*th);d+=(k?'L':'M')+(75+r*Math.cos(th)).toFixed(1)+' '+(75+r*Math.sin(th)).toFixed(1)}return d+'Z'};
- return `<svg class="azs" id="azs" viewBox="0 0 150 150"><path class="s0" d="${w(70,2.500,10)}"/><path class="s1" d="${w(66,3,10)}"/><path class="bd" d="${w(56,5.500,10)}"/><circle class="in" cx="75" cy="75" r="38"/><text x="75" y="82" font-size="26" id="azn">${AR(done)}</text><text x="75" y="100" font-size="11" fill="#666" style="fill:#666">من ${AR(tot)}</text></svg>`}
-function waveSvg(n,idx,doneCnt){const W=340,H=28;let d='';for(let x=0;x<=W;x+=10)d+=(x?'L':'M')+x+' '+(H/2+Math.sin(x/34)*7).toFixed(1);
- const dots=n<=16?Array.from({length:n},(_,i)=>{const x=n===1?W/2:8+i*(W-16)/(n-1);return `<circle class="${i<=idx?'d':''}" cx="${x.toFixed(1)}" cy="${(H/2+Math.sin(x/34)*7).toFixed(1)}" r="${i===idx?5:3.200}"/>`}).join(''):'';
- return `<svg class="azwv" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path class="b" d="${d}"/><path class="f" pathLength="100" stroke-dasharray="${n>1?Math.round((idx)/(n-1)*100):100} 100" d="${d}"/>${dots}</svg>`}
-function tile(c){const n=c.items.length,d=catDone(c);return `<button class="azt glass a" data-az="open" data-id="${c.id}" style="--p:${d/n*100}%">${sv(IC2[c.id]||'book')}<b>${c.t}<small>${AR(n)} ذكر${c.d?' · '+AR(d)+' منجز':''}</small></b></button>`}
+Object.assign(I,{prev:'<path d="M18 5L9 12l9 7z"/><path d="M6 5v14"/>',next:'<path d="M6 5l9 7-9 7z"/><path d="M18 5v14"/>',vol:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>',bookm:'<path d="M6 4h12v16l-6-4-6 4z"/>'});
+/* ===== p2: أشكال الأذكار من لوحة التصميم (إطارات، أيقونات، خلفيات) ===== */
+const FR={
+ pill:['M5 9C28 3 52 12 95 6C91 34 97 66 94 93C70 99 40 88 6 95C10 66 3 34 5 9Z','M8 6C33 12 62 3 98 10C95 38 99 70 96 90C68 96 38 100 4 92C8 66 5 36 8 6Z'],
+ pill2:['M6 8C30 14 64 2 95 8C90 36 98 64 93 92C66 86 34 98 5 94C11 64 2 36 6 8Z','M3 10C34 4 66 14 97 6C92 38 97 68 95 95C64 100 34 90 7 96C9 66 3 40 3 10Z'],
+ tall:['M7 5C30 1 70 7 94 4C99 30 91 52 96 96C70 99 36 93 5 97C10 66 2 32 7 5Z','M4 9C32 6 66 11 97 8C93 36 100 62 93 99C66 96 34 100 8 95C12 62 2 36 4 9Z'],
+ sheet:['M0 12C18 3 34 17 54 9C74 1 90 14 100 7L100 88Q100 100 88 100L12 100Q0 100 0 88Z','M0 8C22 14 40 2 60 8C80 14 92 4 100 10L100 90Q100 100 90 100L10 100Q0 100 0 90Z']};
+const frame=k=>`<svg class="azf" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="bk" d="${FR[k][1]}"/><path class="fr" d="${FR[k][0]}"/></svg>`;
+const bgSvg=()=>`<svg class="azbg" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path class="w1" d="M0 190C60 150 120 210 200 175S340 140 400 170V300H0Z"/><path class="w2" d="M0 230C80 200 150 250 230 215S350 190 400 215V300H0Z"/><path d="M0 245C90 215 160 262 240 232S350 214 400 236" fill="none" stroke="var(--ink)" stroke-opacity=".22" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M0 120C70 90 90 150 170 120S300 80 400 110" fill="none" stroke="var(--ink)" stroke-opacity=".12" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>`;
+const leafBtn=(act,id)=>`<button class="azleaf" data-az="${act}" aria-label="رجوع"><svg viewBox="0 0 64 44"><path class="bk" d="M6 24C4 10 22 3 34 7C44 10 52 5 61 3C55 11 58 20 53 30C46 41 24 44 14 38C9 35 6 31 6 24Z"/><path class="fr" d="M4 22C4 8 22 2 34 6C44 9 50 4 58 2C52 10 54 18 50 28C44 40 24 44 14 38C8 34 4 30 4 22Z"/><path class="ch" d="M30 14l8 8-8 8"/></svg></button>`;
+const ring=(n,sym)=>`<svg class="azbr" viewBox="0 0 48 48"><path d="M24 3A21 21 0 0 1 45 24"/><path d="M24 45A21 21 0 0 1 3 24"/></svg>`;
+function sealSvg(done,tot){const w=(R,a,n=10)=>{let d='';for(let k=0;k<=160;k++){const th=k/160*6.2832,r=R+a*Math.cos(n*th);d+=(k?'L':'M')+(75+r*Math.cos(th)).toFixed(1)+' '+(75+r*Math.sin(th)).toFixed(1)}return d+'Z'};
+ return `<svg class="azs" id="azs" viewBox="0 0 150 150"><defs><radialGradient id="azgr" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9d9d9"/></radialGradient></defs><path class="s0" d="${w(72,2,10)}"/><path class="s0" d="${w(69,2.5,10)}"/><path class="s1" d="${w(66,3,10)}"/><path class="wb" d="${w(62,4,10)}"/><path class="bd" d="${w(54,5,10)}"/><circle class="in" cx="75" cy="75" r="39" fill="url(#azgr)"/><text x="75" y="82" font-size="26" id="azn">${AR(done)}</text><text x="75" y="100" font-size="11" style="fill:#666">من ${AR(tot)}</text></svg>`}
+function waveSvg(n,idx,doneCnt){const W=340,H=28,Y=x=>(H/2+Math.sin(x/34)*7).toFixed(1);let d='';for(let x=0;x<=W;x+=6)d+=(x?'L':'M')+x+' '+Y(x);
+ const pos=i=>n===1?W/2:8+i*(W-16)/(n-1);let df='';const xe=n>1?pos(idx):W;for(let x=0;x<=xe;x+=6)df+=(x?'L':'M')+x+' '+Y(x);
+ const dots=n<=16?Array.from({length:n},(_,i)=>{const x=pos(i);return `<circle class="${i<=idx?'d':''}" cx="${x.toFixed(1)}" cy="${Y(x)}" r="${i===idx?5.5:4}"/>`}).join(''):'';
+ return `<svg class="azwv" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path class="b" d="${d}"/><path class="f" d="${df}"/>${dots}</svg>`}
+function pg(p){return `<svg class="azpg" viewBox="0 0 100 8" preserveAspectRatio="none"><path class="b" d="M0 4Q12.5 0 25 4T50 4T75 4T100 4"/><path class="f" pathLength="100" stroke-dasharray="${Math.round(p)} 100" d="M0 4Q12.5 0 25 4T50 4T75 4T100 4"/></svg>`}
+function segArc(){const N=DAILY.length,a0=110,a1=250,gap=5,seg=(a1-a0-gap*(N-1))/N,R=34,P=a=>[(50+R*Math.cos(a*Math.PI/180)).toFixed(1),(50+R*Math.sin(a*Math.PI/180)).toFixed(1)];
+ return `<svg class="azsg" viewBox="0 0 100 100">`+DAILY.map((c,i)=>{const s=a0+i*(seg+gap),e=s+seg,[x1,y1]=P(s),[x2,y2]=P(e),f=catDone(c)/c.items.length;return `<path d="M${x1} ${y1}A${R} ${R} 0 0 1 ${x2} ${y2}" class="${f>=1?'full':f>0?'part':''}"/>`}).join('')+`<text x="50" y="56">${AR(DAILY.filter(c=>catDone(c)===c.items.length).length)}/${AR(DAILY.length)}</text></svg>`}
+function tile(c,i){const n=c.items.length,d=catDone(c),p=d/n*100;return `<button class="azt a" data-az="open" data-id="${c.id}">${frame(i%2?'pill2':'pill')}<span class="azti">${sv(IC2[c.id]||'book')}<b>${c.t}<small>${AR(n)} ذكر${c.d?' · '+AR(d)+' منجز':''}</small></b></span>${pg(p)}</button>`}
 function resRows(q){const out=[];CATS.forEach(c=>c.items.forEach((it,i)=>{if(strip(it.x).includes(strip(q))||strip(it.s||'').includes(strip(q)))out.push([c,i,it])}));
- return out.length?'<div class="card glass">'+out.slice(0,30).map(([c,i,it])=>`<div class="row" data-az="open" data-id="${c.id}" data-i="${i}"><div class="txt"><b>${esc(it.s||it.x.slice(0,40))}</b><small>${c.t}</small></div></div>`).join('')+'</div>':'<div class="empty">لا نتائج</div>'}
+ return out.length?'<div class="azres2">'+out.slice(0,30).map(([c,i,it])=>`<button class="azrow" data-az="open" data-id="${c.id}" data-i="${i}"><b>${esc(it.s||it.x.slice(0,40))}</b><small>${c.t}</small></button>`).join('')+'</div>':'<div class="empty">لا نتائج</div>'}
 function favList(){const a=az(),r=[];CATS.forEach(c=>c.items.forEach((it,i)=>{if(a.fav[key(c.id,i)])r.push([c,i,it])}));return r}
 function home(){const p=prog(),a=az();
  const chips=[['all','الكل'],['day','اليومية'],['more','المناسبات'],['fav','المفضلة']];
  let body;
  if(AZ.q)body=resRows(AZ.q);
- else if(AZ.f==='fav'){const f=favList();body=f.length?'<div class="card glass">'+f.map(([c,i,it])=>`<div class="row" data-az="open" data-id="${c.id}" data-i="${i}"><div class="txt"><b>${esc(it.s||it.x.slice(0,40))}</b><small>${c.t}</small></div></div>`).join('')+'</div>':'<div class="empty">اضغط القلب داخل أي ذكر ليظهر هنا</div>'}
+ else if(AZ.f==='fav'){const f=favList();body=f.length?'<div class="azres2">'+f.map(([c,i,it])=>`<button class="azrow" data-az="open" data-id="${c.id}" data-i="${i}"><b>${esc(it.s||it.x.slice(0,40))}</b><small>${c.t}</small></button>`).join('')+'</div>':'<div class="empty">اضغط القلب داخل أي ذكر ليظهر هنا</div>'}
  else body='<div class="azg">'+CATS.filter(c=>AZ.f==='all'||(AZ.f==='day'?c.d:!c.d)).map(tile).join('')+'</div>';
- const C=2*Math.PI*36;
- return `<div class="azw"><div class="azh"><button class="azc" data-az="home" aria-label="رجوع">${sv('back')}</button><span style="display:flex;align-items:center;gap:8px"><svg class="azsq" viewBox="0 0 64 14"><path d="M2 9C12 2 20 2 30 8S52 12 62 5"/></svg><h1>أذكار</h1></span><button class="azc" data-az="cfg" aria-label="إعدادات الأذكار">${sv('cog')}</button></div>
- <label class="azsr glass">${sv('srch')}<input id="azq" placeholder="ابحث في الأذكار" value="${esc(AZ.q)}"></label>
- <div class="azd glass a" style="--i:2"><svg class="azring" viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="36"/><circle class="p" cx="50" cy="50" r="36" transform="rotate(-90 50 50)" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-p.p/100)).toFixed(1)}"/><text x="50" y="55">${AR(p.p)}٪</text></svg><div><b>الورد اليومي</b><small>${AR(p.d)} من ${AR(p.t)} ذكر اليوم</small></div></div>
+ const C=2*Math.PI*34;
+ return `<div class="azw az2">${bgSvg()}<div class="azh">${leafBtn('home')}<span class="azttl"><svg class="azsq" viewBox="0 0 64 14"><path d="M2 9C12 2 20 2 30 8S52 12 62 5"/></svg><h1>أذكار</h1></span><button class="azc dk" data-az="cfg" aria-label="إعدادات الأذكار">${sv('cog')}</button></div>
+ <label class="azsr2">${sv('srch')}<input id="azq" placeholder="ابحث في الأذكار" value="${esc(AZ.q)}"></label>
+ <svg class="azsw" viewBox="0 0 120 20"><path d="M2 14C25 4 45 4 62 10S100 14 118 5" class="a"/><path d="M10 17C35 9 55 9 70 14S100 17 114 11" class="b"/></svg>
+ <div class="azd2 a" style="--i:2">${frame('pill')}<div class="azdi">${segArc()}<div class="azdt"><b>الورد اليومي</b><small>${AR(p.d)} من ${AR(p.t)} ذكر اليوم</small></div><svg class="azring" viewBox="0 0 100 100"><circle class="o" cx="50" cy="50" r="42"/><circle class="o" cx="50" cy="50" r="26"/><circle class="t" cx="50" cy="50" r="34"/><circle class="p" cx="50" cy="50" r="34" transform="rotate(-90 50 50)" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-p.p/100)).toFixed(1)}"/><text x="50" y="56">${AR(p.p)}٪</text></svg></div></div>
  <div class="azchips">${chips.map(c=>`<button class="${AZ.f===c[0]?'on':''}" data-az="chip" data-id="${c[0]}">${c[1]}</button>`).join('')}</div><div id="azbody">${body}</div></div>`}
 function reader(){const c=CATS.find(x=>x.id===AZ.cat),n=c.items.length,it=c.items[AZ.i],a=az(),k=key(c.id,AZ.i),tot=it.n,rem=a.cnt[k]!=null?a.cnt[k]:tot,done=tot-rem,fav=!!a.fav[k];
- const L=it.x.length,cls=L>420?'xs':L>200?'sm':'';
- return `<div class="azw"><div class="azrh"><button class="azc" data-az="${'list'}" aria-label="رجوع">${sv('back')}</button><b>${c.t} · ${AR(AZ.i+1)} من ${AR(n)}</b><button class="azc dk" data-az="voice" id="azv" aria-label="استماع" style="${(it.a||it.q)?'':'opacity:.35'}">${sv(AZ.playing?'wave':'spk')}</button></div>
+ const L=it.x.length,cls=L>420?'xs':L>200?'sm':'',cb=(act,ic,t,on)=>`<button class="azib ${on?'on':''}" data-az="${act}">${ring()}${sv(ic)}<span>${t}</span></button>`;
+ return `<div class="azw az2">${bgSvg()}<div class="azrh">${leafBtn('list')}<b>${c.t} · ${AR(AZ.i+1)} من ${AR(n)}</b><button class="azc dk" data-az="voice" id="azv" aria-label="استماع" style="${(it.a||it.q)?'':'opacity:.35'}">${sv('wave')}</button></div>
  ${waveSvg(n,AZ.i,0)}
- <div class="azcard glass ${cls}" id="azcard">${esc(it.x)}</div>
+ <div class="azfr">${frame('tall')}<div class="azcard ${cls}" id="azcard">${esc(it.x)}</div></div>
  <span class="azpill">${tot>1?'تُقال '+AR(tot)+' مرة':'تُقال مرة واحدة'}${it.s?' · '+esc(it.s):''}</span>
  <div class="azsl"><button id="aztap" data-az="tap" aria-label="عدّ">${sealSvg(done,tot)}</button></div>
- <div class="azbar glass"><button data-az="fadl">${sv('info')}فضل الذكر</button><button data-az="share">${sv('share')}مشاركة</button><button data-az="fav" class="${fav?'on':''}">${sv('heart')}مفضلة</button><button class="rd" data-az="prev" aria-label="السابق">${sv('back')}</button><button class="rd on" data-az="next" aria-label="التالي">${sv('fwd')}</button></div></div>`}
+ <div class="azbar2">${frame('sheet')}<div class="azbi">${cb('fadl','bookm','فضل الذكر')}${cb('share','share','مشاركة')}${cb('fav','heart','مفضلة',fav)}<button class="azcb" data-az="prev" aria-label="السابق">${sv('prev')}</button><button class="azcb big" data-az="next" aria-label="التالي">${sv('next')}</button></div></div></div>`}
 pages.azkar=function(){return AZ.v==='read'?reader():home()};
 function azToast(m){try{axToast('الأذكار',m)}catch(e){alert(m)}}
 function azOpen(id,i){const c=CATS.find(x=>x.id===id);if(!c)return;AZ.cat=id;const a=az();if(i==null){i=c.items.findIndex((_,j)=>!a.done[key(id,j)]);if(i<0)i=0}AZ.i=+i;AZ.v='read';azStop();render(false)}

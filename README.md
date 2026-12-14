@@ -85,7 +85,7 @@ https://github.com/abdo-q/murafiq-glass/releases/latest/download/murafiq-glass.a
 
 - Black/white themes redone as soft glass; Hijri calendar numbers fixed / الثيمان الأسود والأبيض زجاجيان وأرقام الهجري ظاهرة
 - Profile on top with a single «الإعدادات» button / الملف الشخصي بالأعلى وزر واحد للإعدادات
-- Full Azkar page (10 categories, search, favourites, share, reciter choice, offline download) / صفحة الأذكار الكاملة
+- Azkar page drawn with the design-sheet shapes: wavy frames, scalloped counter seal, segmented ring, wavy progress, wave backgrounds (10 categories, search, favourites, share, reciter choice, offline download) / صفحة الأذكار الكاملة
 - Notifications: salawat every 6 hours and virtuous days / إشعارات الصلاة على النبي والأيام الفاضلة
 - **No synthesized sounds**: every sound is a real recording / لا أصوات مولّدة برمجيًا، كلها تسجيلات حقيقية
 
