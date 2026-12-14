@@ -7,7 +7,7 @@ This repository is the full, editable project: change anything, run one command,
 هذا المشروع كامل وقابل للتعديل: عدّل أي شيء، شغّل أمر واحد، يطلع لك APK جاهز للتثبيت.
 
 - Package / الحزمة: `com.rafeeq.almuslim`
-- Version / الإصدار: 2.2.4 (code 17) · minSdk 26 · targetSdk 34
+- Version / الإصدار: 2.3.0 (code 18) · minSdk 26 · targetSdk 34
 
 ## Build / البناء
 
@@ -33,9 +33,10 @@ Output / الناتج: `dist/murafiq-glass.apk` (signed and zip-aligned, ready t
 
 ## Home-screen widget / الويدجت
 
-- Layout: `app/res/layout/widget_prayer.xml` · glass background: `app/res/drawable/widget_glass.xml` · flip animations: `app/res/anim/wg_in.xml`, `wg_out.xml`.
-- Data flow: the web UI calls `AndroidBridge.call('widget', json)` -> `WidgetData.smali` stores it -> `PrayerWidgetProvider.fill` writes the streak / today's prayers / best streak into the flipper.
-- الويدجت زجاجي بأرقام متحركة: الستريك، صلوات اليوم، أفضل سلسلة.
+- Layout: `app/res/layout/widget_prayer.xml` · glass background: `app/res/drawable/widget_glass.xml` · code: `java/com/rafeeq/almuslim/PrayerWidgetProvider.java`.
+- Data flow: the web UI calls `AndroidBridge.call('widget', json)` -> `WidgetData.smali` stores it -> `PrayerWidgetProvider.build` draws the widget from the prayer times, streak and chosen color.
+- الويدجت يعرض المواقيت الخمسة والأذان القادم والستريك. زر لتغيير اللون (تلقائي/أبيض/أسود/أزرق/غروب/أخضر) وزر للشفافية.
+- Widget code: `java/com/rafeeq/almuslim/PrayerWidgetProvider.java`; its compiled smali is in `app/smali/` (recompile with javac + dx + apktool after editing).
 
 ## Project layout / هيكل المشروع
 
