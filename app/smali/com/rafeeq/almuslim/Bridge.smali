@@ -206,6 +206,17 @@
     return-object v0
 
     :cond_1
+    iget-object v0, p0, Lcom/rafeeq/almuslim/Bridge;->a:Lcom/rafeeq/almuslim/MainActivity;
+
+    invoke-static {v0, p1, p2}, Lcom/rafeeq/almuslim/WidgetData;->handle(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_wd
+
+    return-object v0
+
+    :cond_wd
     const-string v0, "askLocation"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z

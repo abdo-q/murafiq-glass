@@ -3,4 +3,8 @@
     <item type="id" name="widget_root" />
     <item type="id" name="widget_text1" />
     <item type="id" name="widget_text2" />
+    <item type="id" name="widget_flip" />
+    <item type="id" name="widget_num1" />
+    <item type="id" name="widget_num2" />
+    <item type="id" name="widget_num3" />
 </resources>
