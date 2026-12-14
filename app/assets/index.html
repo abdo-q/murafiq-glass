@@ -3065,7 +3065,7 @@ function load(){if(asr)return Promise.resolve();if(loading)return loading;
   let T;try{T=await import(TF)}catch(e){if(ctl.signal.aborted)throw{code:'aborted'};throw{code:'needs_connection'}}
   T.env.allowLocalModels=false;T.env.useBrowserCache=true;try{T.env.fetch=ourFetch;T.env.backends.onnx.wasm.numThreads=1}catch(_){}
   const f={};
-  try{asr=await T.pipeline('automatic-speech-recognition',MODEL,{dtype:{encoder_model:'int8',decoder_model_merged:'int8'},device:'wasm',
+  try{asr=await T.pipeline('automatic-speech-recognition',MODEL,{dtype:{encoder_model:'fp32',decoder_model_merged:'int8'},device:'wasm',
    progress_callback:p=>{if(p.status==='progress'&&p.file){f[p.file]=[p.loaded||0,p.total||0];
     let d=0,t=0;for(const k in f){d+=f[k][0];t+=f[k][1]}onProgress&&onProgress(d,Math.max(t,MB))}}})}
   catch(e){if(ctl&&ctl.signal.aborted)throw{code:'aborted'};throw e}
