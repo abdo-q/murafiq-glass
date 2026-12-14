@@ -636,6 +636,12 @@ html.mono #app canvas.wat{background:#f2f2f2!important;border-radius:50%!importa
 .axmd i{display:block!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;max-width:100%!important;aspect-ratio:1/1!important;box-sizing:border-box!important}
 .sheet .sub bdi,.sheet .sub{unicode-bidi:plaintext}
 </style>
+<style id="edge">
+#app .screen .mq.mq,#app .screen .axbar-edge,#app .screen.screen .pg-edge{margin-inline:calc(50% - 50vw)!important;border-radius:0!important}
+#app.pg-set .screen .card.set,#app.pg-set .screen .v13card{margin-inline:calc(50% - 50vw)!important;width:100vw!important;box-sizing:border-box;border-radius:0!important}
+#app .mq{-webkit-mask-image:none!important;mask-image:none!important}
+html.night.night:root #app .add{background:linear-gradient(145deg,#3f9b63,#1f5a37)!important}
+</style>
 </head>
 <body>
 <div id="app">
@@ -2163,7 +2169,7 @@ function axAct(b){const a=AU(),r=a.rm,k=b.dataset.k,v=b.dataset.v,act=b.dataset.
  else if(act==='set'){r[k]=k==='every'?+v:v;sfx('tab')}
  else if(act==='tog'){if(k==='play')a.play=!a.play;else{r.on=!r.on;r.last=Date.now();if(r.on&&axPerm==='prompt')NT.request().then(s=>{axPerm=s;axDraw();ntSync()})}sfx('tap')}
  else if(act==='perm'){NT.request().then(s=>{axPerm=s;if(s==='granted'){CFG().on=true;save()}axDraw();ntSync()});return}
- else if(act==='exact'){NT.exact();return}
+ else if(act==='exact'){axExactState().then(x=>x==='granted'?axToast('التنبيه الدقيق','مسموح بالفعل على هاتفك، ولا يحتاج إلى خطوة أخرى'):NT.exact());return}
  else if(act==='adhtest'){S.axTest=Date.now()+6e4;save();ntSync();axToast('تجربة الأذان','اقفل الشاشة أو افتح تطبيقًا آخر، وسيؤذّن بعد دقيقة');return}
  else if(act==='test'){const it=remItem(1+Math.floor(Math.random()*8));axToast(it.title,it.body);NT.webShow(it.title,it.body);axPlay(it.audio,{label:it.title.slice(0,34),bar:1,tag:'rem'});return}
  save();ntSync();axDraw()}
@@ -2297,22 +2303,8 @@ html.night #app h1 .gl::before,html.night #app h1 .gl::after{display:none}
 </style>`);
 
 /* --- الوقت والسماء --- */
-const PH=()=>{const n=new Date(),t=times(dayOf(n)),m=60e3,x=+n,[f,s,d,a,g,i]=t.map(Number);
- if(x<f-60*m||x>=i)return 5;if(x<s-10*m)return 0;if(x<s+100*m)return 1;if(x<a)return 2;if(x<g-35*m)return 3;if(x<i)return 4;return 5};
-const DAY=[[[168,178,226],[236,226,246]],[[255,205,160],[255,240,214]],[[176,218,252],[244,250,255]],[[252,214,130],[255,244,214]],[[206,160,222],[255,190,160]],[[180,188,230],[224,228,248]]];
-const NGT=[[[64,1,1],[115,84,81]],[[92,42,40],[166,135,124]],[[64,1,1],[96,52,50]],[[80,30,28],[138,104,94]],[[72,12,12],[140,90,82]],[[44,0,0],[64,1,1]]];
 const isNight=()=>S.night==='on';
-let ph=2,nt=false;const skyOn=()=>S.sky===true;
-const old={...SH};
-let ac=[0,150,90];
-const hsl=(H,S_,L)=>{const a=S_*Math.min(L,1-L),f=n=>{const k=(n+H/30)%12;return 255*(L-a*Math.max(-1,Math.min(k-3,9-k,1)))};return[f(0),f(8),f(4)]};
-/* نهارًا: خلفيات الملف الأصلي كما هي. ليلًا: نفس الرسمة والشكل بالضبط، اللون فقط */
-for(const k in old)SH[k]=(x,y,T)=>{old[k](x,y,T);const sky=k==='today'&&skyOn();if(!nt&&!sky)return;
- const cl=v=>Math.max(0,Math.min(1,v)),d=cl((255-o[1])/196),dk=cl((255-o[0])/180),c=sky?(nt?NGT:DAY)[ph]:null,v=Math.min(1,y*1.15);
- for(let q=0;q<3;q++){const base=c?c[0][q]+(c[1][q]-c[0][q])*v:(nt?[64,1,1][q]:255),m=base+(ac[q]-base)*d;o[q]=m+((nt?[38,0,0][q]:ac[q]*.15)-m)*dk}
- if(sky&&ph===5&&y<.7){const r=Math.abs(Math.sin((x*96|0)*127.1+(y*130|0)*311.7)*43758.5)%1;if(r>.988){const b=(.4+.35*Math.sin(T*1.3+r*900))*(1-y);for(let q=0;q<3;q++)o[q]+=(255-o[q])*b}}};
-function sync(){ph=PH();nt=isNight();ac=nt?[115,84,81]:hsl((3+h())%360,.75,.4);document.documentElement.classList.toggle('night',nt);
- cv.classList.toggle('rk',nt||(tab==='today'&&skyOn()));dirty=1}
+function sync(){document.documentElement.classList.toggle('night',isNight());dirty=1}
 setInterval(sync,30000);
 
 /* --- السنن والوتر والضحى --- */
@@ -2340,13 +2332,12 @@ const _al=alertMe;alertMe=function(t,b){if(resting()&&/أذان|حان وقت ص
 const _td=pages.today;pages.today=()=>_td().replace('<div class="sec a" style="--i:7">',restCard()+snHtml()+'<div class="sec a" style="--i:7">');
 const sw=(on,x,l)=>`<div class="card glass a set" style="--i:6;margin-top:12px"><span>${l}</span><button class="sw ${on?'on':''}" data-x="${x}" role="switch" aria-checked="${on}" aria-label="${l}"><i></i></button></div>`;
 const _st=pages.set;pages.set=()=>_st().replace('<button class="card glass a set" data-a="pcfg"',
- `${sw(isNight(),'night','الوضع الليلي')}${sw(skyOn(),'sky','خلفية السماء حسب الوقت')}${sw(resting(),'rest','وضع الاستراحة / العذر')}<button class="card glass a set" data-a="pcfg"`);
+ `${sw(isNight(),'night','الوضع الليلي')}${sw(resting(),'rest','وضع الاستراحة / العذر')}<button class="card glass a set" data-a="pcfg"`);
 const _cl=pages.cal;pages.cal=function(){const n=owed()-(S.qd||0);return _cl.apply(this,arguments)+(n>0?`<div class="card glass set" style="margin-top:12px"><span>قضاء صيام رمضان: <b>${AR(n)}</b> يوم</span><button class="chip" data-x="qd">قضيت يومًا</button></div>`:'')};
 $('screen').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x,id=b.dataset.id;
  if(x==='sno')snOpen=!snOpen;
  else if(x==='sn'){const v=((S.sn=S.sn||{})[TD]=S.sn[TD]||{});v[id]=v[id]?0:1;sfx(v[id]?'done':'undo')}
  else if(x==='night'){S.night=isNight()?'off':'on';sfx('tap')}
- else if(x==='sky'){S.sky=!skyOn();sfx('tap')}
  else if(x==='rest'){S.rest={on:!resting(),since:TD};mark();ntSync();sfx('tap')}
  else if(x==='qd'){S.qd=(S.qd||0)+1;sfx('done')}
  save();sync();render()});
@@ -2361,7 +2352,7 @@ function mini(){const on=live&&!!QA.getAttribute('src')&&tab!=='quran';mi.classL
  mi.querySelector('u').style.width=(isFinite(QA.duration)&&QA.duration?QA.currentTime/QA.duration*100:0)+'%'}
 ['play','pause','timeupdate','emptied'].forEach(ev=>QA.addEventListener(ev,()=>{if(ev==='play')live=true;mini()}));
 mp.onclick=()=>{QA.paused?qPlay():QA.pause()};mc.onclick=()=>{live=false;QA.pause();mini()};
-const _r=render;render=function(){mark();_r.apply(this,arguments);cv.classList.toggle('rk',nt||(tab==='today'&&skyOn()));dirty=1;mini()};
+const _r=render;render=function(){mark();_r.apply(this,arguments);dirty=1;mini()};
 sync();if($('screen').innerHTML&&S.onb&&S.gender)render();
 })();
 </script>
@@ -2425,7 +2416,7 @@ setInterval(()=>{if(!S.onb||feast)return;const n=axStreak().n,got=S.sr2=S.sr2||{
  if(r){got[r[0]]=Date.now();save();alertMe('جائزة سلسلة '+AR(r[0])+' أيام','فتحت: '+r[1]+'. تجدها تحت سلسلة الصلاة.');boom(innerWidth/2,innerHeight*.4,50,2600);return}
  const L=S.letter;if(L&&!L.seen&&(S.best||0)>=100){L.seen=1;save();alertMe('وصلت إلى اليوم ١٠٠','رسالتك إلى نفسك جاهزة للفتح. تجدها في شهادة الثبات.');boom(innerWidth/2,innerHeight*.4,60,2800)}},1500);
 const rwHtml=()=>{const got=S.sr2||{};
- return `<div class="card glass a tv" style="--i:6"><b>جوائز السلسلة</b><div>${RWD.map(r=>{const on=got[r[0]];return `<button class="chip" ${on?`data-sr="${r[2]}"`:'disabled'} style="opacity:${on?1:.55}">${AIc(on?'gift':'lock')} ${AR(r[0])} يوم · ${r[1]}</button>`}).join('')}</div>${got[7]?`<div class="sub" style="margin:10px 4px 0">🛡️ دروعك: <b>${AR(S.sh||0)}</b> من ${AR(SHMAX)}</div>`:''}</div>`};
+ return `<div class="card glass a tv" style="--i:6"><b>جوائز السلسلة</b><div>${RWD.map(r=>{const on=got[r[0]];return `<button class="chip" ${on?`data-sr="${r[2]}"`:'disabled'} style="opacity:${on?1:.55}">${AIc(on?'gift':'lock')} ${AR(r[0])} يوم · ${r[1]}</button>`}).join('')}</div>${got[7]?`<div class="sub" style="margin:10px 4px 0"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-.18em"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg> دروعك: <b>${AR(S.sh||0)}</b> من ${AR(SHMAX)}</div>`:''}</div>`};
 
 /* ----- أدوات الرسم ----- */
 const DUAK=[['رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ','سورة البقرة · ٢٠١'],
@@ -2565,18 +2556,18 @@ async function duaView(){let i=S.duaI||0;
  d.querySelector('[data-s]').onclick=()=>{const q=DUAK[i%DUAK.length],n=nm0();shareText((n?'دعاء لـ '+n+':\n':'')+q[0]+'\n('+q[1]+')\n— رفيق المسلم')};
  await cvFonts();await cvLogo();pl.play()}
 async function certView(){const I=axStreak(),days=Math.max(I.n,S.best||0);
- const lh=()=>{const L=S.letter,open=(S.best||0)>=100;return L?open?`<div class="lt"><b>رسالتك إلى نفسك</b><small style="text-align:start">كتبتها يوم ${esc(new Date(L.at).toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}))} وسلسلتك ${AR(L.n)} يومًا</small><p>${esc(L.t)}</p></div>`:`<div class="lt"><b>رسالتك مختومة 🔒</b><small>تُفتح عندما تصل سلسلتك إلى ١٠٠ يوم. أفضل سلسلة لك الآن ${AR(S.best||0)}، وباقي ${AR(100-(S.best||0))} يوم.</small></div>`:
+ const lh=()=>{const L=S.letter,open=(S.best||0)>=100;return L?open?`<div class="lt"><b>رسالتك إلى نفسك</b><small style="text-align:start">كتبتها يوم ${esc(new Date(L.at).toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}))} وسلسلتك ${AR(L.n)} يومًا</small><p>${esc(L.t)}</p></div>`:`<div class="lt"><b>رسالتك مختومة <svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-.18em"><path d="M6 11h12v10H6zM9 11V7a3 3 0 016 0v4"/></svg></b><small>تُفتح عندما تصل سلسلتك إلى ١٠٠ يوم. أفضل سلسلة لك الآن ${AR(S.best||0)}، وباقي ${AR(100-(S.best||0))} يوم.</small></div>`:
   `<div class="lt"><b>اكتب رسالة إلى نفسك</b><small style="text-align:start">اكتب ما تريد أن تقرأه عند وصولك إلى اليوم ١٠٠. تُختم الرسالة بعد الحفظ ولا يمكن تعديلها أو قراءتها قبل ذلك.</small><textarea id="ltx" maxlength="800" placeholder="رسالتي إلى نفسي…"></textarea><button class="p" data-l>اختم الرسالة</button></div>`};
  const d=ax2('<div class="cvw"><canvas></canvas><img alt="شهادة ثبات" hidden></div><div class="rw"><button data-sv class="p">حفظ كصورة</button><button data-r>إعادة العرض</button><button data-s>مشاركة نصية</button></div><small>اضغط على الشهادة لتخطّي العرض.</small><div id="lw" style="width:100%;display:flex;justify-content:center">'+lh()+'</div>');
  const st={n:nm0(),days,g:new Date().toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'})+' م',h:hdate()};
  const pl=cvPlay(d,CV_CEND,1080,1640,(c,k,t)=>renderCert(c,k,t,st),async()=>{const c=cvNew(1080,1640);renderCert(c,1,99,st);return c});
  d.querySelector('[data-r]').onclick=()=>{sfx('tap');pl.play()};d.querySelector('[data-sv]').onclick=async()=>{sfx('tap');cvSave(await pl.full(),'certificate-thabat')};
  await cvFonts();await cvLogo();pl.play();
- d.querySelector('[data-s]').onclick=()=>{const n=nm0();shareText('🏅 شهادة ثبات'+(n?' — '+n:'')+'\nحافظت على صلواتي الفروض الخمسة '+AR(days)+' يومًا متتاليًا، والحمد لله.\n— رفيق المسلم')};
+ d.querySelector('[data-s]').onclick=()=>{const n=nm0();shareText('شهادة ثبات'+(n?' — '+n:'')+'\nحافظت على صلواتي الفروض الخمسة '+AR(days)+' يومًا متتاليًا، والحمد لله.\n— رفيق المسلم')};
  d.addEventListener('click',e=>{if(!e.target.closest('[data-l]'))return;const t=(d.querySelector('#ltx').value||'').trim();if(t.length<3){axToast('الرسالة قصيرة','اكتب بضع كلمات على الأقل');return}
   S.letter={t:t.slice(0,800),at:Date.now(),n:axStreak().n};save();sfx('save');d.querySelector('#lw').innerHTML=lh()})}
 function shieldView(){const n=S.sh||0,used=Object.keys(S.sx||{}).length;
- openSheet(`<div class="top"><span></span><button class="link" id="axk">تم</button></div><h3 class="ph">🛡️ درع السلسلة</h3><p class="sub" style="margin:0 4px 8px">إذا فاتك يوم لم تُتمّ فيه صلواتك الخمس، يُستهلك درع واحد تلقائيًا وتبقى سلسلتك كما هي. تكسب درعًا جديدًا كل ٧ أيام متتالية، وتحتفظ بثلاثة دروع كحد أقصى.</p><div class="card glass" style="padding:16px"><b>دروعك الآن: ${AR(n)} من ${AR(SHMAX)}</b><div class="sub" style="margin:6px 0 0">استخدمت الدروع ${AR(used)} ${used===1?'مرة':'مرات'} حتى الآن.</div></div>`)}
+ openSheet(`<div class="top"><span></span><button class="link" id="axk">تم</button></div><h3 class="ph"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-.18em"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg> درع السلسلة</h3><p class="sub" style="margin:0 4px 8px">إذا فاتك يوم لم تُتمّ فيه صلواتك الخمس، يُستهلك درع واحد تلقائيًا وتبقى سلسلتك كما هي. تكسب درعًا جديدًا كل ٧ أيام متتالية، وتحتفظ بثلاثة دروع كحد أقصى.</p><div class="card glass" style="padding:16px"><b>دروعك الآن: ${AR(n)} من ${AR(SHMAX)}</b><div class="sub" style="margin:6px 0 0">استخدمت الدروع ${AR(used)} ${used===1?'مرة':'مرات'} حتى الآن.</div></div>`)}
 $('screen').addEventListener('click',e=>{const b=e.target.closest('[data-sr]');if(!b)return;e.stopImmediatePropagation();const k=b.dataset.sr;sfx('tap');k==='dua'?duaView():k==='cert'?certView():shieldView()},true);
 
 /* --- السفر --- */
@@ -2748,11 +2739,12 @@ async function screen(){const c=C(),p=P(),d=document.createElement('div');d.clas
  const draw=()=>{d.innerHTML=`<div class="lkh"><button class="x">إغلاق</button><span class="lkd">${hj}</span></div><div class="lkb">${LKI}</div><h2 class="lkt">قفل التطبيقات وقت الصلاة</h2>${p?`<div class="lkc"><span>تفعيل القفل</span><button class="sw ${c.on?'on':''}" data-l="on"><i></i></button></div>
  ${perm?'':'<div class="lkc"><button class="lkp" data-l="perm" style="flex:1">امنح إذن «الظهور فوق التطبيقات» و«بيانات الاستخدام» ليعمل القفل</button></div>'}
  <div class="lkc"><span>مدة القفل بعد الأذان</span><select data-l="min">${[10,15,20,30,45].map(m=>`<option value="${m}" ${c.min===m?'selected':''}>${AR(m)} دقيقة</option>`).join('')}</select><button class="lks" data-l="pw">تغيير الرمز</button></div>
- <div class="al">${apps.map(a=>`<label>${a.icon?`<img alt="" src="data:image/png;base64,${a.icon}">`:''}<span>${esc(a.name)}</span><input type="checkbox" data-pkg="${esc(a.id)}" ${c.apps.includes(a.id)?'checked':''}></label>`).join('')||'<div class="empty">لا توجد تطبيقات</div>'}</div>`
+ <div class="al">${apps.length?'<div class="lkc"><button class="lkp" data-l="all" style="flex:1">تحديد الكل</button><button class="lks" data-l="none">إلغاء تحديد الكل</button></div>':''}${apps.map(a=>`<label>${a.icon?`<img alt="" src="data:image/png;base64,${a.icon}">`:''}<span>${esc(a.name)}</span><input type="checkbox" data-pkg="${esc(a.id)}" ${c.apps.includes(a.id)?'checked':''}></label>`).join('')||'<div class="empty">لا توجد تطبيقات</div>'}</div>`
  :`<div class="lkc lkn"><p>هذه الميزة تعمل في نسخة أندرويد (APK) فقط، لأن المتصفح لا يستطيع رؤية تطبيقات جهازك أو إغلاقها.</p><button class="lkp" data-l="demo">تجربة شكل شاشة الرمز</button></div>`}`};
  draw();
  d.onclick=async e=>{if(e.target.closest('.x')){sfx('tap');return d.remove()}const b=e.target.closest('[data-l]');if(!b)return;const k=b.dataset.l;sfx('tap');
-  if(k==='on'){if(!c.on){const go=()=>{c.on=true;save();push();draw()};c.hash?go():setPass(go)}else auth(()=>{c.on=false;save();push();draw()})}
+  if(k==='all'||k==='none'){c.apps=k==='all'?apps.map(a=>a.id):[];save();push();draw()}
+  else if(k==='on'){if(!c.on){const go=()=>{c.on=true;save();push();draw()};c.hash?go():setPass(go)}else auth(()=>{c.on=false;save();push();draw()})}
   else if(k==='perm'){await p.openSettings();setTimeout(async()=>{perm=(await p.status()).granted;draw()},500)}
   else if(k==='pw')auth(()=>setPass(draw))
   else if(k==='demo')pad6('أدخل أي ٤ أرقام للتجربة',()=>true)};
@@ -3238,7 +3230,7 @@ function paint(){
  css.textContent=`
 html.night #bg{mix-blend-mode:normal!important;filter:blur(2px)!important}
 #app.pg-today::before,#app.pg-tasks::before,#app.pg-notes::before,#app.pg-quran::before,#app.pg-set::before,#app.pg-cal::before{background:none!important}
-html.night.night:root #app{--h:${H}deg!important;--red:hsl(${H} 38% 62%);--ink:#eef7f0;--sub:hsl(${H} 18% 78%);background:hsl(${H} 70% 4%)!important}
+html.night.night:root #app{--h:0deg!important;--red:hsl(${H} 38% 62%);--ink:#eef7f0;--sub:hsl(${H} 18% 78%);background:hsl(${H} 70% 4%)!important}
 html.night.night:root #app :is(.glass,.st,.chip,.pg-set .card,.pg-set .st,.pg-tasks .row,.pg-notes #res .row,.pg-notes .search,.pg-cal .cal,.qpill,.qrow,.qinf,.qbar,.qdet,.qopen.alt,.qctl button:not(.pl),.qli,.tss div,.tsm2,.qg,.mi){background:linear-gradient(145deg,hsla(${H},35%,62%,.34),hsla(${H},40%,34%,.2) 45%,hsla(${H},40%,34%,.34))!important;border-color:hsla(${H},35%,70%,.42)!important;box-shadow:inset 0 1.5px 0 hsla(${H},60%,90%,.2),0 12px 30px rgba(0,12,4,.45)!important}
 html.night.night:root #app :is(.sheet,.dlg>div,.toast,.axbar){background:linear-gradient(160deg,hsla(${H},35%,24%,.96),hsla(${H},65%,7%,.98))!important}
 html.night.night:root #app :is(.qopen:not(.alt),.qctl .pl,.sw.on,.cd.sel,.dlg nav button.yes,.av.big,.chip.on,.ring.done,.done .ring,#mini button:first-of-type){background:linear-gradient(145deg,hsl(${H} 38% 52%),hsl(${H} 42% 30%))!important;border-color:hsl(${H} 38% 60%)!important;box-shadow:inset 0 1px 0 hsla(${H},60%,92%,.35),0 6px 16px rgba(0,12,4,.4)!important}
@@ -3258,8 +3250,7 @@ for(const k of ['today','tasks','notes','quran','set']){
  const f=SH[k];
  SH[k]=(x,y,t)=>{
   if(!night()){f(x,y,t);return}
-  const kn=nt,ks=S.sky;nt=false;S.sky=false;
-  try{f(x,y,t)}finally{nt=kn;S.sky=ks}
+  f(x,y,t);
   const d=Math.min(1,Math.max(0,(255-o[1])/196*.95));
   o[0]=B[0]+(T1[0]-B[0])*d;o[1]=B[1]+(T1[1]-B[1])*d;o[2]=B[2]+(T1[2]-B[2])*d}
 }
@@ -4197,7 +4188,7 @@ function reader(){const c=CATS.find(x=>x.id===AZ.cat),n=c.items.length,it=c.item
  <span class="azpill">${tot>1?'تُقال '+AR(tot)+' مرة':'تُقال مرة واحدة'}${it.s?' · '+esc(it.s):''}</span>
  <div class="azsl"><button id="aztap" data-az="tap" aria-label="عدّ">${sealSvg(done,tot)}</button></div>
  <div class="azbar2">${frame('sheet')}<div class="azbi">${cb('fadl','bookm','فضل الذكر')}${cb('share','share','مشاركة')}${cb('fav','heart','مفضلة',fav)}<button class="azcb" data-az="prev" aria-label="السابق">${sv('prev')}</button><button class="azcb big" data-az="next" aria-label="التالي">${sv('next')}</button></div></div></div>`}
-function doneView(){const c=CATS.find(x=>x.id===AZ.cat);return `<div class="azw az2">${bgSvg()}<div class="azrh">${leafBtn('list')}<b>${c.t}</b><span style="width:62px"></span></div><div class="azok"><i>✓</i><h2>تقبّل الله منك</h2><p>أتممت ${c.t}</p><button class="azdl" data-az="list">رجوع للأذكار</button><button class="azrow" data-az="again">إعادة من البداية</button></div></div>`}
+function doneView(){const c=CATS.find(x=>x.id===AZ.cat);return `<div class="azw az2">${bgSvg()}<div class="azrh">${leafBtn('list')}<b>${c.t}</b><span style="width:62px"></span></div><div class="azok"><i><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-.18em"><path d="M5 12l5 5L19 7"/></svg></i><h2>تقبّل الله منك</h2><p>أتممت ${c.t}</p><button class="azdl" data-az="list">رجوع للأذكار</button><button class="azrow" data-az="again">إعادة من البداية</button></div></div>`}
 pages.azkar=function(){const h=AZ.v==='read'?reader():AZ.v==='done'?doneView():home();AZ.dir=0;return h};
 function azToast(m){try{axToast('الأذكار',m)}catch(e){alert(m)}}
 function azOpen(id,i){const c=CATS.find(x=>x.id===id);if(!c)return;AZ.cat=id;const a=az();if(i==null){i=c.items.findIndex((_,j)=>!a.done[key(id,j)]);if(i<0)i=0}AZ.i=+i;AZ.dir=1;AZ.v='read';azStop();render(false)}
@@ -4217,7 +4208,7 @@ async function azPlay(){const c=CATS.find(x=>x.id===AZ.cat),it=c.items[AZ.i];azS
   if(!ok&&AZ.playing&&it.u)ok=await playSeq([it.u]);
  if(!ok&&AZ.playing)azToast('تعذّر تشغيل التسجيل، تأكد من اتصال الإنترنت');
  AZ.playing=false;const v2=$('azv');if(v2)v2.innerHTML=sv('spk')}
-async function azDl(btn){const ids=[...new Set(CATS.flatMap(c=>c.items.flatMap(i=>i.q||[])))],r=az().rd;let n=0;try{const c=await caches.open('azk1');for(const id of ids){const u=aUrl(id,r);if(!(await c.match(u))){const rs=await fetch(u);if(!rs.ok)throw new Error('http');await c.put(u,rs)}n++;btn.textContent='جارٍ التنزيل '+AR(n)+' / '+AR(ids.length)}btn.textContent='تم التنزيل ✓ — يعمل بدون إنترنت'}catch(e){btn.textContent='تعذّر التنزيل ('+AR(n)+' / '+AR(ids.length)+') — أعد المحاولة'}}
+async function azDl(btn){const ids=[...new Set(CATS.flatMap(c=>c.items.flatMap(i=>i.q||[])))],r=az().rd;let n=0;try{const c=await caches.open('azk1');for(const id of ids){const u=aUrl(id,r);if(!(await c.match(u))){const rs=await fetch(u);if(!rs.ok)throw new Error('http');await c.put(u,rs)}n++;btn.textContent='جارٍ التنزيل '+AR(n)+' / '+AR(ids.length)}btn.textContent='تم التنزيل — يعمل بدون إنترنت'}catch(e){btn.textContent='تعذّر التنزيل ('+AR(n)+' / '+AR(ids.length)+') — أعد المحاولة'}}
 async function dlCount(){try{const c=await caches.open('azk1'),ks=await c.keys(),r=az().rd;return ks.filter(k=>k.url.includes('/'+r+'/')).length}catch(e){return 0}}
 function sheetCfg(){const a=az();openSheet(`<div class="azsh"><h3>إعدادات الأذكار</h3><button class="azrd" data-az="appset"><span>إعدادات التطبيق</span><span>‹</span></button><b>القارئ (لأذكار القرآن)</b>${RDS.map(r=>`<button class="azrd ${a.rd===r[0]?'on':''}" data-az="rd" data-id="${r[0]}"><span>${r[1]}</span><span>${a.rd===r[0]?'✓':''}</span></button>`).join('')}<button class="azdl" id="azdl" data-az="dl">تنزيل تلاوات الآيات على الجهاز</button><p style="color:var(--sub);font-size:13px">التلاوة بصوت القارئ المختار للآيات، وباقي الأذكار بتسجيلات مضمّنة، وأقسام حصن المسلم صوتها يحتاج إنترنت.</p></div>`);dlCount().then(n=>{const b=$('azdl');if(b&&n)b.textContent='تم تنزيل '+AR(n)+' ملف لهذا القارئ — تحديث'})}
 function step(d){const c=CATS.find(x=>x.id===AZ.cat);const n=AZ.i+d;if(n<0)return;if(n>=c.items.length){AZ.v='done';azStop();sfx('done');render(true);return}AZ.dir=d;AZ.i=n;azStop();render(false)}
