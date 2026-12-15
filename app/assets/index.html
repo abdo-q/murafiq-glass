@@ -3153,16 +3153,33 @@ function nextAyah(){const M=tlCtx.M;if(!M)return;const i=M.ay.findIndex(a=>a.n==
  else{const nb=M.d.querySelector('[data-m=nx]');if(nb){nb.click();setTimeout(()=>{const m=tlCtx.M;if(live&&m&&m.ay[0]){tlCtx.pick(m.ay[0].n);const e=ayah();if(e&&e.scrollIntoView)e.scrollIntoView({block:'center'})}},1500)}}}
 async function startLive(){const el0=ayah();if(!el0)return say('انتظر تحميل السورة');tlCtx.MA.pause();
  live=true;busy=true;btn('انتظر…');let acc=new Float32Array(0),chain=Promise.resolve();
+ const norm=a=>{let m=0;for(let i=0;i<a.length;i++){const v=Math.abs(a[i]);if(v>m)m=v}if(m<.01||m>.8)return a;const g=.9/m,b=new Float32Array(a.length);for(let i=0;i<a.length;i++)b[i]=a[i]*g;return b};
+ const sk=t=>String(t).replace(/[\u0640\u064B-\u065F\u0670]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ؤ/g,'و').replace(/[ئىی]/g,'ي').replace(/ة/g,'ه').replace(/[^ء-ي]/g,'');
+ const tri=t=>{const o=new Set();for(let i=0;i<t.length-2;i++)o.add(t.slice(i,i+3));return o};
+ const goTo=el=>{if(!el)return;tlCtx.pick(+el.dataset.n);if(el.scrollIntoView)el.scrollIntoView({block:'center',behavior:'smooth'})};
  const handle=async a=>{if(!live)return;acc=cat([acc,a]);if(acc.length>16000*40)acc=a;
-  const el=ayah();if(!el)return;const ws=[...el.querySelectorAll('w')];say('جارٍ الاستماع والتصحيح…');
-  const out=await asr(acc,{language:'arabic',task:'transcribe',chunk_length_s:30,stride_length_s:5});if(!live)return;
-  const heard=String(out&&out.text||'');if(heard.replace(/\s/g,'').length<2){say('اقرأ الآية '+AR(+el.dataset.n)+'، أسمعك');return}
-  const A=tlAlign(ws.map(x=>x.textContent),heard),ok=A.marks.filter(m=>m==='ok').length,bad=A.marks.filter(m=>m==='bad').length;
-  ws.forEach((x,i)=>{x.classList.remove('tl-ok','tl-bad');if(A.marks[i]==='ok')x.classList.add('tl-ok');else if(A.marks[i]==='bad')x.classList.add('tl-bad')});
-  const cover=ok/Math.max(1,ws.length),badR=bad/Math.max(1,ok+bad);
-  if(cover>=.7&&badR<=.4){say(bad?`راجع ${AR(bad)} من الكلمات الملوّنة ثم تابع`:'أحسنت، تابع الآية التالية');acc=new Float32Array(0);setTimeout(()=>{if(live)nextAyah()},700)}
-  else if(ok+bad>=ws.length*.7){say('لم تطابق التلاوة الآية، أعد قراءتها من أولها');acc=new Float32Array(0)}
-  else say(`${AR(ok)} من ${AR(ws.length)} كلمة صحيحة، تابع القراءة`)};
+  say('جارٍ الاستماع والتصحيح…');
+  const out=await asr(norm(acc),{language:'arabic',task:'transcribe',chunk_length_s:30,stride_length_s:5,num_beams:3});if(!live)return;
+  const heard=String(out&&out.text||'');if(sk(heard).length<4){return}
+  const M=tlCtx.M;if(!M)return;const els=[...M.d.querySelectorAll('.ay')];if(!els.length)return;
+  const wl=els.map(e=>[...e.querySelectorAll('w')]),tx=els.map(w=>sk(w.map(x=>x.textContent).join(''))),ts=tx.map(tri);
+  const H=tri(sk(heard)),hl=sk(heard).length,cur=Math.max(0,els.findIndex(e=>+e.dataset.n===M.sel));
+  let best=-1,bs=0,be=0;
+  for(let st=0;st<els.length;st++){let len=0,b=st;const set=new Set();while(b<els.length&&b-st<8&&len<hl*1.15+4){ts[b].forEach(x=>set.add(x));len+=tx[b].length;b++}
+   let hit=0;H.forEach(x=>{if(set.has(x))hit++});let sc=hit/Math.max(1,H.size);if(st>=cur&&st<=cur+1)sc+=.08;if(sc>bs){bs=sc;best=st;be=b}}
+  if(best<0||bs<.35){say('لم أتعرف على الآية، اقرأ بصوت أوضح');return}
+  const flat=[],rng=[];for(let k=best;k<be;k++){rng.push([flat.length,flat.length+wl[k].length]);wl[k].forEach(x=>flat.push(x))}
+  const A=tlAlign(flat.map(x=>x.textContent),heard);
+  flat.forEach((x,i)=>{x.classList.remove('tl-ok','tl-bad');if(A.marks[i]==='ok')x.classList.add('tl-ok');else if(A.marks[i]==='bad')x.classList.add('tl-bad')});
+  let done=0,tb=0,lastOk=0,lastBad=0,lastLen=1;
+  for(let k=0;k<rng.length;k++){const [f,t]=rng[k];let ok=0,bad=0;for(let i=f;i<t;i++){if(A.marks[i]==='ok')ok++;else if(A.marks[i]==='bad')bad++}
+   lastOk=ok;lastBad=bad;lastLen=Math.max(1,t-f);
+   if(ok/lastLen>=.8&&bad/Math.max(1,ok+bad)<=.25){done++;tb+=bad}else break}
+  if(done>0){const n=best+done;say(tb?`راجع ${AR(tb)} من الكلمات الملوّنة ثم تابع`:'أحسنت، تابع');acc=new Float32Array(0);
+   if(n<els.length)setTimeout(()=>{if(live)goTo(els[n])},500);else setTimeout(()=>{if(live)nextAyah()},500)}
+  else{goTo(els[best+done]);
+   if(lastOk+lastBad>=lastLen*.8&&lastBad/Math.max(1,lastOk+lastBad)>.25){say('الآية '+AR(+els[best].dataset.n)+': أعد قراءتها من أولها');acc=new Float32Array(0)}
+   else say(`الآية ${AR(+els[best].dataset.n)}: ${AR(lastOk)} من ${AR(lastLen)} كلمة صحيحة، تابع`)}};
  try{const r=await liveRecord(a=>{chain=chain.then(()=>handle(a)).catch(e=>console.error(e))});rec=r;busy=false;
   say('ابدأ القراءة وسأستمع إليك وأنتقل بين الآيات تلقائيًا');btn('إيقاف')}
  catch(e){console.error(e);live=false;busy=false;say(e&&e.code==='microphone_denied'?'اسمح للتطبيق باستخدام الميكروفون':'تعذّر التنفيذ: '+errText(e));btn('ابدأ القراءة')}}
