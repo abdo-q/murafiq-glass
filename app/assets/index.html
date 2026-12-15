@@ -2685,7 +2685,7 @@ if(S.onb&&S.gender)render();
 /* ===== إضافات ٣: قفل التطبيقات وقت الصلاة (أندرويد) ===== */
 (()=>{
 const P=()=>window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.Plugins.PrayerLock||null;
-const C=()=>S.lock=Object.assign({on:false,apps:[],min:20,hash:'',salt:''},S.lock);
+const C=()=>{const l=S.lock||(S.lock={}),d={on:false,apps:[],min:20,hash:'',salt:''};for(const k in d)if(!(k in l))l[k]=d[k];return l};
 document.head.insertAdjacentHTML('beforeend',`<style>
 .pc{justify-content:center;background:rgba(14,20,36,.82);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);z-index:40}
 .pc .dots{display:flex;gap:18px;margin:6px 0 22px;direction:ltr}.pc .dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid #fff}.pc .dots i.f{background:#fff}
@@ -2752,7 +2752,7 @@ async function screen(){const c=C(),p=P(),d=document.createElement('div');d.clas
  const draw=()=>{d.innerHTML=`<div class="lkh"><button class="x">إغلاق</button><span class="lkd">${hj}</span></div><div class="lkb">${LKI}</div><h2 class="lkt">قفل التطبيقات وقت الصلاة</h2>${p?`<div class="lkc"><span>تفعيل القفل</span><button class="sw ${c.on?'on':''}" data-l="on"><i></i></button></div>
  ${perm?'':'<div class="lkc"><button class="lkp" data-l="perm" style="flex:1">امنح إذن «الظهور فوق التطبيقات» و«بيانات الاستخدام» ليعمل القفل</button></div>'}
  <div class="lkc"><span>مدة القفل بعد الأذان</span><select data-l="min">${[10,15,20,30,45].map(m=>`<option value="${m}" ${c.min===m?'selected':''}>${AR(m)} دقيقة</option>`).join('')}</select><button class="lks" data-l="pw">تغيير الرمز</button></div>
- <div class="al">${apps.length?'<div class="lkc"><button class="lkp" data-l="all" style="flex:1">تحديد الكل</button><button class="lks" data-l="none">إلغاء تحديد الكل</button></div>':''}${apps.map(a=>`<label>${a.icon?`<img alt="" src="data:image/png;base64,${a.icon}">`:''}<span>${esc(a.name)}</span><input type="checkbox" data-pkg="${esc(a.id)}" ${c.apps.includes(a.id)?'checked':''}></label>`).join('')||'<div class="empty">لا توجد تطبيقات</div>'}</div>`
+ <div class="al">${apps.length?`<div class="lkc">${apps.every(a=>c.apps.includes(a.id))?'<button class="lks" data-l="none" style="flex:1">إلغاء تحديد الكل</button>':'<button class="lkp" data-l="all" style="flex:1">تحديد الكل</button>'}</div>`:''}${apps.map(a=>`<label>${a.icon?`<img alt="" src="data:image/png;base64,${a.icon}">`:''}<span>${esc(a.name)}</span><input type="checkbox" data-pkg="${esc(a.id)}" ${c.apps.includes(a.id)?'checked':''}></label>`).join('')||'<div class="empty">لا توجد تطبيقات</div>'}</div>`
  :`<div class="lkc lkn"><p>هذه الميزة تعمل في نسخة أندرويد (APK) فقط، لأن المتصفح لا يستطيع رؤية تطبيقات جهازك أو إغلاقها.</p><button class="lkp" data-l="demo">تجربة شكل شاشة الرمز</button></div>`}`};
  draw();
  d.onclick=async e=>{if(e.target.closest('.x')){sfx('tap');return d.remove()}const b=e.target.closest('[data-l]');if(!b)return;const k=b.dataset.l;sfx('tap');
@@ -2762,11 +2762,10 @@ async function screen(){const c=C(),p=P(),d=document.createElement('div');d.clas
   else if(k==='pw')auth(()=>setPass(draw))
   else if(k==='demo')pad6('أدخل أي ٤ أرقام للتجربة',()=>true)};
  d.onchange=e=>{const t=e.target;if(t.dataset.l==='min'){const m=+t.value;t.value=c.min;auth(()=>{c.min=m;save();push();draw()});return}
-  const id=t.dataset.pkg;if(!id)return;if(t.checked){c.apps.push(id);save();push()}else{t.checked=true;auth(()=>{c.apps=c.apps.filter(x=>x!==id);save();push();draw()})}};
+  const id=t.dataset.pkg;if(!id)return;if(t.checked){c.apps.push(id);save();push();draw()}else{t.checked=true;auth(()=>{c.apps=c.apps.filter(x=>x!==id);save();push();draw()})}};
  document.addEventListener('visibilitychange',async function v(){if(!d.isConnected)return document.removeEventListener('visibilitychange',v);if(!document.hidden&&p){perm=(await p.status()).granted;draw()}})}
 new MutationObserver(()=>{const e=document.querySelector('#screen [data-x=lock] small');if(e)e.textContent=C().on?'مفعّل':'غير مفعّل'}).observe($('app'),{childList:true});
 const _tk=pages.tasks;pages.tasks=()=>_tk.call(pages).replace(/(<button class="card glass set tsent a"[\s\S]*?<\/button>)/,m=>m+`<div class="qrow"><button class="card glass set a" data-x="qibla" style="--i:3"><span class="qic qbi"></span><b>القبلة</b><small>اتجاه الكعبة</small></button><button class="card glass set a" data-x="lock" style="--i:3"><span class="qic" style="color:var(--ln)">${LKI.replace('<svg ','<svg width="40" height="40" ')}</span><b>قفل التطبيقات</b><small>${C().on?'مفعّل':'غير مفعّل'}</small></button></div>`);
-const _st=pages.set;pages.set=()=>_st().replace('<button class="card glass a set" data-a="pcfg"',`<button class="card glass a set" data-x="lock" style="--i:5;width:100%;margin-top:12px"><span>قفل التطبيقات وقت الصلاة</span><small class="mth">أندرويد</small></button><button class="card glass a set" data-a="pcfg"`);
 $('screen').addEventListener('click',e=>{if(e.target.closest('[data-x=lock]'))C().hash?auth(screen):screen()});
 })();
 if(S.onb&&S.gender)render();
@@ -4359,6 +4358,6 @@ html.droid :is(#sb,#isl,#hi){display:none!important}
 #app .axst{zoom:var(--fz,1)}
 </style>
 <script>if(window.AndroidBridge){document.documentElement.classList.add('droid');dispatchEvent(new Event('resize'))}</script>
-<script>addEventListener('scroll',()=>{window.__scr=performance.now()},true);addEventListener('touchmove',()=>{window.__scr=performance.now()},{passive:true,capture:true})</script>
+<script>addEventListener('touchmove',()=>{window.__scr=performance.now()},{passive:true,capture:true})</script>
 </body>
 </html>
