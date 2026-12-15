@@ -3047,7 +3047,7 @@ html.night .tlw.tlw button.go{color:#8ff0b6;box-shadow:inset 0 1px 0 rgba(255,25
 
 /* النموذج يعمل داخل الهاتف (WebAssembly) بلا أي مفتاح أو خادم؛ يُنزَّل مرة واحدة ويُحفظ في ذاكرة التطبيق */
 const TF='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.6',MODEL='omartariq612/whisper-tiny-ar-quran-onnx',MB=125e6;
-let asr=null,box=null,win=null,busy=false,loading=null,rec=null,onProgress=null;
+let live=false,asr=null,box=null,win=null,busy=false,loading=null,rec=null,onProgress=null;
 const q=s=>win&&win.querySelector(s);
 const say=t=>{if(box)box.querySelector('p').textContent=t};
 const btn=t=>{if(box){const b=box.querySelector('[data-tl]');b.textContent=t;b.disabled=busy}};
@@ -3131,15 +3131,50 @@ async function start(){const el=ayah();if(!el)return say('انتظر تحميل 
     say(bad?`راجع ${AR(bad)} من الكلمات الملوّنة`:'أحسنت، لم تظهر أخطاء')}}
  }catch(e){console.error(e);rec=null;say(e&&e.code==='microphone_denied'?'اسمح للتطبيق باستخدام الميكروفون':'تعذّر التنفيذ: '+errText(e))}
  busy=false;btn('ابدأ القراءة')}
-function stop(){const r=rec;if(r){rec=null;r.cancel()}busy=false}
+
+/* ---------- تسميع مباشر: يستمع أثناء القراءة، يصحّح، وينتقل للآية التالية تلقائيًا ---------- */
+const rs=(a,sr)=>{if(sr===16000)return a;const r=sr/16000,m=Math.floor(a.length/r),b=new Float32Array(m);for(let i=0;i<m;i++){const x=i*r,i0=Math.floor(x),f=x-i0;b[i]=a[i0]*(1-f)+(a[i0+1]||a[i0])*f}return b};
+const cat=ps=>{let n=0;for(const p of ps)n+=p.length;const a=new Float32Array(n);let o=0;for(const p of ps){a.set(p,o);o+=p.length}return a};
+async function liveRecord(onSeg){
+ const st=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:false,noiseSuppression:false,autoGainControl:true}}).catch(()=>{throw{code:'microphone_denied'}});
+ const AC=window.AudioContext||window.webkitAudioContext;let ctx;try{ctx=new AC({sampleRate:16000})}catch(_){ctx=new AC()}
+ const src=ctx.createMediaStreamSource(st),sp=ctx.createScriptProcessor(4096,1,1),mute=ctx.createGain();mute.gain.value=0;
+ let parts=[],n=0,spoke=false,quiet=0;
+ const flush=()=>{const a=cat(parts);parts=[];n=0;spoke=false;quiet=0;if(a.length>ctx.sampleRate*.6)onSeg(rs(a,ctx.sampleRate))};
+ sp.onaudioprocess=e=>{const d=new Float32Array(e.inputBuffer.getChannelData(0)),dur=d.length/ctx.sampleRate;parts.push(d);n+=d.length;
+  let q=0;for(let i=0;i<d.length;i+=8)q+=d[i]*d[i];const rms=Math.sqrt(q/(d.length/8));
+  if(rms>.02){spoke=true;quiet=0}else if(spoke)quiet+=dur;
+  if(!spoke&&parts.length>3){n-=parts.shift().length}
+  if((spoke&&quiet>1.1)||n/ctx.sampleRate>25)flush()};
+ src.connect(sp);sp.connect(mute);mute.connect(ctx.destination);
+ return{cancel:()=>{try{sp.onaudioprocess=null;sp.disconnect();src.disconnect()}catch(_){}st.getTracks().forEach(t=>t.stop());ctx.close().catch(()=>{})},finish:()=>flush()}}
+function nextAyah(){const M=tlCtx.M;if(!M)return;const i=M.ay.findIndex(a=>a.n===M.sel);
+ if(i>=0&&M.ay[i+1]){tlCtx.pick(M.ay[i+1].n);const e=ayah();if(e&&e.scrollIntoView)e.scrollIntoView({block:'center',behavior:'smooth'})}
+ else{const nb=M.d.querySelector('[data-m=nx]');if(nb){nb.click();setTimeout(()=>{const m=tlCtx.M;if(live&&m&&m.ay[0]){tlCtx.pick(m.ay[0].n);const e=ayah();if(e&&e.scrollIntoView)e.scrollIntoView({block:'center'})}},1500)}}}
+async function startLive(){const el0=ayah();if(!el0)return say('انتظر تحميل السورة');tlCtx.MA.pause();
+ live=true;busy=true;btn('انتظر…');let acc=new Float32Array(0),chain=Promise.resolve();
+ const handle=async a=>{if(!live)return;acc=cat([acc,a]);if(acc.length>16000*40)acc=a;
+  const el=ayah();if(!el)return;const ws=[...el.querySelectorAll('w')];say('جارٍ الاستماع والتصحيح…');
+  const out=await asr(acc,{language:'arabic',task:'transcribe',chunk_length_s:30,stride_length_s:5});if(!live)return;
+  const heard=String(out&&out.text||'');if(heard.replace(/\s/g,'').length<2){say('اقرأ الآية '+AR(+el.dataset.n)+'، أسمعك');return}
+  const A=tlAlign(ws.map(x=>x.textContent),heard),ok=A.marks.filter(m=>m==='ok').length,bad=A.marks.filter(m=>m==='bad').length;
+  ws.forEach((x,i)=>{x.classList.remove('tl-ok','tl-bad');if(A.marks[i]==='ok')x.classList.add('tl-ok');else if(A.marks[i]==='bad')x.classList.add('tl-bad')});
+  const cover=ok/Math.max(1,ws.length),badR=bad/Math.max(1,ok+bad);
+  if(cover>=.7&&badR<=.4){say(bad?`راجع ${AR(bad)} من الكلمات الملوّنة ثم تابع`:'أحسنت، تابع الآية التالية');acc=new Float32Array(0);setTimeout(()=>{if(live)nextAyah()},700)}
+  else if(ok+bad>=ws.length*.7){say('لم تطابق التلاوة الآية، أعد قراءتها من أولها');acc=new Float32Array(0)}
+  else say(`${AR(ok)} من ${AR(ws.length)} كلمة صحيحة، تابع القراءة`)};
+ try{const r=await liveRecord(a=>{chain=chain.then(()=>handle(a)).catch(e=>console.error(e))});rec=r;busy=false;
+  say('ابدأ القراءة وسأستمع إليك وأنتقل بين الآيات تلقائيًا');btn('إيقاف')}
+ catch(e){console.error(e);live=false;busy=false;say(e&&e.code==='microphone_denied'?'اسمح للتطبيق باستخدام الميكروفون':'تعذّر التنفيذ: '+errText(e));btn('ابدأ القراءة')}}
+function stop(){live=false;const r=rec;if(r){rec=null;r.cancel()}busy=false}
 async function open(){if(box&&box.isConnected){stop();box.remove();return}
  if(!asr&&!localStorage.tf)return sheet();
  box=document.createElement('div');box.className='tl';box.innerHTML='<p></p><div class="mfb" style="justify-content:center"><button data-tl></button></div><small>التصحيح الآلي قد يخطئ. لا يفحص عدد حركات المد ولا أحكام التجويد بدقة.</small>';
  tlCtx.M.d.querySelector('[data-m=why]').parentNode.before(box);
- box.querySelector('[data-tl]').onclick=e=>{e.stopPropagation();if(busy)return;if(rec)return rec.finish();if(asr)start()};
+ box.querySelector('[data-tl]').onclick=e=>{e.stopPropagation();if(busy)return;if(rec){stop();say('تم الإيقاف');btn('ابدأ القراءة');return}if(asr)startLive()};
  if(!asr){busy=true;say('جارٍ تجهيز المعلّم…');btn('انتظر…');
   try{await load()}catch(e){busy=false;box.remove();localStorage.removeItem('tf');return sheet('تعذّر التشغيل: '+(e&&e.code==='needs_connection'?'يلزم اتصال بالإنترنت':errText(e)))}busy=false}
- say('المس آية ثم اضغط «ابدأ القراءة»');btn('ابدأ القراءة')}
+ say('اضغط «ابدأ القراءة» وسأسمعك وأصحح وأنتقل بين الآيات');btn('ابدأ القراءة')}
 new MutationObserver(()=>{const m=document.querySelector('.mus [data-m=why]');if(m&&!m.parentNode.querySelector('[data-tlo]')){const b=document.createElement('button');b.textContent='تعليمية';b.dataset.tlo=1;b.onclick=e=>{e.stopPropagation();open()};m.after(b)}
  if(rec&&box&&!box.isConnected)stop()}).observe(document.body,{childList:true,subtree:true});
 })();
