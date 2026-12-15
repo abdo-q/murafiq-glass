@@ -1112,9 +1112,9 @@ cal(x,y,t){let r=0;for(let k=0;k<3;k++){const sx=.25+Math.sin(t*.3+k*2.1)*.22,sy
 notes(x,y,t){const a=x+.07*Math.sin(y*7+t*.3),b=y+.05*Math.sin(x*12-t*.25),v=Math.sin((a*3+b*2)*6+Math.sin(b*4+t*.4)*2+t*.3),w=sm(.5,.98,v)*.26,l=Math.pow(Math.abs(Math.cos(v*3)),40)*.16,e=sm(.7,1,b)*.12;o[0]=255-l*40;o[1]=253-w*150-l*130-e*60;o[2]=247-w*160-l*130-e*70},
 quran(x,y,t){const a=Math.sin(x*9+t*.4+Math.sin(y*6-t*.3)*1.6)*.5+.5,k=a*Math.pow(1-y,2)*.42;o[0]=255;o[1]=255-k*150;o[2]=255-k*160},
 set(x,y,t){const a=Math.sin(x*11+t*.4+Math.sin(y*6-t*.3)*2)*.5+.5,k=a*(.12+.3*Math.pow(1-y,2));o[0]=255;o[1]=255-k*150;o[2]=255-k*160}};
-function fit(){const a=$('app');W=Math.max(40,a.clientWidth/9|0);H=Math.max(70,a.clientHeight/9|0);cv.width=W;cv.height=H;img=cx.createImageData(W,H)}
+function fit(){const a=$('app');W=Math.max(48,a.clientWidth/6|0);H=Math.max(80,a.clientHeight/6|0);cv.width=W;cv.height=H;img=cx.createImageData(W,H)}
 function draw(){if(!img)return;const f=SH[BGO||tab]||SH.today,d=img.data;let p=0;for(let j=0;j<H;j++){const y=j/H;for(let i=0;i<W;i++){f(i/W*.5,y,T);d[p++]=o[0];d[p++]=o[1];d[p++]=o[2];d[p++]=255}}cx.putImageData(img,0,0)}
-function frame(ts){requestAnimationFrame(frame);if(ts-last<(S.anim?120:66)||document.hidden||ts-(window.__scr||0)<180)return;const bk=BGO||tab;if((!S.anim||window.AndroidBridge)&&lt===bk&&!dirty)return;dirty=0;last=ts;lt=bk;if(S.anim&&!window.AndroidBridge)T+=.12;draw();drawUI()}
+let gap=66;function frame(ts){requestAnimationFrame(frame);if(ts-last<gap||document.hidden||ts-(window.__scr||0)<150)return;const bk=BGO||tab;if(!S.anim&&lt===bk&&!dirty)return;dirty=0;const dtm=ts-last;last=ts;lt=bk;if(S.anim)T+=.066*Math.min(4,Math.max(1,dtm/66));const t0=performance.now();draw();drawUI();gap=Math.min(250,Math.max(66,(performance.now()-t0)*3))}
 const sdS=(px,py,ax,ay,bx,by)=>{const pax=px-ax,pay=py-ay,bax=bx-ax,bay=by-ay,h=Math.min(1,Math.max(0,(pax*bax+pay*bay)/(bax*bax+bay*bay)));return Math.hypot(pax-bax*h,pay-bay*h)};
 const sdB=(px,py,hx,hy,r)=>{const qx=Math.abs(px)-hx+r,qy=Math.abs(py)-hy+r;return Math.hypot(Math.max(qx,0),Math.max(qy,0))+Math.min(Math.max(qx,qy),0)-r};
 const cov=(d,w)=>1-sm(w-.07,w+.07,Math.abs(d)),fil=d=>1-sm(-.07,.07,d),mxa=Math.max;
