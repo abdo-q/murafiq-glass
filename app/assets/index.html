@@ -967,8 +967,8 @@ const audioUrl=(rc,n)=>rc&&rc.set.has(n)?rc.sv+String(n).padStart(3,'0')+'.mp3':
 const shortN=s=>s.split(' ').slice(0,2).join(' ');
 
 const FBR=[['مشاري راشد العفاسي','https://server8.mp3quran.net/afs/'],['عبدالباسط عبدالصمد','https://server7.mp3quran.net/basit/'],['عبدالرحمن السديس','https://server11.mp3quran.net/sds/'],['سعود الشريم','https://server7.mp3quran.net/shur/'],['محمود خليل الحصري','https://server13.mp3quran.net/husr/'],['محمد صديق المنشاوي','https://server10.mp3quran.net/minsh/'],['ماهر المعيقلي','https://server12.mp3quran.net/maher/'],['سعد الغامدي','https://server7.mp3quran.net/s_gmd/']];
-function useFB(){const all=new Set(Array.from({length:114},(_,i)=>i+1));
- QD.rec=FBR.map((x,i)=>({id:9000+i,name:x[0],n:nz(x[0]),sv:x[1],set:all,mn:'حفص عن عاصم - مرتل'}));
+const HUS_SV='https://www.el-hosary.com/Elmojawed/'; function husFix(){const all=new Set(Array.from({length:114},(_,i)=>i+1));(QD.rec||[]).forEach(r=>{if(r&&r.n&&r.n.includes(nz('الحصري'))){r.sv=HUS_SV;r.set=all;r.mn='الحصري - مجوّد'}})} function useFB(){const all=new Set(Array.from({length:114},(_,i)=>i+1));
+ QD.rec=FBR.map((x,i)=>({id:9000+i,name:x[0],n:nz(x[0]),sv:x[1],set:all,mn:'حفص عن عاصم - مرتل'}));husFix();
  QD.cur=[];CUR.forEach(([k,wp,pic,pic2])=>{const r=QD.rec.find(x=>!x.wp&&x.n.includes(nz(k)));if(r){r.wp=wp;r.pic=PICS[wp]||pic;r.pic2=pic2;QD.cur.push(r)}});
  QD.ok=true;QD.err=false;QD.fb=true;const Q=QS();if(!recById(Q.r)){Q.r=(QD.cur[0]||QD.rec[0]).id;save()}}
 function loadQ(){QD.busy=true;QD.err=false;
@@ -976,7 +976,7 @@ function loadQ(){QD.busy=true;QD.err=false;
  b=fetch('https://api.alquran.cloud/v1/surah').then(r=>r.json()).then(j=>{QD.sj=j.data}).catch(()=>{});
  return Promise.all([a,b]).then(([j])=>{
   QD.rec=(j.reciters||[]).map(r=>{const ms=r.moshaf||[],m=ms.find(x=>/مرتل/.test(x.name)&&/حفص/.test(x.name))||ms.find(x=>/حفص/.test(x.name))||ms[0];if(!m||!m.server)return null;
-   return{id:r.id,name:r.name,n:nz(r.name),sv:m.server.endsWith('/')?m.server:m.server+'/',set:new Set(String(m.surah_list||'').split(',').map(Number)),mn:String(m.name||'').replace(/^رواية\s*/,'')}}).filter(Boolean);
+   return{id:r.id,name:r.name,n:nz(r.name),sv:m.server.endsWith('/')?m.server:m.server+'/',set:new Set(String(m.surah_list||'').split(',').map(Number)),mn:String(m.name||'').replace(/^رواية\s*/,'')}}).filter(Boolean);husFix();
   QD.cur=[];CUR.forEach(([k,wp,pic,pic2])=>{const kk=nz(k),r=QD.rec.find(x=>!x.wp&&x.n.includes(kk));if(r){r.wp=wp;r.pic=PICS[wp]||pic;r.pic2=pic2;QD.cur.push(r)}});
   const Q=QS();if(!recById(Q.r)){const d=QD.cur[1]||QD.cur[0]||QD.rec[0];if(d)Q.r=d.id}
   if(!QD.rec.length)throw 0;QD.ok=true;QD.err=false;QD.fb=false;
@@ -4527,14 +4527,14 @@ const sel=`style="padding:8px;border-radius:12px;border:1.5px solid rgba(0,0,0,.
 const card=()=>`<div class="card glass a v13card" style="--i:7;margin-top:12px"><b class="v13t">مقتطفات تلاوة</b>
 <small style="display:block;margin-bottom:10px;color:var(--sub);font-size:12px">آيات مشهورة بصوت ${RC[cs.r][0]}، أو اختر الآيات بنفسك</small>
 <select id="clr" ${sel} style="width:100%;margin-bottom:8px">${RC.map((x,i)=>`<option value="${i}" ${i===cs.r?'selected':''}>${x[0]}</option>`).join('')}</select>
-<button class="chip ${cur==='L'?'on':''}" data-cl="L" style="justify-content:space-between;display:flex;width:100%;margin-bottom:8px"><span>سورة النجم كاملة · الحصري (تسجيل خاص)</span><span>${cur==='L'?'إيقاف':'تشغيل'}</span></button><div style="display:grid;gap:8px">${PS.map((c,i)=>`<button class="chip ${cur==='p'+i?'on':''}" data-cl="p${i}" style="justify-content:space-between;display:flex;width:100%"><span>${c[0]}</span><span>${cur==='p'+i?'إيقاف':'تشغيل'}</span></button>`).join('')}</div>
+<button class="chip ${cur==='L'?'on':''}" data-cl="L" style="justify-content:space-between;display:flex;width:100%;margin-bottom:8px"><span>سورة النجم كاملة · الحصري (تسجيل خاص)</span><span>${cur==='L'?'إيقاف':'تشغيل'}</span></button><button class="chip ${cur==='H'?'on':''}" data-cl="H" style="justify-content:space-between;display:flex;width:100%;margin-bottom:8px"><span>سورة ${cs.s} كاملة · الحصري (المجوّد)</span><span>${cur==='H'?'إيقاف':'تشغيل'}</span></button><div style="display:grid;gap:8px">${PS.map((c,i)=>`<button class="chip ${cur==='p'+i?'on':''}" data-cl="p${i}" style="justify-content:space-between;display:flex;width:100%"><span>${c[0]}</span><span>${cur==='p'+i?'إيقاف':'تشغيل'}</span></button>`).join('')}</div>
 <div style="display:flex;gap:6px;margin-top:10px;align-items:center"><input id="cls" type="number" min="1" max="114" value="${cs.s}" ${sel} style="width:30%" aria-label="رقم السورة"><input id="cla" type="number" min="1" value="${cs.a}" ${sel} style="width:25%" aria-label="من آية"><input id="clb" type="number" min="1" value="${cs.b}" ${sel} style="width:25%" aria-label="إلى آية"><button class="chip ${cur==='c'?'on':''}" data-cl="c" style="flex:1">${cur==='c'?'إيقاف':'تشغيل'}</button></div>
 <small style="display:block;margin-top:6px;color:var(--sub);font-size:11.5px">رقم السورة، من آية، إلى آية (حتى ٣١ آية)</small></div>`;
 const _t=pages.today;pages.today=function(){const h=_t.apply(this,arguments);return h.replace('<div class="sec a" style="--i:7">',card()+'<div class="sec a" style="--i:7">')};
 document.addEventListener('change',e=>{if(e.target.id==='clr'){cs.r=+e.target.value;stop();render()}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cl]');if(!b)return;const k=b.dataset.cl;
  if(k==='L'){try{QA.pause()}catch(_){}if(cur==='L'){stop();render();return}stop();cur='L';au=new Audio('audio/najm_husary.mp3');au.onended=()=>{stop();render()};au.onerror=()=>{stop();axToast('تعذّر التشغيل','الملف غير متاح');render()};au.play().catch(()=>{stop();render()});render()}
- else if(k==='c'){cs.s=+$('cls').value||1;cs.a=+$('cla').value||1;cs.b=+$('clb').value||cs.a;play('c',cs.r,cs.s,cs.a,cs.b)}
+ else if(k==='H'){try{QA.pause()}catch(_){}if(cur==='H'){stop();render();return}cs.s=Math.min(114,Math.max(1,+$('cls').value||cs.s));stop();cur='H';au=new Audio('https://www.el-hosary.com/Elmojawed/'+p3(cs.s)+'.mp3');au.onended=()=>{stop();render()};au.onerror=()=>{stop();axToast('تعذّر التشغيل','تحقق من الاتصال');render()};au.play().catch(()=>{stop();render()});render()} else if(k==='c'){cs.s=+$('cls').value||1;cs.a=+$('cla').value||1;cs.b=+$('clb').value||cs.a;play('c',cs.r,cs.s,cs.a,cs.b)}
  else{const c=PS[+k.slice(1)];play(k,cs.r,c[1],c[2],c[3])}});
 })();
 </script>
