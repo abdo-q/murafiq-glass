@@ -32,5 +32,7 @@
     invoke-static {p1}, Lcom/rafeeq/almuslim/PrayerLockService;->start(Landroid/content/Context;)V
 
     :cond_0
+    invoke-static {p1}, Lcom/rafeeq/almuslim/ShieldX;->boot(Landroid/content/Context;)V
+
     return-void
 .end method

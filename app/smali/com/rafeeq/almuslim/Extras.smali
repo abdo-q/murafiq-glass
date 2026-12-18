@@ -32,7 +32,25 @@
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v0
     if-nez v0, :linfo
+    const-string v0, "shieldInfo"
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    if-nez v0, :sinfo
+    const-string v0, "shieldStart"
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    if-nez v0, :sstart
     const/4 v0, 0x0
+    return-object v0
+
+    :sinfo
+    invoke-static {p0}, Lcom/rafeeq/almuslim/ShieldX;->info(Landroid/app/Activity;)Ljava/lang/String;
+    move-result-object v0
+    return-object v0
+
+    :sstart
+    invoke-static {p0}, Lcom/rafeeq/almuslim/ShieldX;->start(Landroid/app/Activity;)Ljava/lang/String;
+    move-result-object v0
     return-object v0
 
     :linfo
