@@ -285,7 +285,7 @@ body.noanim .pg-today h1 .gl::after{animation:none;background-position:-200% 0}
 .noanim .emp .l{stroke-dashoffset:0}
 .note .more{display:block;font-style:normal;font-size:12px;font-weight:600;color:#8a8a90;margin-top:5px}
 .fxc{position:absolute;pointer-events:none;z-index:2}
-#app{filter:hue-rotate(var(--h,140deg)) saturate(.9)}
+#app>*{filter:hue-rotate(var(--h,140deg)) saturate(.9)}
 .dtb{display:flex;align-items:center;gap:8px;text-align:start;color:var(--ink);font-weight:700}
 .dtb .px{color:var(--red)}
 .dlg.dp>.dpc{max-width:340px;padding:16px;background:rgba(255,255,255,.6);backdrop-filter:blur(30px) saturate(210%);-webkit-backdrop-filter:blur(30px) saturate(210%);border:1px solid rgba(255,255,255,.85);box-shadow:0 20px 50px rgba(120,20,12,.25),inset 0 1.5px 0 #fff;animation:boing .45s cubic-bezier(.3,1.6,.5,1) both}
@@ -4527,13 +4527,14 @@ const sel=`style="padding:8px;border-radius:12px;border:1.5px solid rgba(0,0,0,.
 const card=()=>`<div class="card glass a v13card" style="--i:7;margin-top:12px"><b class="v13t">مقتطفات تلاوة</b>
 <small style="display:block;margin-bottom:10px;color:var(--sub);font-size:12px">آيات مشهورة بصوت ${RC[cs.r][0]}، أو اختر الآيات بنفسك</small>
 <select id="clr" ${sel} style="width:100%;margin-bottom:8px">${RC.map((x,i)=>`<option value="${i}" ${i===cs.r?'selected':''}>${x[0]}</option>`).join('')}</select>
-<div style="display:grid;gap:8px">${PS.map((c,i)=>`<button class="chip ${cur==='p'+i?'on':''}" data-cl="p${i}" style="justify-content:space-between;display:flex;width:100%"><span>${c[0]}</span><span>${cur==='p'+i?'إيقاف':'تشغيل'}</span></button>`).join('')}</div>
+<button class="chip ${cur==='L'?'on':''}" data-cl="L" style="justify-content:space-between;display:flex;width:100%;margin-bottom:8px"><span>سورة النجم كاملة · الحصري (تسجيل خاص)</span><span>${cur==='L'?'إيقاف':'تشغيل'}</span></button><div style="display:grid;gap:8px">${PS.map((c,i)=>`<button class="chip ${cur==='p'+i?'on':''}" data-cl="p${i}" style="justify-content:space-between;display:flex;width:100%"><span>${c[0]}</span><span>${cur==='p'+i?'إيقاف':'تشغيل'}</span></button>`).join('')}</div>
 <div style="display:flex;gap:6px;margin-top:10px;align-items:center"><input id="cls" type="number" min="1" max="114" value="${cs.s}" ${sel} style="width:30%" aria-label="رقم السورة"><input id="cla" type="number" min="1" value="${cs.a}" ${sel} style="width:25%" aria-label="من آية"><input id="clb" type="number" min="1" value="${cs.b}" ${sel} style="width:25%" aria-label="إلى آية"><button class="chip ${cur==='c'?'on':''}" data-cl="c" style="flex:1">${cur==='c'?'إيقاف':'تشغيل'}</button></div>
 <small style="display:block;margin-top:6px;color:var(--sub);font-size:11.5px">رقم السورة، من آية، إلى آية (حتى ٣١ آية)</small></div>`;
 const _t=pages.today;pages.today=function(){const h=_t.apply(this,arguments);return h.replace('<div class="sec a" style="--i:7">',card()+'<div class="sec a" style="--i:7">')};
 document.addEventListener('change',e=>{if(e.target.id==='clr'){cs.r=+e.target.value;stop();render()}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cl]');if(!b)return;const k=b.dataset.cl;
- if(k==='c'){cs.s=+$('cls').value||1;cs.a=+$('cla').value||1;cs.b=+$('clb').value||cs.a;play('c',cs.r,cs.s,cs.a,cs.b)}
+ if(k==='L'){try{QA.pause()}catch(_){}if(cur==='L'){stop();render();return}stop();cur='L';au=new Audio('audio/najm_husary.mp3');au.onended=()=>{stop();render()};au.onerror=()=>{stop();axToast('تعذّر التشغيل','الملف غير متاح');render()};au.play().catch(()=>{stop();render()});render()}
+ else if(k==='c'){cs.s=+$('cls').value||1;cs.a=+$('cla').value||1;cs.b=+$('clb').value||cs.a;play('c',cs.r,cs.s,cs.a,cs.b)}
  else{const c=PS[+k.slice(1)];play(k,cs.r,c[1],c[2],c[3])}});
 })();
 </script>
