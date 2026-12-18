@@ -4497,5 +4497,19 @@ wear();lq();setLogo();setInterval(setLogo,60000);
 const run=()=>{try{if(S.onb&&S.gender)today()}catch(e){console.error(e)}};setTimeout(run,2500);setInterval(run,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)run()});
 })();
 </script>
+<script>/* نسخة احتياطية: تصدير واسترجاع كل البيانات والإعدادات */
+(()=>{
+const dump=()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);o[k]=localStorage.getItem(k)}return JSON.stringify({app:'wijha',v:1,at:Date.now(),data:o})};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}};
+const _ps=pages.set;pages.set=function(){const h=_ps.apply(this,arguments);if(!h.includes('v13card'))return h;
+ return h.replace(/(<h1 class="a" style="--i:1">الإعدادات<\/h1>)/,'$1<div class="card glass a v13card" style="--i:3;margin-top:12px"><b class="v13t">نسخة احتياطية</b><small style="display:block;margin-bottom:10px;color:var(--sub);font-size:12px">تحفظ مهامك وسلسلتك ومستواك وإعداداتك. احتفظ بها في ملاحظات أو رسالة لنفسك.</small><div class="v13seg"><button data-bk="out">نسخ البيانات</button><button data-bk="in">استرجاع</button></div></div>')};
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-bk]');if(!b)return;const k=b.dataset.bk;
+ if(k==='out'){const t=dump();let sh=false;try{if(navigator.share){await navigator.share({title:'نسخة وِجهة الاحتياطية',text:t});sh=true}}catch(_){}
+  if(!sh){const ok=await copy(t);axToast('النسخة الاحتياطية',ok?'تم نسخ بياناتك. الصقها في مكان آمن.':'تعذّر النسخ')}}
+ if(k==='in'){openSheet('<div class="top"><button class="link" id="bx">إلغاء</button><button class="link" id="bk" style="font-weight:700">استرجاع</button></div><div class="lbl">الصق النسخة الاحتياطية هنا</div><textarea class="t" id="bt" rows="6" style="width:100%" placeholder="{...}"></textarea>');
+  $('bx').onclick=closeSheet;$('bk').onclick=()=>{try{const j=JSON.parse($('bt').value.trim());if(j.app!=='wijha'||!j.data)throw 0;
+   Object.keys(j.data).forEach(x=>localStorage.setItem(x,j.data[x]));location.reload()}catch(_){axToast('نسخة غير صالحة','تأكد أنك نسخت النص كاملًا')}}}});
+})();
+</script>
 </body>
 </html>
