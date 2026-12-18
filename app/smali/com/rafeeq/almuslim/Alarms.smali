@@ -609,6 +609,8 @@
 
     move-result-object v1
 
+    invoke-static {p1, p2, v1}, Lcom/rafeeq/almuslim/Acts;->add(Landroid/content/Context;Landroid/content/Intent;Landroid/app/Notification$Builder;)V
+
     invoke-virtual {v1}, Landroid/app/Notification$Builder;->build()Landroid/app/Notification;
 
     move-result-object v1

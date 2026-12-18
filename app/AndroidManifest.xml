@@ -12,6 +12,7 @@
         <provider android:authorities="com.rafeeq.almuslim.audio" android:exported="true" android:name="com.rafeeq.almuslim.Adhan"/>
         <receiver android:exported="false" android:name="com.rafeeq.almuslim.Alarms"/>
         <receiver android:exported="false" android:name="com.rafeeq.almuslim.Quiet"/>
+        <receiver android:exported="false" android:name="com.rafeeq.almuslim.Acts"/>
         <receiver android:exported="false" android:name="com.rafeeq.almuslim.BootReceiver">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>

@@ -24,7 +24,16 @@
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v0
     if-nez v0, :pin
+    const-string v0, "prayedPop"
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    if-nez v0, :pop
     const/4 v0, 0x0
+    return-object v0
+
+    :pop
+    invoke-static {p0}, Lcom/rafeeq/almuslim/Acts;->pop(Landroid/content/Context;)Ljava/lang/String;
+    move-result-object v0
     return-object v0
 
     :state

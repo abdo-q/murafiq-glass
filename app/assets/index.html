@@ -4498,6 +4498,8 @@ const _bs=buildSchedule;buildSchedule=function(){const l=_bs(),now=Date.now(),d0
 const _r=render;render=function(){_r.apply(this,arguments);setLogo()};
 wear();lq();setLogo();setInterval(setLogo,60000);
 const run=()=>{try{if(S.onb&&S.gender)today()}catch(e){console.error(e)}};setTimeout(run,2500);setInterval(run,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)run()});
+const popYes=()=>{try{if(!window.AndroidBridge)return;const r=JSON.parse(AndroidBridge.call('prayedPop','{}'));if(!r||!r.ok||!r.q||!r.q.length)return;const v=PR();let ch=0;r.q.forEach(t=>{H5.forEach((ti,i)=>{if(t==='هل صليت '+PN[ti]+'؟'&&!v[i]){v[i]=1;ch=1}})});if(ch){save();render()}}catch(e){console.error(e)}};
+setTimeout(popYes,3000);setInterval(popYes,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)popYes()});
 })();
 </script>
 <script>/* نسخة احتياطية: تصدير واسترجاع كل البيانات والإعدادات */
