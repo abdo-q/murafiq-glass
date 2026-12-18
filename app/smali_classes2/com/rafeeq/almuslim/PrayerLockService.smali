@@ -188,6 +188,8 @@
     const/4 v1, 0x1
 
     .line 26
+    invoke-static {}, Lcom/rafeeq/almuslim/LockX;->beat()V
+
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v6
@@ -199,7 +201,7 @@
 
     if-eqz v0, :cond_1
 
-    invoke-static {p0, v6, v7}, Lcom/rafeeq/almuslim/LockStore;->activeWindow(Landroid/content/Context;J)Lorg/json/JSONObject;
+    invoke-static {p0, v6, v7}, Lcom/rafeeq/almuslim/LockX;->activeWindow(Landroid/content/Context;J)Lorg/json/JSONObject;
 
     move-result-object v0
 

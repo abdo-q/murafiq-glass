@@ -12,7 +12,7 @@
     .locals 0
 
     .prologue
-    .line 12
+    .line 11
     invoke-direct {p0}, Landroid/content/BroadcastReceiver;-><init>()V
 
     return-void
@@ -22,7 +22,7 @@
     .locals 6
 
     .prologue
-    .line 17
+    .line 16
     :try_start_0
     const-string v0, "t"
 
@@ -30,7 +30,7 @@
 
     move-result-object v0
 
-    .line 18
+    .line 17
     if-eqz v0, :cond_0
 
     const-string v1, "\u0647\u0644 \u0635\u0644\u064a\u062a"
@@ -41,12 +41,12 @@
 
     if-nez v1, :cond_1
 
-    .line 23
+    .line 22
     :cond_0
     :goto_0
     return-void
 
-    .line 19
+    .line 18
     :cond_1
     const-string v1, "id"
 
@@ -56,7 +56,7 @@
 
     move-result v1
 
-    .line 20
+    .line 19
     new-instance v2, Landroid/app/Notification$Action$Builder;
 
     const/4 v3, 0x0
@@ -77,7 +77,7 @@
 
     invoke-virtual {p2, v2}, Landroid/app/Notification$Builder;->addAction(Landroid/app/Notification$Action;)Landroid/app/Notification$Builder;
 
-    .line 21
+    .line 20
     new-instance v2, Landroid/app/Notification$Action$Builder;
 
     const/4 v3, 0x0
@@ -102,7 +102,7 @@
 
     goto :goto_0
 
-    .line 22
+    .line 21
     :catch_0
     move-exception v0
 
@@ -113,14 +113,14 @@
     .locals 3
 
     .prologue
-    .line 26
+    .line 25
     new-instance v1, Landroid/content/Intent;
 
     const-class v0, Lcom/rafeeq/almuslim/Acts;
 
     invoke-direct {v1, p0, v0}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    .line 27
+    .line 26
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -151,22 +151,22 @@
 
     invoke-virtual {v1, v0}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 28
+    .line 27
     const-string v0, "a"
 
     invoke-virtual {v1, v0, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 29
+    .line 28
     const-string v0, "t"
 
     invoke-virtual {v1, v0, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 30
+    .line 29
     const-string v0, "id"
 
     invoke-virtual {v1, v0, p3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
-    .line 31
+    .line 30
     mul-int/lit8 v2, p3, 0x2
 
     const-string v0, "yes"
@@ -349,7 +349,7 @@
     .locals 7
 
     .prologue
-    .line 38
+    .line 37
     :try_start_0
     const-string v0, "id"
 
@@ -359,7 +359,7 @@
 
     move-result v2
 
-    .line 39
+    .line 38
     const-string v0, "yes"
 
     const-string v1, "a"
@@ -374,7 +374,7 @@
 
     if-eqz v0, :cond_1
 
-    .line 40
+    .line 39
     const-string v0, "wijha_acts"
 
     const/4 v1, 0x0
@@ -383,7 +383,7 @@
 
     move-result-object v1
 
-    .line 41
+    .line 40
     const-string v0, "q"
 
     const-string v3, ""
@@ -392,12 +392,15 @@
 
     move-result-object v3
 
-    .line 42
+    .line 41
     const-string v0, "t"
 
     invoke-virtual {p2, v0}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
+
+    .line 42
+    invoke-static {p1, v0}, Lcom/rafeeq/almuslim/LockX;->markDone(Landroid/content/Context;Ljava/lang/String;)V
 
     .line 43
     invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;

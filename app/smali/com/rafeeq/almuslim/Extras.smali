@@ -28,7 +28,16 @@
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v0
     if-nez v0, :pop
+    const-string v0, "lockInfo"
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    if-nez v0, :linfo
     const/4 v0, 0x0
+    return-object v0
+
+    :linfo
+    invoke-static {p0}, Lcom/rafeeq/almuslim/LockX;->info(Landroid/content/Context;)Ljava/lang/String;
+    move-result-object v0
     return-object v0
 
     :pop

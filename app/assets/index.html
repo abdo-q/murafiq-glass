@@ -2746,7 +2746,7 @@ const setPass=next=>{pad6('أنشئ رمزًا من ٤ أرقام',a=>{setTimeou
 const auth=next=>{const c=C();if(!c.hash)return setPass(next);pad6('أدخل رمز القفل',async v=>{if(await hash(v,c.salt)!==c.hash)return false;next()})};
 function windows(){const c=C(),out=[],now=Date.now(),d0=dayOf(new Date());if(S.rest&&S.rest.on)return out;
  for(let k=0;k<14;k++){const d=new Date(d0);d.setDate(d.getDate()+k);const t=times(d);[0,2,3,4,5].forEach(p=>{const a=+t[p],b=a+c.min*6e4;if(b>now)out.push({from:a,to:b,name:PN[p]})})}
- if(c.until){const t0=times(d0),t1=times(new Date(+d0+864e5)),v=PR(),L=[0,2,3,4,5],g=15*6e4;L.forEach((p,i)=>{const a=+t0[p]+g,e=i<4?+t0[L[i+1]]:+t1[0];if(!v[i]&&now>=a&&now<e)out.push({from:a,to:e,name:PN[p]})})}
+ if(c.until){const t0=times(d0),t1=times(new Date(+d0+864e5)),v=PR(),L=[0,2,3,4,5],g=15*6e4;L.forEach((p,i)=>{const a=+t0[p]+g,e=i<4?+t0[L[i+1]]:+t1[0];if(!v[i]&&now>=a&&now<e)out.push({from:a,to:e,name:PN[p],u:1,k:'u'+Math.floor(+d0/864e5)+'_'+p})})}
  return out}
 let sig='';
 function push(){const p=P(),c=C();if(!p)return;const data={enabled:c.on,apps:c.apps,hash:c.hash,salt:c.salt,windows:c.on?windows():[]},s=JSON.stringify(data);if(s!==sig){sig=s;p.update(data).catch(()=>{sig=''})}}
