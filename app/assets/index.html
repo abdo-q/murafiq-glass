@@ -2754,15 +2754,17 @@ setInterval(push,8000);setTimeout(push,3000);
 async function screen(){const c=C(),p=P(),d=document.createElement('div');d.className='fs lk';d.style.zIndex=33;$('app').append(d);
  let apps=[],perm=false;
  if(p){try{apps=(await p.getApps()).apps;perm=(await p.status()).granted}catch(e){}}
+ const gi=()=>{try{return window.AndroidBridge?JSON.parse(AndroidBridge.call('lockInfo','{}')):null}catch(e){return null}};let inf=gi();
  const hj=new Date().toLocaleDateString('ar-EG-u-ca-islamic-umalqura',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  const draw=()=>{d.innerHTML=`<div class="lkh"><button class="x">إغلاق</button><span class="lkd">${hj}</span></div><div class="lkb">${LKI}</div><h2 class="lkt">قفل التطبيقات وقت الصلاة</h2>${p?`<div class="lkc"><span>تفعيل القفل</span><button class="sw ${c.on?'on':''}" data-l="on"><i></i></button></div>
+ ${inf&&inf.ok?`<div class="lkc" style="flex-direction:column;align-items:flex-start;gap:4px;font-size:13px;opacity:.85"><span>حالة الخدمة: ${inf.alive?'شغالة':(inf.enabled&&inf.perm?'واقفة':'غير مفعّلة')}</span><span>الإذن: ${inf.perm?'ممنوح':'ناقص'}</span><span>النوافذ المجدولة: ${AR(inf.w||0)}</span>${inf.active?`<span>مقفول الآن: ${esc(String(inf.active))}</span>`:''}</div>`:''}
  ${perm?'':'<div class="lkc"><button class="lkp" data-l="perm" style="flex:1">امنح إذن «الظهور فوق التطبيقات» و«بيانات الاستخدام» ليعمل القفل</button></div>'}
  <div class="lkc"><span>مدة القفل بعد الأذان</span><select data-l="min">${[10,15,20,30,45].map(m=>`<option value="${m}" ${c.min===m?'selected':''}>${AR(m)} دقيقة</option>`).join('')}</select><button class="lks" data-l="pw">تغيير الرمز</button></div>
  <div class="al">${apps.length?`<div class="lkc"><button class="${c.until?'lkp':'lks'}" data-l="until" style="flex:1">${c.until?'قفل حتى أصلّي: مفعّل':'قفل حتى أصلّي: متوقف'}</button></div><div class="lkc">${apps.every(a=>c.apps.includes(a.id))?'<button class="lks" data-l="none" style="flex:1">إلغاء تحديد الكل</button>':'<button class="lkp" data-l="all" style="flex:1">تحديد الكل</button>'}</div>`:''}${apps.map(a=>`<label>${a.icon?`<img alt="" src="data:image/png;base64,${a.icon}">`:''}<span>${esc(a.name)}</span><input type="checkbox" data-pkg="${esc(a.id)}" ${c.apps.includes(a.id)?'checked':''}></label>`).join('')||'<div class="empty">لا توجد تطبيقات</div>'}</div>`
  :`<div class="lkc lkn"><p>هذه الميزة تعمل في نسخة أندرويد (APK) فقط، لأن المتصفح لا يستطيع رؤية تطبيقات جهازك أو إغلاقها.</p><button class="lkp" data-l="demo">تجربة شكل شاشة الرمز</button></div>`}`};
  draw();
  d.onclick=async e=>{if(e.target.closest('.x')){sfx('tap');return d.remove()}const b=e.target.closest('[data-l]');if(!b)return;const k=b.dataset.l;sfx('tap');
-  if(k==='until'){c.until=!c.until;save();push();draw()}
+  if(k==='until'){c.until=!c.until;save();push();inf=gi();draw()}
   else if(k==='all'||k==='none'){c.apps=k==='all'?apps.map(a=>a.id):[];save();push();draw()}
   else if(k==='on'){if(!c.on){const go=()=>{c.on=true;save();push();draw()};c.hash?go():setPass(go)}else auth(()=>{c.on=false;save();push();draw()})}
   else if(k==='perm'){await p.openSettings();setTimeout(async()=>{perm=(await p.status()).granted;draw()},500)}
