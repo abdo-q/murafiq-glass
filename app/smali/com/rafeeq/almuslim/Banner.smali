@@ -675,6 +675,12 @@
 
     .line 37
     :cond_1
+    invoke-static {p0, p1, p2}, Lcom/rafeeq/almuslim/BannerLock;->lock(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
     move-result-object v0
