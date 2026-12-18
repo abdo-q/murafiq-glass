@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">مرافق المسلم</string>
-    <string name="title_activity_main">مرافق المسلم</string>
+    <string name="app_name">وِجهة</string>
+    <string name="title_activity_main">وِجهة</string>
     <string name="package_name">com.rafeeq.almuslim</string>
     <string name="custom_url_scheme">com.rafeeq.almuslim</string>
     <string name="lock_channel_name">قفل التطبيقات وقت الصلاة</string>
