@@ -26,7 +26,7 @@
     .locals 0
 
     .prologue
-    .line 131
+    .line 138
     iput-object p1, p0, Lcom/rafeeq/almuslim/Shield$2;->this$0:Lcom/rafeeq/almuslim/Shield;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,10 +40,10 @@
     .locals 1
 
     .prologue
-    .line 131
+    .line 138
     iget-object v0, p0, Lcom/rafeeq/almuslim/Shield$2;->this$0:Lcom/rafeeq/almuslim/Shield;
 
-    invoke-virtual {v0}, Lcom/rafeeq/almuslim/Shield;->refresh()V
+    invoke-virtual {v0}, Lcom/rafeeq/almuslim/Shield;->loop()V
 
     return-void
 .end method

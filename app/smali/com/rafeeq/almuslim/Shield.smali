@@ -53,6 +53,8 @@
     .end annotation
 .end field
 
+.field static volatile starting:Z
+
 
 # instance fields
 .field pool:Ljava/util/concurrent/ExecutorService;
@@ -79,21 +81,21 @@
 
     const/4 v3, 0x0
 
-    .line 34
+    .line 35
     new-instance v0, Ljava/util/HashSet;
 
     invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
 
     sput-object v0, Lcom/rafeeq/almuslim/Shield;->set:Ljava/util/HashSet;
 
-    .line 35
+    .line 36
     new-instance v0, Ljava/lang/Object;
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
     sput-object v0, Lcom/rafeeq/almuslim/Shield;->LK:Ljava/lang/Object;
 
-    .line 36
+    .line 37
     new-array v0, v5, [Ljava/lang/String;
 
     const-string v1, "1.1.1.3"
@@ -106,7 +108,7 @@
 
     sput-object v0, Lcom/rafeeq/almuslim/Shield;->UP:[Ljava/lang/String;
 
-    .line 37
+    .line 38
     const/16 v0, 0xa
 
     new-array v0, v0, [Ljava/lang/String;
@@ -163,7 +165,7 @@
 
     sput-object v0, Lcom/rafeeq/almuslim/Shield;->HJ:[Ljava/lang/String;
 
-    .line 39
+    .line 40
     const/16 v0, 0xe
 
     new-array v0, v0, [Ljava/lang/String;
@@ -244,7 +246,7 @@
 
     sput-object v0, Lcom/rafeeq/almuslim/Shield;->KW:[Ljava/lang/String;
 
-    .line 41
+    .line 42
     const/16 v0, 0x18
 
     new-array v0, v0, [Ljava/lang/String;
@@ -385,7 +387,7 @@
 
     sput-object v0, Lcom/rafeeq/almuslim/Shield;->EXTRA:[Ljava/lang/String;
 
-    .line 46
+    .line 47
     new-instance v0, Ljava/util/HashSet;
 
     sget-object v1, Lcom/rafeeq/almuslim/Shield;->EXTRA:[Ljava/lang/String;
@@ -398,7 +400,7 @@
 
     sput-object v0, Lcom/rafeeq/almuslim/Shield;->extra:Ljava/util/HashSet;
 
-    .line 47
+    .line 48
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
@@ -422,7 +424,7 @@
     .locals 3
 
     .prologue
-    .line 103
+    .line 112
     :try_start_0
     const-string v0, "shield_alert"
 
@@ -432,19 +434,19 @@
 
     invoke-static {p0, v0, v1, v2}, Lcom/rafeeq/almuslim/Shield;->channel(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;I)V
 
-    .line 104
+    .line 113
     new-instance v0, Landroid/content/Intent;
 
     const-class v1, Lcom/rafeeq/almuslim/ShieldAct;
 
     invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    .line 105
+    .line 114
     const/high16 v1, 0x10000000
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 106
+    .line 115
     const/16 v1, 0x1178
 
     const/high16 v2, 0xc000000
@@ -453,7 +455,7 @@
 
     move-result-object v0
 
-    .line 107
+    .line 116
     const-string v1, "shield_alert"
 
     invoke-static {p0, v1}, Lcom/rafeeq/almuslim/Shield;->nb(Landroid/content/Context;Ljava/lang/String;)Landroid/app/Notification$Builder;
@@ -468,12 +470,12 @@
 
     const-string v2, "\u0627\u0636\u063a\u0637 \u0644\u0625\u0639\u0627\u062f\u0629 \u0627\u0644\u062a\u0641\u0639\u064a\u0644 \u0627\u0644\u0622\u0646"
 
-    .line 108
+    .line 117
     invoke-virtual {v1, v2}, Landroid/app/Notification$Builder;->setContentText(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;
 
     move-result-object v1
 
-    .line 109
+    .line 118
     invoke-virtual {v1, v0}, Landroid/app/Notification$Builder;->setContentIntent(Landroid/app/PendingIntent;)Landroid/app/Notification$Builder;
 
     move-result-object v0
@@ -488,7 +490,7 @@
 
     move-result-object v1
 
-    .line 110
+    .line 119
     const-string v0, "notification"
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
@@ -503,11 +505,11 @@
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 112
+    .line 121
     :goto_0
     return-void
 
-    .line 111
+    .line 120
     :catch_0
     move-exception v0
 
@@ -522,7 +524,7 @@
 
     const/4 v1, 0x0
 
-    .line 308
+    .line 317
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v0
@@ -531,17 +533,17 @@
 
     move v0, v1
 
-    .line 318
+    .line 327
     :goto_0
     return v0
 
-    .line 310
+    .line 319
     :cond_0
     sget-object v3, Lcom/rafeeq/almuslim/Shield;->set:Ljava/util/HashSet;
 
     move-object v0, p0
 
-    .line 312
+    .line 321
     :goto_1
     invoke-virtual {v3, v0}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z
 
@@ -562,7 +564,7 @@
 
     goto :goto_0
 
-    .line 313
+    .line 322
     :cond_2
     const/16 v4, 0x2e
 
@@ -570,10 +572,10 @@
 
     move-result v4
 
-    .line 314
+    .line 323
     if-gez v4, :cond_3
 
-    .line 317
+    .line 326
     sget-object v3, Lcom/rafeeq/almuslim/Shield;->KW:[Ljava/lang/String;
 
     array-length v4, v3
@@ -595,7 +597,7 @@
 
     goto :goto_0
 
-    .line 315
+    .line 324
     :cond_3
     add-int/lit8 v4, v4, 0x1
 
@@ -605,7 +607,7 @@
 
     goto :goto_1
 
-    .line 317
+    .line 326
     :cond_4
     add-int/lit8 v0, v0, 0x1
 
@@ -614,7 +616,7 @@
     :cond_5
     move v0, v1
 
-    .line 318
+    .line 327
     goto :goto_0
 .end method
 
@@ -622,7 +624,7 @@
     .locals 7
 
     .prologue
-    .line 77
+    .line 86
     :try_start_0
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
@@ -630,11 +632,11 @@
 
     if-ge v0, v1, :cond_0
 
-    .line 83
+    .line 92
     :goto_0
     return-void
 
-    .line 78
+    .line 87
     :cond_0
     const-string v0, "android.app.NotificationChannel"
 
@@ -642,7 +644,7 @@
 
     move-result-object v1
 
-    .line 79
+    .line 88
     const/4 v0, 0x3
 
     new-array v0, v0, [Ljava/lang/Class;
@@ -693,7 +695,7 @@
 
     move-result-object v2
 
-    .line 80
+    .line 89
     const-string v0, "notification"
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
@@ -702,7 +704,7 @@
 
     check-cast v0, Landroid/app/NotificationManager;
 
-    .line 81
+    .line 90
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v3
@@ -735,7 +737,7 @@
 
     goto :goto_0
 
-    .line 82
+    .line 91
     :catch_0
     move-exception v0
 
@@ -748,7 +750,7 @@
     .prologue
     const/16 v5, 0x3e8
 
-    .line 335
+    .line 344
     const-class v1, Lcom/rafeeq/almuslim/Shield;
 
     monitor-enter v1
@@ -764,14 +766,14 @@
 
     if-le v0, v5, :cond_1
 
-    .line 340
+    .line 349
     :cond_0
     :goto_0
     monitor-exit v1
 
     return-void
 
-    .line 336
+    .line 345
     :cond_1
     :try_start_1
     new-instance v0, Ljava/util/HashSet;
@@ -782,7 +784,7 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 337
+    .line 346
     :try_start_2
     new-instance v2, Ljava/util/zip/GZIPInputStream;
 
@@ -803,7 +805,7 @@
     .catch Ljava/lang/Throwable; {:try_start_2 .. :try_end_2} :catch_1
     .catchall {:try_start_2 .. :try_end_2} :catchall_0
 
-    .line 338
+    .line 347
     :goto_1
     :try_start_3
     new-instance v2, Ljava/io/File;
@@ -831,7 +833,7 @@
     .catch Ljava/lang/Throwable; {:try_start_3 .. :try_end_3} :catch_0
     .catchall {:try_start_3 .. :try_end_3} :catchall_0
 
-    .line 339
+    .line 348
     :cond_2
     :goto_2
     :try_start_4
@@ -847,7 +849,7 @@
 
     goto :goto_0
 
-    .line 335
+    .line 344
     :catchall_0
     move-exception v0
 
@@ -855,13 +857,13 @@
 
     throw v0
 
-    .line 338
+    .line 347
     :catch_0
     move-exception v2
 
     goto :goto_2
 
-    .line 337
+    .line 346
     :catch_1
     move-exception v2
 
@@ -872,12 +874,12 @@
     .locals 6
 
     .prologue
-    .line 86
+    .line 95
     new-instance v0, Landroid/app/Notification$Builder;
 
     invoke-direct {v0, p0}, Landroid/app/Notification$Builder;-><init>(Landroid/content/Context;)V
 
-    .line 87
+    .line 96
     :try_start_0
     sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
 
@@ -915,17 +917,17 @@
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 88
+    .line 97
     :cond_0
     :goto_0
     const v1, 0x108002f
 
     invoke-virtual {v0, v1}, Landroid/app/Notification$Builder;->setSmallIcon(I)Landroid/app/Notification$Builder;
 
-    .line 89
+    .line 98
     return-object v0
 
-    .line 87
+    .line 96
     :catch_0
     move-exception v1
 
@@ -956,7 +958,7 @@
 
     const/4 v4, 0x0
 
-    .line 322
+    .line 331
     new-instance v1, Ljava/io/BufferedReader;
 
     new-instance v0, Ljava/io/InputStreamReader;
@@ -967,7 +969,7 @@
 
     invoke-direct {v1, v0}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
 
-    .line 324
+    .line 333
     :cond_0
     :goto_0
     invoke-virtual {v1}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
@@ -976,12 +978,12 @@
 
     if-eqz v0, :cond_2
 
-    .line 325
+    .line 334
     invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 326
+    .line 335
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v2
@@ -996,21 +998,21 @@
 
     if-eq v2, v3, :cond_0
 
-    .line 327
+    .line 336
     const-string v2, "\\s+"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object v0
 
-    .line 328
+    .line 337
     array-length v2, v0
 
     if-le v2, v5, :cond_1
 
     aget-object v0, v0, v5
 
-    .line 329
+    .line 338
     :goto_1
     const/16 v2, 0x2e
 
@@ -1038,17 +1040,17 @@
 
     goto :goto_0
 
-    .line 328
+    .line 337
     :cond_1
     aget-object v0, v0, v4
 
     goto :goto_1
 
-    .line 331
+    .line 340
     :cond_2
     invoke-virtual {v1}, Ljava/io/BufferedReader;->close()V
 
-    .line 332
+    .line 341
     return-void
 .end method
 
@@ -1064,7 +1066,7 @@
 
     const/4 v1, 0x0
 
-    .line 222
+    .line 231
     if-eqz p3, :cond_1
 
     const/16 v0, 0x10
@@ -1074,10 +1076,10 @@
 
     new-array v3, v0, [B
 
-    .line 223
+    .line 232
     invoke-static {p0, v1, v3, v1, p1}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 224
+    .line 233
     aget-byte v0, p0, v4
 
     and-int/lit8 v0, v0, 0x79
@@ -1088,7 +1090,7 @@
 
     aput-byte v0, v3, v4
 
-    .line 225
+    .line 234
     const/4 v0, 0x3
 
     or-int/lit16 v4, p2, 0x80
@@ -1097,7 +1099,7 @@
 
     aput-byte v4, v3, v0
 
-    .line 226
+    .line 235
     const/4 v0, 0x6
 
     aput-byte v1, v3, v0
@@ -1113,7 +1115,7 @@
 
     aput-byte v0, v3, v4
 
-    .line 227
+    .line 236
     const/16 v0, 0x8
 
     aput-byte v1, v3, v0
@@ -1130,10 +1132,10 @@
 
     aput-byte v1, v3, v0
 
-    .line 228
+    .line 237
     if-eqz p3, :cond_0
 
-    .line 230
+    .line 239
     add-int/lit8 v0, p1, 0x1
 
     const/16 v4, -0x40
@@ -1146,7 +1148,7 @@
 
     aput-byte v5, v3, v0
 
-    .line 231
+    .line 240
     add-int/lit8 v0, v4, 0x1
 
     aput-byte v1, v3, v4
@@ -1163,7 +1165,7 @@
 
     aput-byte v2, v3, v0
 
-    .line 232
+    .line 241
     add-int/lit8 v0, v4, 0x1
 
     aput-byte v1, v3, v4
@@ -1182,7 +1184,7 @@
 
     aput-byte v4, v3, v0
 
-    .line 233
+    .line 242
     add-int/lit8 v0, v2, 0x1
 
     aput-byte v1, v3, v2
@@ -1191,23 +1193,23 @@
 
     aput-byte v6, v3, v0
 
-    .line 234
+    .line 243
     invoke-static {p3, v1, v3, v2, v6}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 236
+    .line 245
     :cond_0
     return-object v3
 
     :cond_1
     move v0, v1
 
-    .line 222
+    .line 231
     goto :goto_0
 
     :cond_2
     move v0, v1
 
-    .line 226
+    .line 235
     goto :goto_1
 .end method
 
@@ -1215,7 +1217,7 @@
     .locals 1
 
     .prologue
-    .line 298
+    .line 307
     const-string v0, "^(www\\.)?google\\.(com?\\.)?[a-z]{2,3}$"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
@@ -1226,11 +1228,11 @@
 
     const-string v0, "forcesafesearch.google.com"
 
-    .line 304
+    .line 313
     :goto_0
     return-object v0
 
-    .line 299
+    .line 308
     :cond_0
     const-string v0, "bing.com"
 
@@ -1253,7 +1255,7 @@
 
     goto :goto_0
 
-    .line 300
+    .line 309
     :cond_2
     const-string v0, "duckduckgo.com"
 
@@ -1276,7 +1278,7 @@
 
     goto :goto_0
 
-    .line 301
+    .line 310
     :cond_4
     const-string v0, "youtube.com"
 
@@ -1304,7 +1306,7 @@
 
     const-string v0, "youtubei.googleapis.com"
 
-    .line 302
+    .line 311
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
@@ -1321,7 +1323,7 @@
 
     const-string v0, "www.youtube-nocookie.com"
 
-    .line 303
+    .line 312
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
@@ -1333,7 +1335,7 @@
 
     goto :goto_0
 
-    .line 304
+    .line 313
     :cond_6
     const/4 v0, 0x0
 
@@ -1344,27 +1346,27 @@
     .locals 2
 
     .prologue
-    .line 258
+    .line 267
     :goto_0
     array-length v0, p0
 
     if-ge p1, v0, :cond_2
 
-    .line 259
+    .line 268
     aget-byte v0, p0, p1
 
     and-int/lit16 v0, v0, 0xff
 
-    .line 260
+    .line 269
     if-nez v0, :cond_0
 
     add-int/lit8 v0, p1, 0x1
 
-    .line 264
+    .line 273
     :goto_1
     return v0
 
-    .line 261
+    .line 270
     :cond_0
     const/16 v1, 0xc0
 
@@ -1374,16 +1376,16 @@
 
     goto :goto_1
 
-    .line 262
+    .line 271
     :cond_1
     add-int/lit8 v0, v0, 0x1
 
     add-int/2addr p1, v0
 
-    .line 263
+    .line 272
     goto :goto_0
 
-    .line 264
+    .line 273
     :cond_2
     array-length v0, p0
 
@@ -1394,7 +1396,7 @@
     .locals 2
 
     .prologue
-    .line 160
+    .line 169
     aget-byte v0, p0, p1
 
     and-int/lit16 v0, v0, 0xff
@@ -1433,24 +1435,24 @@
 
     const/4 v2, 0x0
 
-    .line 163
+    .line 172
     aget-byte v0, p1, v2
 
     and-int/lit8 v0, v0, 0xf
 
     mul-int/lit8 v3, v0, 0x4
 
-    .line 164
+    .line 173
     add-int/lit8 v0, v3, 0x4
 
     invoke-static {p1, v0}, Lcom/rafeeq/almuslim/Shield;->u16([BI)I
 
     move-result v0
 
-    .line 165
+    .line 174
     add-int/lit8 v1, v3, 0x8
 
-    .line 166
+    .line 175
     add-int/lit8 v0, v0, -0x8
 
     array-length v4, p1
@@ -1461,15 +1463,15 @@
 
     move-result v0
 
-    .line 167
+    .line 176
     if-ge v0, v10, :cond_1
 
-    .line 186
+    .line 195
     :cond_0
     :goto_0
     return-void
 
-    .line 168
+    .line 177
     :cond_1
     add-int/2addr v0, v1
 
@@ -1477,23 +1479,23 @@
 
     move-result-object v0
 
-    .line 169
+    .line 178
     invoke-virtual {p0, v0}, Lcom/rafeeq/almuslim/Shield;->resolve([B)[B
 
     move-result-object v4
 
-    .line 170
+    .line 179
     if-eqz v4, :cond_0
 
-    .line 171
+    .line 180
     array-length v0, v4
 
     add-int/lit8 v0, v0, 0x1c
 
-    .line 172
+    .line 181
     new-array v5, v0, [B
 
-    .line 173
+    .line 182
     const/16 v1, 0x45
 
     aput-byte v1, v5, v2
@@ -1528,17 +1530,17 @@
 
     aput-byte v10, v5, v0
 
-    .line 174
+    .line 183
     invoke-static {p1, v9, v5, v8, v7}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 175
+    .line 184
     invoke-static {p1, v8, v5, v9, v7}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
     move v1, v2
 
     move v0, v2
 
-    .line 177
+    .line 186
     :goto_1
     const/16 v6, 0x14
 
@@ -1564,7 +1566,7 @@
 
     goto :goto_1
 
-    .line 178
+    .line 187
     :cond_2
     :goto_2
     shr-int/lit8 v1, v0, 0x10
@@ -1581,7 +1583,7 @@
 
     goto :goto_2
 
-    .line 179
+    .line 188
     :cond_3
     xor-int/lit8 v0, v0, -0x1
 
@@ -1589,7 +1591,7 @@
 
     and-int/2addr v0, v1
 
-    .line 180
+    .line 189
     const/16 v1, 0xa
 
     shr-int/lit8 v6, v0, 0x8
@@ -1604,7 +1606,7 @@
 
     aput-byte v0, v5, v1
 
-    .line 181
+    .line 190
     const/16 v0, 0x15
 
     const/16 v1, 0x35
@@ -1625,12 +1627,12 @@
 
     aput-byte v1, v5, v0
 
-    .line 182
+    .line 191
     array-length v0, v4
 
     add-int/lit8 v0, v0, 0x8
 
-    .line 183
+    .line 192
     const/16 v1, 0x18
 
     shr-int/lit8 v3, v0, 0x8
@@ -1645,14 +1647,14 @@
 
     aput-byte v0, v5, v1
 
-    .line 184
+    .line 193
     const/16 v0, 0x1c
 
     array-length v1, v4
 
     invoke-static {v4, v2, v5, v0, v1}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 185
+    .line 194
     sget-object v1, Lcom/rafeeq/almuslim/Shield;->LK:Ljava/lang/Object;
 
     monitor-enter v1
@@ -1680,7 +1682,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 115
+    .line 124
     monitor-enter p0
 
     :try_start_0
@@ -1690,48 +1692,48 @@
 
     if-eqz v1, :cond_1
 
-    .line 134
+    .line 143
     :cond_0
     :goto_0
     monitor-exit p0
 
     return-void
 
-    .line 117
+    .line 126
     :cond_1
     :try_start_1
     invoke-static {p0}, Lcom/rafeeq/almuslim/Shield;->load(Landroid/content/Context;)V
 
-    .line 118
+    .line 127
     new-instance v1, Landroid/net/VpnService$Builder;
 
     invoke-direct {v1, p0}, Landroid/net/VpnService$Builder;-><init>(Landroid/net/VpnService;)V
 
-    .line 119
+    .line 128
     const-string v2, "Shield"
 
     invoke-virtual {v1, v2}, Landroid/net/VpnService$Builder;->setSession(Ljava/lang/String;)Landroid/net/VpnService$Builder;
 
-    .line 120
+    .line 129
     const-string v2, "10.99.0.1"
 
     const/16 v3, 0x18
 
     invoke-virtual {v1, v2, v3}, Landroid/net/VpnService$Builder;->addAddress(Ljava/lang/String;I)Landroid/net/VpnService$Builder;
 
-    .line 121
+    .line 130
     const-string v2, "10.99.0.2"
 
     invoke-virtual {v1, v2}, Landroid/net/VpnService$Builder;->addDnsServer(Ljava/lang/String;)Landroid/net/VpnService$Builder;
 
-    .line 122
+    .line 131
     const-string v2, "10.99.0.2"
 
     const/16 v3, 0x20
 
     invoke-virtual {v1, v2, v3}, Landroid/net/VpnService$Builder;->addRoute(Ljava/lang/String;I)Landroid/net/VpnService$Builder;
 
-    .line 123
+    .line 132
     sget-object v2, Lcom/rafeeq/almuslim/Shield;->HJ:[Ljava/lang/String;
 
     array-length v3, v2
@@ -1749,25 +1751,25 @@
 
     goto :goto_1
 
-    .line 124
+    .line 133
     :cond_2
     const/4 v0, 0x1
 
     invoke-virtual {v1, v0}, Landroid/net/VpnService$Builder;->setBlocking(Z)Landroid/net/VpnService$Builder;
 
-    .line 125
+    .line 134
     invoke-virtual {v1}, Landroid/net/VpnService$Builder;->establish()Landroid/os/ParcelFileDescriptor;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/rafeeq/almuslim/Shield;->tun:Landroid/os/ParcelFileDescriptor;
 
-    .line 126
+    .line 135
     iget-object v0, p0, Lcom/rafeeq/almuslim/Shield;->tun:Landroid/os/ParcelFileDescriptor;
 
     if-eqz v0, :cond_0
 
-    .line 127
+    .line 136
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/rafeeq/almuslim/Shield;->stop:Z
@@ -1776,7 +1778,7 @@
 
     sput-boolean v0, Lcom/rafeeq/almuslim/Shield;->running:Z
 
-    .line 128
+    .line 137
     const/4 v0, 0x6
 
     invoke-static {v0}, Ljava/util/concurrent/Executors;->newFixedThreadPool(I)Ljava/util/concurrent/ExecutorService;
@@ -1785,23 +1787,7 @@
 
     iput-object v0, p0, Lcom/rafeeq/almuslim/Shield;->pool:Ljava/util/concurrent/ExecutorService;
 
-    .line 129
-    new-instance v0, Ljava/lang/Thread;
-
-    new-instance v1, Lcom/rafeeq/almuslim/Shield$1;
-
-    invoke-direct {v1, p0}, Lcom/rafeeq/almuslim/Shield$1;-><init>(Lcom/rafeeq/almuslim/Shield;)V
-
-    invoke-direct {v0, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
-
-    iput-object v0, p0, Lcom/rafeeq/almuslim/Shield;->th:Ljava/lang/Thread;
-
-    .line 130
-    iget-object v0, p0, Lcom/rafeeq/almuslim/Shield;->th:Ljava/lang/Thread;
-
-    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
-
-    .line 131
+    .line 138
     new-instance v0, Ljava/lang/Thread;
 
     new-instance v1, Lcom/rafeeq/almuslim/Shield$2;
@@ -1810,7 +1796,23 @@
 
     invoke-direct {v0, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
 
-    .line 132
+    iput-object v0, p0, Lcom/rafeeq/almuslim/Shield;->th:Ljava/lang/Thread;
+
+    .line 139
+    iget-object v0, p0, Lcom/rafeeq/almuslim/Shield;->th:Ljava/lang/Thread;
+
+    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
+
+    .line 140
+    new-instance v0, Ljava/lang/Thread;
+
+    new-instance v1, Lcom/rafeeq/almuslim/Shield$3;
+
+    invoke-direct {v1, p0}, Lcom/rafeeq/almuslim/Shield$3;-><init>(Lcom/rafeeq/almuslim/Shield;)V
+
+    invoke-direct {v0, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+
+    .line 141
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Ljava/lang/Thread;->setDaemon(Z)V
@@ -1822,7 +1824,7 @@
 
     goto :goto_0
 
-    .line 133
+    .line 142
     :catch_0
     move-exception v0
 
@@ -1835,7 +1837,7 @@
 
     goto :goto_0
 
-    .line 115
+    .line 124
     :catchall_0
     move-exception v0
 
@@ -1848,7 +1850,7 @@
     .locals 3
 
     .prologue
-    .line 93
+    .line 102
     const-string v0, "shield"
 
     const-string v1, "\u062f\u0631\u0639 \u0627\u0644\u062d\u0645\u0627\u064a\u0629"
@@ -1857,7 +1859,7 @@
 
     invoke-static {p0, v0, v1, v2}, Lcom/rafeeq/almuslim/Shield;->channel(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;I)V
 
-    .line 94
+    .line 103
     const-string v0, "shield"
 
     invoke-static {p0, v0}, Lcom/rafeeq/almuslim/Shield;->nb(Landroid/content/Context;Ljava/lang/String;)Landroid/app/Notification$Builder;
@@ -1872,14 +1874,14 @@
 
     const-string v1, "\u062d\u0638\u0631 \u0627\u0644\u0645\u0648\u0627\u0642\u0639 \u0627\u0644\u0625\u0628\u0627\u062d\u064a\u0629 \u0641\u064a \u0643\u0644 \u0627\u0644\u062a\u0637\u0628\u064a\u0642\u0627\u062a"
 
-    .line 95
+    .line 104
     invoke-virtual {v0, v1}, Landroid/app/Notification$Builder;->setContentText(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;
 
     move-result-object v0
 
     const/4 v1, 0x1
 
-    .line 96
+    .line 105
     invoke-virtual {v0, v1}, Landroid/app/Notification$Builder;->setOngoing(Z)Landroid/app/Notification$Builder;
 
     move-result-object v0
@@ -1888,12 +1890,12 @@
 
     move-result-object v0
 
-    .line 97
+    .line 106
     const/16 v1, 0x1177
 
     invoke-virtual {p0, v1, v0}, Lcom/rafeeq/almuslim/Shield;->startForeground(ILandroid/app/Notification;)V
 
-    .line 98
+    .line 107
     return-void
 .end method
 
@@ -1903,7 +1905,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 240
+    .line 249
     sget-object v3, Lcom/rafeeq/almuslim/Shield;->UP:[Ljava/lang/String;
 
     array-length v4, v3
@@ -1917,7 +1919,7 @@
 
     aget-object v5, v3, v2
 
-    .line 243
+    .line 252
     :try_start_0
     new-instance v1, Ljava/net/DatagramSocket;
 
@@ -1926,16 +1928,16 @@
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 244
+    .line 253
     :try_start_1
     invoke-virtual {p0, v1}, Lcom/rafeeq/almuslim/Shield;->protect(Ljava/net/DatagramSocket;)Z
 
-    .line 245
-    const/16 v6, 0xdac
+    .line 254
+    const/16 v6, 0x9c4
 
     invoke-virtual {v1, v6}, Ljava/net/DatagramSocket;->setSoTimeout(I)V
 
-    .line 246
+    .line 255
     new-instance v6, Ljava/net/DatagramPacket;
 
     array-length v7, p1
@@ -1950,22 +1952,22 @@
 
     invoke-virtual {v1, v6}, Ljava/net/DatagramSocket;->send(Ljava/net/DatagramPacket;)V
 
-    .line 247
+    .line 256
     const/16 v5, 0x1000
 
     new-array v5, v5, [B
 
-    .line 248
+    .line 257
     new-instance v6, Ljava/net/DatagramPacket;
 
     array-length v7, v5
 
     invoke-direct {v6, v5, v7}, Ljava/net/DatagramPacket;-><init>([BI)V
 
-    .line 249
+    .line 258
     invoke-virtual {v1, v6}, Ljava/net/DatagramSocket;->receive(Ljava/net/DatagramPacket;)V
 
-    .line 250
+    .line 259
     invoke-virtual {v6}, Ljava/net/DatagramPacket;->getLength()I
 
     move-result v6
@@ -1977,7 +1979,7 @@
 
     move-result-object v0
 
-    .line 252
+    .line 261
     if-eqz v1, :cond_0
 
     :try_start_2
@@ -1985,18 +1987,18 @@
     :try_end_2
     .catch Ljava/lang/Throwable; {:try_start_2 .. :try_end_2} :catch_1
 
-    .line 254
+    .line 263
     :cond_0
     :goto_1
     return-object v0
 
-    .line 251
+    .line 260
     :catch_0
     move-exception v1
 
     move-object v1, v0
 
-    .line 252
+    .line 261
     :goto_2
     if-eqz v1, :cond_1
 
@@ -2005,7 +2007,7 @@
     :try_end_3
     .catch Ljava/lang/Throwable; {:try_start_3 .. :try_end_3} :catch_2
 
-    .line 240
+    .line 249
     :cond_1
     :goto_3
     add-int/lit8 v1, v2, 0x1
@@ -2014,7 +2016,7 @@
 
     goto :goto_0
 
-    .line 252
+    .line 261
     :catchall_0
     move-exception v1
 
@@ -2058,7 +2060,7 @@
 
     goto :goto_4
 
-    .line 251
+    .line 260
     :catch_4
     move-exception v5
 
@@ -2077,12 +2079,12 @@
 
     const/4 v3, 0x0
 
-    .line 268
+    .line 277
     sget-object v4, Lcom/rafeeq/almuslim/Shield;->cache:Ljava/util/HashMap;
 
     monitor-enter v4
 
-    .line 269
+    .line 278
     :try_start_0
     sget-object v0, Lcom/rafeeq/almuslim/Shield;->cache:Ljava/util/HashMap;
 
@@ -2092,7 +2094,7 @@
 
     check-cast v0, [Ljava/lang/Object;
 
-    .line 270
+    .line 279
     if-eqz v0, :cond_0
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
@@ -2125,23 +2127,23 @@
 
     monitor-exit v4
 
-    .line 294
+    .line 303
     :goto_0
     return-object v0
 
-    .line 271
+    .line 280
     :cond_0
     monitor-exit v4
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 273
+    .line 282
     :try_start_1
     new-instance v1, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {v1}, Ljava/io/ByteArrayOutputStream;-><init>()V
 
-    .line 274
+    .line 283
     const/16 v0, 0xc
 
     new-array v0, v0, [B
@@ -2150,7 +2152,7 @@
 
     invoke-virtual {v1, v0}, Ljava/io/ByteArrayOutputStream;->write([B)V
 
-    .line 275
+    .line 284
     const-string v0, "\\."
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
@@ -2186,7 +2188,7 @@
 
     goto :goto_1
 
-    .line 271
+    .line 280
     :catchall_0
     move-exception v0
 
@@ -2197,7 +2199,7 @@
 
     throw v0
 
-    .line 276
+    .line 285
     :cond_1
     const/4 v0, 0x5
 
@@ -2208,7 +2210,7 @@
 
     invoke-virtual {v1, v0}, Ljava/io/ByteArrayOutputStream;->write([B)V
 
-    .line 277
+    .line 286
     invoke-virtual {v1}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
 
     move-result-object v0
@@ -2217,7 +2219,7 @@
 
     move-result-object v4
 
-    .line 278
+    .line 287
     if-eqz v4, :cond_2
 
     array-length v0, v4
@@ -2229,7 +2231,7 @@
 
     goto :goto_0
 
-    .line 279
+    .line 288
     :cond_3
     const/4 v0, 0x6
 
@@ -2237,7 +2239,7 @@
 
     move-result v5
 
-    .line 280
+    .line 289
     const/16 v0, 0xc
 
     invoke-static {v4, v0}, Lcom/rafeeq/almuslim/Shield;->skipName([BI)I
@@ -2248,7 +2250,7 @@
 
     move v0, v3
 
-    .line 281
+    .line 290
     :goto_2
     if-ge v0, v5, :cond_4
 
@@ -2258,27 +2260,27 @@
 
     if-gt v3, v6, :cond_4
 
-    .line 282
+    .line 291
     invoke-static {v4, v1}, Lcom/rafeeq/almuslim/Shield;->skipName([BI)I
 
     move-result v1
 
-    .line 283
+    .line 292
     invoke-static {v4, v1}, Lcom/rafeeq/almuslim/Shield;->u16([BI)I
 
     move-result v3
 
-    .line 284
+    .line 293
     add-int/lit8 v6, v1, 0x8
 
     invoke-static {v4, v6}, Lcom/rafeeq/almuslim/Shield;->u16([BI)I
 
     move-result v6
 
-    .line 285
+    .line 294
     add-int/lit8 v1, v1, 0xa
 
-    .line 286
+    .line 295
     if-ne v3, v10, :cond_5
 
     const/4 v3, 0x4
@@ -2291,14 +2293,14 @@
 
     if-gt v3, v7, :cond_5
 
-    .line 287
+    .line 296
     add-int/lit8 v0, v1, 0x4
 
     invoke-static {v4, v1, v0}, Ljava/util/Arrays;->copyOfRange([BII)[B
 
     move-result-object v0
 
-    .line 288
+    .line 297
     sget-object v1, Lcom/rafeeq/almuslim/Shield;->cache:Ljava/util/HashMap;
 
     monitor-enter v1
@@ -2346,26 +2348,26 @@
     :try_end_5
     .catch Ljava/lang/Throwable; {:try_start_5 .. :try_end_5} :catch_0
 
-    .line 293
+    .line 302
     :catch_0
     move-exception v0
 
     :cond_4
     move-object v0, v2
 
-    .line 294
+    .line 303
     goto/16 :goto_0
 
-    .line 291
+    .line 300
     :cond_5
     add-int/2addr v1, v6
 
-    .line 281
+    .line 290
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_2
 
-    .line 274
+    .line 283
     :array_0
     .array-data 1
         0x12t
@@ -2382,7 +2384,7 @@
         0x0t
     .end array-data
 
-    .line 276
+    .line 285
     :array_1
     .array-data 1
         0x0t
@@ -2399,7 +2401,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 138
+    .line 147
     :try_start_0
     new-instance v0, Ljava/io/FileInputStream;
 
@@ -2411,7 +2413,7 @@
 
     invoke-direct {v0, v2}, Ljava/io/FileInputStream;-><init>(Ljava/io/FileDescriptor;)V
 
-    .line 139
+    .line 148
     new-instance v2, Ljava/io/FileOutputStream;
 
     iget-object v3, p0, Lcom/rafeeq/almuslim/Shield;->tun:Landroid/os/ParcelFileDescriptor;
@@ -2422,29 +2424,29 @@
 
     invoke-direct {v2, v3}, Ljava/io/FileOutputStream;-><init>(Ljava/io/FileDescriptor;)V
 
-    .line 140
+    .line 149
     const/16 v3, 0x7fff
 
     new-array v3, v3, [B
 
-    .line 141
+    .line 150
     :cond_0
     :goto_0
     iget-boolean v4, p0, Lcom/rafeeq/almuslim/Shield;->stop:Z
 
     if-nez v4, :cond_1
 
-    .line 142
+    .line 151
     invoke-virtual {v0, v3}, Ljava/io/FileInputStream;->read([B)I
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
     move-result v4
 
-    .line 143
+    .line 152
     if-gez v4, :cond_4
 
-    .line 154
+    .line 163
     :cond_1
     :goto_1
     iget-boolean v0, p0, Lcom/rafeeq/almuslim/Shield;->stop:Z
@@ -2453,11 +2455,11 @@
 
     const/4 v0, 0x1
 
-    .line 155
+    .line 164
     :goto_2
     sput-boolean v1, Lcom/rafeeq/almuslim/Shield;->running:Z
 
-    .line 156
+    .line 165
     :try_start_1
     iget-object v1, p0, Lcom/rafeeq/almuslim/Shield;->pool:Ljava/util/concurrent/ExecutorService;
 
@@ -2469,7 +2471,7 @@
     :try_end_1
     .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_1} :catch_2
 
-    .line 157
+    .line 166
     :cond_2
     :goto_3
     if-eqz v0, :cond_3
@@ -2481,18 +2483,18 @@
     :try_end_2
     .catch Ljava/lang/Throwable; {:try_start_2 .. :try_end_2} :catch_1
 
-    .line 158
+    .line 167
     :cond_3
     :goto_4
     return-void
 
-    .line 144
+    .line 153
     :cond_4
     const/16 v5, 0x1d
 
     if-lt v4, v5, :cond_0
 
-    .line 145
+    .line 154
     const/4 v5, 0x0
 
     :try_start_3
@@ -2504,7 +2506,7 @@
 
     if-ne v5, v6, :cond_0
 
-    .line 146
+    .line 155
     const/4 v5, 0x0
 
     aget-byte v5, v3, v5
@@ -2513,7 +2515,7 @@
 
     mul-int/lit8 v5, v5, 0x4
 
-    .line 147
+    .line 156
     const/16 v6, 0x9
 
     aget-byte v6, v3, v6
@@ -2526,7 +2528,7 @@
 
     if-lt v4, v6, :cond_0
 
-    .line 148
+    .line 157
     add-int/lit8 v6, v5, 0x2
 
     aget-byte v6, v3, v6
@@ -2543,22 +2545,22 @@
 
     or-int/2addr v5, v6
 
-    .line 149
+    .line 158
     const/16 v6, 0x35
 
     if-ne v5, v6, :cond_0
 
-    .line 150
+    .line 159
     invoke-static {v3, v4}, Ljava/util/Arrays;->copyOf([BI)[B
 
     move-result-object v4
 
-    .line 151
+    .line 160
     iget-object v5, p0, Lcom/rafeeq/almuslim/Shield;->pool:Ljava/util/concurrent/ExecutorService;
 
-    new-instance v6, Lcom/rafeeq/almuslim/Shield$3;
+    new-instance v6, Lcom/rafeeq/almuslim/Shield$4;
 
-    invoke-direct {v6, p0, v4, v2}, Lcom/rafeeq/almuslim/Shield$3;-><init>(Lcom/rafeeq/almuslim/Shield;[BLjava/io/FileOutputStream;)V
+    invoke-direct {v6, p0, v4, v2}, Lcom/rafeeq/almuslim/Shield$4;-><init>(Lcom/rafeeq/almuslim/Shield;[BLjava/io/FileOutputStream;)V
 
     invoke-interface {v5, v6}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
     :try_end_3
@@ -2566,7 +2568,7 @@
 
     goto :goto_0
 
-    .line 153
+    .line 162
     :catch_0
     move-exception v0
 
@@ -2575,16 +2577,16 @@
     :cond_5
     move v0, v1
 
-    .line 154
+    .line 163
     goto :goto_2
 
-    .line 157
+    .line 166
     :catch_1
     move-exception v0
 
     goto :goto_4
 
-    .line 156
+    .line 165
     :catch_2
     move-exception v1
 
@@ -2599,7 +2601,7 @@
 
     const/4 v2, 0x0
 
-    .line 68
+    .line 77
     sget-boolean v0, Lcom/rafeeq/almuslim/Shield;->running:Z
 
     if-eqz v0, :cond_2
@@ -2610,13 +2612,13 @@
 
     move v0, v1
 
-    .line 69
+    .line 78
     :goto_0
     iput-boolean v1, p0, Lcom/rafeeq/almuslim/Shield;->stop:Z
 
     sput-boolean v2, Lcom/rafeeq/almuslim/Shield;->running:Z
 
-    .line 70
+    .line 79
     :try_start_0
     iget-object v1, p0, Lcom/rafeeq/almuslim/Shield;->tun:Landroid/os/ParcelFileDescriptor;
 
@@ -2628,27 +2630,27 @@
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 71
+    .line 80
     :cond_0
     :goto_1
     if-eqz v0, :cond_1
 
     invoke-static {p0}, Lcom/rafeeq/almuslim/Shield;->alert(Landroid/content/Context;)V
 
-    .line 72
+    .line 81
     :cond_1
     invoke-super {p0}, Landroid/net/VpnService;->onDestroy()V
 
-    .line 73
+    .line 82
     return-void
 
     :cond_2
     move v0, v2
 
-    .line 68
+    .line 77
     goto :goto_0
 
-    .line 70
+    .line 79
     :catch_0
     move-exception v1
 
@@ -2659,7 +2661,7 @@
     .locals 1
 
     .prologue
-    .line 61
+    .line 70
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/rafeeq/almuslim/Shield;->stop:Z
@@ -2668,7 +2670,7 @@
 
     sput-boolean v0, Lcom/rafeeq/almuslim/Shield;->running:Z
 
-    .line 62
+    .line 71
     :try_start_0
     iget-object v0, p0, Lcom/rafeeq/almuslim/Shield;->tun:Landroid/os/ParcelFileDescriptor;
 
@@ -2680,28 +2682,28 @@
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_1
 
-    .line 63
+    .line 72
     :cond_0
     :goto_0
     invoke-static {p0}, Lcom/rafeeq/almuslim/Shield;->alert(Landroid/content/Context;)V
 
-    .line 64
+    .line 73
     :try_start_1
     invoke-virtual {p0}, Lcom/rafeeq/almuslim/Shield;->stopSelf()V
     :try_end_1
     .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_1} :catch_0
 
-    .line 65
+    .line 74
     :goto_1
     return-void
 
-    .line 64
+    .line 73
     :catch_0
     move-exception v0
 
     goto :goto_1
 
-    .line 62
+    .line 71
     :catch_1
     move-exception v0
 
@@ -2709,65 +2711,64 @@
 .end method
 
 .method public onStartCommand(Landroid/content/Intent;II)I
-    .locals 1
+    .locals 3
 
     .prologue
-    .line 55
+    const/4 v2, 0x1
+
+    .line 56
     :try_start_0
     invoke-virtual {p0}, Lcom/rafeeq/almuslim/Shield;->fg()V
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 56
+    .line 57
     :goto_0
     sget-boolean v0, Lcom/rafeeq/almuslim/Shield;->running:Z
 
     if-nez v0, :cond_0
 
-    invoke-virtual {p0}, Lcom/rafeeq/almuslim/Shield;->begin()V
-
-    sget-boolean v0, Lcom/rafeeq/almuslim/Shield;->running:Z
+    sget-boolean v0, Lcom/rafeeq/almuslim/Shield;->starting:Z
 
     if-nez v0, :cond_0
 
-    invoke-static {p0}, Lcom/rafeeq/almuslim/Shield;->alert(Landroid/content/Context;)V
+    .line 58
+    sput-boolean v2, Lcom/rafeeq/almuslim/Shield;->starting:Z
 
-    :try_start_1
-    invoke-virtual {p0}, Lcom/rafeeq/almuslim/Shield;->stopSelf()V
-    :try_end_1
-    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_1} :catch_1
+    .line 60
+    new-instance v0, Ljava/lang/Thread;
 
-    .line 57
+    new-instance v1, Lcom/rafeeq/almuslim/Shield$1;
+
+    invoke-direct {v1, p0}, Lcom/rafeeq/almuslim/Shield$1;-><init>(Lcom/rafeeq/almuslim/Shield;)V
+
+    invoke-direct {v0, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+
+    .line 64
+    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
+
+    .line 66
     :cond_0
-    :goto_1
-    const/4 v0, 0x1
+    return v2
 
-    return v0
-
-    .line 55
+    .line 56
     :catch_0
     move-exception v0
 
     goto :goto_0
-
-    .line 56
-    :catch_1
-    move-exception v0
-
-    goto :goto_1
 .end method
 
 .method refresh()V
     .locals 7
 
     .prologue
-    .line 343
+    .line 352
     :goto_0
     iget-boolean v0, p0, Lcom/rafeeq/almuslim/Shield;->stop:Z
 
     if-nez v0, :cond_2
 
-    .line 345
+    .line 354
     :try_start_0
     new-instance v1, Ljava/io/File;
 
@@ -2779,7 +2780,7 @@
 
     invoke-direct {v1, v0, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 346
+    .line 355
     invoke-virtual {v1}, Ljava/io/File;->exists()Z
 
     move-result v0
@@ -2802,7 +2803,7 @@
 
     if-lez v0, :cond_1
 
-    .line 347
+    .line 356
     :cond_0
     new-instance v0, Ljava/net/URL;
 
@@ -2816,7 +2817,7 @@
 
     check-cast v0, Ljava/net/HttpURLConnection;
 
-    .line 348
+    .line 357
     const/16 v2, 0x3a98
 
     invoke-virtual {v0, v2}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
@@ -2825,7 +2826,7 @@
 
     invoke-virtual {v0, v2}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
 
-    .line 349
+    .line 358
     invoke-virtual {v0}, Ljava/net/HttpURLConnection;->getResponseCode()I
 
     move-result v2
@@ -2834,21 +2835,21 @@
 
     if-ne v2, v3, :cond_1
 
-    .line 350
+    .line 359
     new-instance v2, Ljava/util/HashSet;
 
     const v3, 0x186a0
 
     invoke-direct {v2, v3}, Ljava/util/HashSet;-><init>(I)V
 
-    .line 351
+    .line 360
     invoke-virtual {v0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
 
     move-result-object v0
 
     invoke-static {v0, v2}, Lcom/rafeeq/almuslim/Shield;->parse(Ljava/io/InputStream;Ljava/util/HashSet;)V
 
-    .line 352
+    .line 361
     invoke-virtual {v2}, Ljava/util/HashSet;->size()I
 
     move-result v0
@@ -2857,7 +2858,7 @@
 
     if-le v0, v3, :cond_1
 
-    .line 353
+    .line 362
     new-instance v3, Ljava/io/File;
 
     invoke-virtual {p0}, Lcom/rafeeq/almuslim/Shield;->getFilesDir()Ljava/io/File;
@@ -2868,12 +2869,12 @@
 
     invoke-direct {v3, v0, v4}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 354
+    .line 363
     new-instance v4, Ljava/io/FileOutputStream;
 
     invoke-direct {v4, v3}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
 
-    .line 355
+    .line 364
     invoke-virtual {v2}, Ljava/util/HashSet;->iterator()Ljava/util/Iterator;
 
     move-result-object v5
@@ -2921,11 +2922,11 @@
 
     goto :goto_1
 
-    .line 364
+    .line 373
     :catch_0
     move-exception v0
 
-    .line 365
+    .line 374
     :cond_1
     :goto_2
     const-wide/32 v0, 0x1499700
@@ -2940,29 +2941,29 @@
     :catch_1
     move-exception v0
 
-    .line 367
+    .line 376
     :cond_2
     return-void
 
-    .line 356
+    .line 365
     :cond_3
     :try_start_2
     invoke-virtual {v4}, Ljava/io/FileOutputStream;->close()V
 
-    .line 357
+    .line 366
     invoke-virtual {v3, v1}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
 
-    .line 358
+    .line 367
     new-instance v0, Ljava/util/HashSet;
 
     sget-object v1, Lcom/rafeeq/almuslim/Shield;->set:Ljava/util/HashSet;
 
     invoke-direct {v0, v1}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
 
-    .line 359
+    .line 368
     invoke-virtual {v0, v2}, Ljava/util/HashSet;->addAll(Ljava/util/Collection;)Z
 
-    .line 360
+    .line 369
     sput-object v0, Lcom/rafeeq/almuslim/Shield;->set:Ljava/util/HashSet;
     :try_end_2
     .catch Ljava/lang/Throwable; {:try_start_2 .. :try_end_2} :catch_0
@@ -2978,7 +2979,7 @@
 
     const/4 v0, 0x0
 
-    .line 190
+    .line 199
     const/4 v1, 0x2
 
     :try_start_0
@@ -2988,11 +2989,11 @@
 
     if-eqz v1, :cond_0
 
-    .line 218
+    .line 227
     :goto_0
     return-object v0
 
-    .line 191
+    .line 200
     :cond_0
     const/4 v1, 0x4
 
@@ -3008,27 +3009,27 @@
 
     goto :goto_0
 
-    .line 192
+    .line 201
     :cond_1
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 193
+    .line 202
     const/16 v1, 0xc
 
-    .line 195
+    .line 204
     :goto_1
     aget-byte v3, p1, v1
 
     and-int/lit16 v3, v3, 0xff
 
-    .line 196
+    .line 205
     if-nez v3, :cond_2
 
     add-int/lit8 v1, v1, 0x1
 
-    .line 204
+    .line 213
     invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v2
@@ -3039,7 +3040,7 @@
 
     move-result-object v2
 
-    .line 205
+    .line 214
     add-int/lit8 v3, v1, 0x4
 
     array-length v4, p1
@@ -3052,7 +3053,7 @@
 
     goto :goto_0
 
-    .line 197
+    .line 206
     :cond_2
     const/16 v4, 0xc0
 
@@ -3064,11 +3065,11 @@
 
     goto :goto_0
 
-    .line 198
+    .line 207
     :cond_3
     add-int/lit8 v1, v1, 0x1
 
-    .line 199
+    .line 208
     add-int v4, v1, v3
 
     array-length v5, p1
@@ -3081,7 +3082,7 @@
 
     goto :goto_0
 
-    .line 200
+    .line 209
     :cond_4
     invoke-virtual {v2}, Ljava/lang/StringBuilder;->length()I
 
@@ -3093,7 +3094,7 @@
 
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 201
+    .line 210
     :cond_5
     new-instance v4, Ljava/lang/String;
 
@@ -3103,22 +3104,22 @@
 
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 202
+    .line 211
     add-int/2addr v1, v3
 
-    .line 203
+    .line 212
     goto :goto_1
 
-    .line 206
+    .line 215
     :cond_6
     invoke-static {p1, v1}, Lcom/rafeeq/almuslim/Shield;->u16([BI)I
 
     move-result v3
 
-    .line 207
+    .line 216
     add-int/lit8 v1, v1, 0x4
 
-    .line 208
+    .line 217
     invoke-static {v2}, Lcom/rafeeq/almuslim/Shield;->blocked(Ljava/lang/String;)Z
 
     move-result v4
@@ -3141,24 +3142,24 @@
 
     goto :goto_0
 
-    .line 209
+    .line 218
     :cond_7
     invoke-static {v2}, Lcom/rafeeq/almuslim/Shield;->safe(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 210
+    .line 219
     if-eqz v2, :cond_b
 
-    .line 211
+    .line 220
     if-ne v3, v6, :cond_9
 
-    .line 212
+    .line 221
     invoke-virtual {p0, v2}, Lcom/rafeeq/almuslim/Shield;->lookupA(Ljava/lang/String;)[B
 
     move-result-object v2
 
-    .line 213
+    .line 222
     if-eqz v2, :cond_8
 
     const/4 v3, 0x0
@@ -3180,7 +3181,7 @@
 
     goto/16 :goto_0
 
-    .line 215
+    .line 224
     :cond_9
     const/16 v2, 0x1c
 
@@ -3201,7 +3202,7 @@
 
     goto/16 :goto_0
 
-    .line 217
+    .line 226
     :cond_b
     invoke-virtual {p0, p1}, Lcom/rafeeq/almuslim/Shield;->fwd([B)[B
     :try_end_0
@@ -3211,7 +3212,7 @@
 
     goto/16 :goto_0
 
-    .line 218
+    .line 227
     :catch_0
     move-exception v1
 

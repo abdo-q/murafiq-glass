@@ -1963,14 +1963,20 @@ h1.hj{position:relative;top:18px;z-index:3;margin:4px auto 14px!important}
 </style>`);
 
 /* ===== لسان العنوان (التقويم الهجري): رسم بكسلي ثم تنعيم ===== */
+/* perf: separable gaussian (same math/order as before; skips empty rows, no clamping in the interior) */
+function __gb(F,T,PW,PH,K,R){const KK=Float64Array.from(K),nzr=new Uint8Array(PH),n=2*R;
+ for(let j=0;j<PH;j++){const o=j*PW;let nz=0;for(let i=0;i<PW;i++)if(F[o+i]!==0){nz=1;break}nzr[j]=nz;if(!nz){T.fill(0,o,o+PW);continue}
+  for(let i=0;i<PW;i++){let a=0;if(i>=R&&i<PW-R){const b=o+i-R;for(let t=0;t<=n;t++)a+=F[b+t]*KK[t]}else{for(let t=-R;t<=R;t++){const x=Math.min(PW-1,Math.max(0,i+t));a+=F[o+x]*KK[t+R]}}T[o+i]=a}}
+ const acc=new Float64Array(PW);
+ for(let j=0;j<PH;j++){acc.fill(0);for(let t=-R;t<=R;t++){const y=Math.min(PH-1,Math.max(0,j+t));if(!nzr[y])continue;const k=KK[t+R],b=y*PW;for(let i=0;i<PW;i++)acc[i]+=T[b+i]*k}
+  const o=j*PW;for(let i=0;i<PW;i++)F[o+i]=acc[i]}return F}
 (function(){const W=240,Hh=45,BL=42,S=3,C=3,sg=5,pad=Math.ceil(sg*3);
 const pts=[[0,0],[5,0],[18,4],[30,13],[40,26],[48,36],[56,41],[184,41],[189,31],[195,17],[210,6],[228,2],[235,0],[240,0]];
 const hf=x=>{if(x<=0||x>=W)return 0;for(let i=1;i<pts.length;i++){if(x<=pts[i][0]){const a=pts[i-1],b=pts[i],t=(x-a[0])/((b[0]-a[0])||1);return a[1]+(b[1]-a[1])*t}}return 0};
 const PW=(W+2*pad)*S,PH=(Hh+pad)*S,F=new Float32Array(PW*PH),T=new Float32Array(PW*PH);
 for(let j=0;j<PH;j++){const y=j/S-pad;for(let i=0;i<PW;i++){const x=i/S-pad;let v;if(y>BL)v=1;else{const cx=Math.floor(x/C)*C+C/2,row=Math.floor((BL-y)/C),ch=(row+.5)*C;v=(x>=0&&x<W&&ch<=hf(cx))?1:0}F[j*PW+i]=v}}
 const R=Math.ceil(sg*S*3),K=[];let ks=0;for(let i=-R;i<=R;i++){const w=Math.exp(-i*i/(2*(sg*S)*(sg*S)));K.push(w);ks+=w}for(let i=0;i<K.length;i++)K[i]/=ks;
-for(let j=0;j<PH;j++)for(let i=0;i<PW;i++){let a=0;for(let t=-R;t<=R;t++){const x=Math.min(PW-1,Math.max(0,i+t));a+=F[j*PW+x]*K[t+R]}T[j*PW+i]=a}
-for(let j=0;j<PH;j++)for(let i=0;i<PW;i++){let a=0;for(let t=-R;t<=R;t++){const y=Math.min(PH-1,Math.max(0,j+t));a+=T[y*PW+i]*K[t+R]}F[j*PW+i]=a}
+__gb(F,T,PW,PH,K,R);
 const OW=W*S,OH=Hh*S,mk=()=>{const c=document.createElement('canvas');c.width=OW;c.height=OH;return c},cf=mk(),cr=mk(),gf=cf.getContext('2d'),gr=cr.getContext('2d'),imf=gf.createImageData(OW,OH),imr=gr.createImageData(OW,OH);
 const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 for(let j=0;j<OH;j++){const y=j/S;for(let i=0;i<OW;i++){const x=i/S,p=(j+pad*S)*PW+(i+pad*S),f=F[p];
@@ -2003,8 +2009,7 @@ function sil(sw,sh,t,tg){const g=new Uint8Array(GW*GH);
    g[j*GW+i]=on?1:0}}return g}
 function blur(F,sg){const R=Math.ceil(sg*3),K=[];let s=0;for(let i=-R;i<=R;i++){const w=Math.exp(-i*i/(2*sg*sg));K.push(w);s+=w}K.forEach((_,i)=>K[i]/=s);
  const T=new Float32Array(F.length);
- for(let j=0;j<PH;j++)for(let i=0;i<PW;i++){let a=0;for(let t=-R;t<=R;t++){const x=Math.min(PW-1,Math.max(0,i+t));a+=F[j*PW+x]*K[t+R]}T[j*PW+i]=a}
- for(let j=0;j<PH;j++)for(let i=0;i<PW;i++){let a=0;for(let t=-R;t<=R;t++){const y=Math.min(PH-1,Math.max(0,j+t));a+=T[y*PW+i]*K[t+R]}F[j*PW+i]=a}return F}
+ return __gb(F,T,PW,PH,K,R)}
 const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 function field(cells){const F=new Float32Array(PW*PH);for(let j=0;j<GH*S;j++)for(let i=0;i<GW*S;i++)if(cells[((j/S)|0)*GW+((i/S)|0)])F[(j+PAD*S)*PW+i+PAD*S]=1;return F}
 function frame(tier,t,emb){const pal=PAL[tier],out=new Float32Array(PW*PH*4),y0=PAD*S,y1=(PAD+GH)*S;
@@ -2020,7 +2025,7 @@ const NF=14,cache={};
 function embers(p){const o=[];for(let k=0;k<3;k++){const q=(p+k/3)%1;if(q<.06||q>.86)continue;const side=k%2?1:-1;o.push([Math.round(7+side*(4.6+q*1.8)+Math.sin(q*9+k*2)*.9),Math.round(17-q*16)])}return o}
 function frames(tier){const c=cache[tier];if(c)return c;const arr=cache[tier]=[];arr.n=NF;
  const mk=i=>{const p=i/NF;arr.push(frame(tier,p*Math.PI*2,embers(p)))};
- mk(0);for(let i=1;i<NF;i++)setTimeout(()=>mk(i),45*i);return arr}
+ mk(0);let ci=1;const nx=()=>{if(ci>=NF)return;mk(ci++);setTimeout(nx,90)};setTimeout(nx,90);return arr}
 return{frames,PW,PH}})();
 
 /* ===== وِجهة: الترحيب · الإشعارات (ويب + APK) · الأذان · الصلاة على النبي · الستريك ===== */
@@ -2058,11 +2063,13 @@ function pxShape(w,h,C,N){const key=[w,h,C,N,devicePixelRatio].join('x');if(PXC[
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=y*W+x,q=p*4,f=F[p],gx=((F[p+1]||f)-(F[p-1]||f))/2,gy=((F[p+W]||f)-(F[p-W]||f))/2,d=Math.abs(f-.5)/Math.max(1e-5,Math.hypot(gx,gy));
   a.data[q+3]=axSS(.4,.6,f)*255;b.data[q+3]=(1-axSS(.7*k,1.7*k,d))*(f>.02&&f<.98?1:0)*255;g.data[q]=g.data[q+1]=g.data[q+2]=255;g.data[q+3]=axSS(.28,.6,G[p])*235*(f>.5?1:0)}
  xf.putImageData(a,0,0);xr.putImageData(b,0,0);xg.putImageData(g,0,0);return PXC[key]=[cf.toDataURL(),cr.toDataURL(),cg.toDataURL()]}
-function pxify(el,N){if(!el||!el.isConnected)return;if(!el.querySelector(':scope>i.f'))el.insertAdjacentHTML('afterbegin','<i class="f"></i><i class="r"></i><i class="g"></i>');
+function pxify(el,N,wh){if(!el||!el.isConnected)return;if(!el.querySelector(':scope>i.f'))el.insertAdjacentHTML('afterbegin','<i class="f"></i><i class="r"></i><i class="g"></i>');
  if(!el._pxo&&window.ResizeObserver){el._pxo=new ResizeObserver(()=>pxify(el,N));el._pxo.observe(el)}
- const w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;const key=w+'x'+h;if(el.dataset.pxk===key)return;el.dataset.pxk=key;
+ const w=wh?wh[0]:el.offsetWidth,h=wh?wh[1]:el.offsetHeight;if(!w||!h)return;const key=w+'x'+h;if(el.dataset.pxk===key)return;el.dataset.pxk=key;
  const[m,r,g]=pxShape(w,h,Math.min(7,Math.max(4,Math.round(h/11))),N||2);el.style.setProperty('--axm',`url(${m})`);el.style.setProperty('--axr',`url(${r})`);el.style.setProperty('--axg',`url(${g})`)}
-function pxAll(root){(root||document).querySelectorAll('.pbtn').forEach(b=>b.classList.add('pxb'));(root||document).querySelectorAll('.pxb').forEach(b=>pxify(b))}
+function pxAll(root){const r=root||document;r.querySelectorAll('.pbtn').forEach(b=>b.classList.add('pxb'));const L=[...r.querySelectorAll('.pxb')].filter(e=>e.isConnected);
+ L.forEach(el=>{if(!el.querySelector(':scope>i.f'))el.insertAdjacentHTML('afterbegin','<i class="f"></i><i class="r"></i><i class="g"></i>')});
+ const D=L.map(el=>[el.offsetWidth,el.offsetHeight]);L.forEach((el,i)=>pxify(el,undefined,D[i]))}
 
 /* ---------- محرك الصوت (أذان · صلاة على النبي · آيات) ---------- */
 const AXA=new Audio();AXA.preload='auto';let axQ=[],axCur=null,axPend=null,axTm=0,axUn=0;
@@ -4078,10 +4085,10 @@ html.mono #app .qctl .pl{background-color:#000!important;color:#fff!important}
 .mq::-webkit-scrollbar{display:none}.mq.drag{cursor:grabbing}.mq .mqt{animation:none!important}</style>
 <script>
 /* شريط الصلوات: يتحرك وحده ويُسحب بالماوس أو الإصبع */
-(()=>{let pos=null,hold=0,last=0,el=null,drag=null,moved=false;
+(()=>{let pos=null,hold=0,last=0,el=null,drag=null,moved=false,hv=0,ht=-1e9;
 const busy=()=>hold=performance.now()+2000;
-function tick(t){requestAnimationFrame(tick);const dt=Math.min(50,t-last);last=t;
- const q=document.querySelector('.mq');if(!q)return;const half=q.firstElementChild.scrollWidth/2;if(!half)return;
+function tick(t){requestAnimationFrame(tick);const dt=Math.min(50,t-last);last=t;if(document.hidden)return;
+ const q=document.querySelector('.mq');if(!q)return;const half=(q!==el||t-ht>500)?(ht=t,hv=q.firstElementChild.scrollWidth/2):hv;if(!half)return;
  if(q!==el){el=q;if(pos==null)pos=half;q.scrollLeft=pos}
  if(drag||t<hold){pos=q.scrollLeft}else{const on=S.anim||((S.th||'g')!=='g'&&S.anim0!==false);if(!on){pos=q.scrollLeft;return}pos-=half*dt/28000}
  if(!drag){if(pos<=1)pos+=half;else if(pos>=half*1.5)pos-=half;else if(t<hold)return;q.scrollLeft=pos}}
