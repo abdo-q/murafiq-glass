@@ -4514,16 +4514,27 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
    Object.keys(j.data).forEach(x=>localStorage.setItem(x,j.data[x]));location.reload()}catch(_){axToast('نسخة غير صالحة','تأكد أنك نسخت النص كاملًا')}}}});
 })();
 </script>
-<script>/* مقتطفات تلاوة قصيرة من بداية سور مشهورة (من نفس مصادر التطبيق) */
+<script>/* مقتطفات تلاوة: ملفات الآيات من everyayah.com، مع اختيار آيات وقارئ حسب رغبتك */
 (()=>{
-const CL=[['سورة النجم','الحصري','https://server13.mp3quran.net/husr/053.mp3'],['سورة الرحمن','الحصري','https://server13.mp3quran.net/husr/055.mp3'],['سورة الملك','الحصري','https://server13.mp3quran.net/husr/067.mp3'],['سورة يوسف','عبدالباسط','https://server7.mp3quran.net/basit/012.mp3']],LEN=25;
-let au=null,cur=-1,tm=0;
-const stop=()=>{if(au){au.pause();au=null}clearTimeout(tm);cur=-1};
-const card=()=>`<div class="card glass a v13card" style="--i:7;margin-top:12px"><b class="v13t">مقتطفات تلاوة</b><small style="display:block;margin-bottom:10px;color:var(--sub);font-size:12px">${LEN} ثانية من بداية السورة، اضغط للاستماع</small><div style="display:grid;gap:8px">${CL.map((c,i)=>`<button class="chip ${cur===i?'on':''}" data-cl="${i}" style="justify-content:space-between;display:flex;width:100%"><span>${c[0]} · ${c[1]}</span><span>${cur===i?'إيقاف':'تشغيل'}</span></button>`).join('')}</div></div>`;
+const RC=[['الحصري (المصحف المرتل)','Husary_128kbps'],['الحصري (المجوّد)','Husary_128kbps_Mujawwad'],['المنشاوي','Minshawy_Murattal_128kbps'],['عبدالباسط (مرتل)','Abdul_Basit_Murattal_192kbps'],['عبدالباسط (مجوّد)','Abdul_Basit_Mujawwad_128kbps']];
+const PS=[['النجم ٢٤–٢٦ «أم للإنسان ما تمنى»',53,24,26],['النجم ١–١٨',53,1,18],['الرحمن ١–١٣',55,1,13],['الإسراء ٢٣–٢٥',17,23,25]];
+let au=null,cur='',q=[],qi=0,cs={r:0,s:53,a:24,b:26};
+const p3=n=>String(n).padStart(3,'0');
+const stop=()=>{if(au){au.onended=au.onerror=null;au.pause();au=null}q=[];cur=''};
+function next(){if(qi>=q.length){stop();render();return}au=new Audio(q[qi++]);au.onended=next;au.onerror=()=>{stop();axToast('تعذّر التشغيل','تحقق من الاتصال أو من أرقام الآيات');render()};au.play().catch(()=>{stop();render()})}
+function play(id,r,s,a,b){try{QA.pause()}catch(_){}if(cur===id){stop();render();return}stop();cur=id;const f=RC[r][1];a=Math.max(1,+a||1);b=Math.min(Math.max(a,+b||a),a+30);q=[];for(let i=a;i<=b;i++)q.push(`https://everyayah.com/data/${f}/${p3(s)}${p3(i)}.mp3`);qi=0;next();render()}
+const sel=`style="padding:8px;border-radius:12px;border:1.5px solid rgba(0,0,0,.12);background:rgba(255,255,255,.6)"`;
+const card=()=>`<div class="card glass a v13card" style="--i:7;margin-top:12px"><b class="v13t">مقتطفات تلاوة</b>
+<small style="display:block;margin-bottom:10px;color:var(--sub);font-size:12px">آيات مشهورة بصوت ${RC[cs.r][0]}، أو اختر الآيات بنفسك</small>
+<select id="clr" ${sel} style="width:100%;margin-bottom:8px">${RC.map((x,i)=>`<option value="${i}" ${i===cs.r?'selected':''}>${x[0]}</option>`).join('')}</select>
+<div style="display:grid;gap:8px">${PS.map((c,i)=>`<button class="chip ${cur==='p'+i?'on':''}" data-cl="p${i}" style="justify-content:space-between;display:flex;width:100%"><span>${c[0]}</span><span>${cur==='p'+i?'إيقاف':'تشغيل'}</span></button>`).join('')}</div>
+<div style="display:flex;gap:6px;margin-top:10px;align-items:center"><input id="cls" type="number" min="1" max="114" value="${cs.s}" ${sel} style="width:30%" aria-label="رقم السورة"><input id="cla" type="number" min="1" value="${cs.a}" ${sel} style="width:25%" aria-label="من آية"><input id="clb" type="number" min="1" value="${cs.b}" ${sel} style="width:25%" aria-label="إلى آية"><button class="chip ${cur==='c'?'on':''}" data-cl="c" style="flex:1">${cur==='c'?'إيقاف':'تشغيل'}</button></div>
+<small style="display:block;margin-top:6px;color:var(--sub);font-size:11.5px">رقم السورة، من آية، إلى آية (حتى ٣١ آية)</small></div>`;
 const _t=pages.today;pages.today=function(){const h=_t.apply(this,arguments);return h.replace('<div class="sec a" style="--i:7">',card()+'<div class="sec a" style="--i:7">')};
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cl]');if(!b)return;const i=+b.dataset.cl;try{QA.pause()}catch(_){}
- if(cur===i){stop();render();return}stop();cur=i;au=new Audio(CL[i][2]);au.onerror=()=>{stop();axToast('تعذّر التشغيل','تحقق من الاتصال بالإنترنت');render()};
- au.play().then(()=>{tm=setTimeout(()=>{stop();render()},LEN*1000)}).catch(()=>{stop();render()});render()});
+document.addEventListener('change',e=>{if(e.target.id==='clr'){cs.r=+e.target.value;stop();render()}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cl]');if(!b)return;const k=b.dataset.cl;
+ if(k==='c'){cs.s=+$('cls').value||1;cs.a=+$('cla').value||1;cs.b=+$('clb').value||cs.a;play('c',cs.r,cs.s,cs.a,cs.b)}
+ else{const c=PS[+k.slice(1)];play(k,cs.r,c[1],c[2],c[3])}});
 })();
 </script>
 </body>
