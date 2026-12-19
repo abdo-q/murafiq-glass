@@ -4883,7 +4883,7 @@ const probe=u=>new Promise(res=>{const a=new Audio();let d=0;const f=v=>{if(d)re
 function show(ok,lines){let d=document.getElementById('mtres');if(d)d.remove();d=document.createElement('div');d.id='mtres';
 d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:'+(ok?'#14a04a':'#c4161c')+';color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font:700 18px/1.8 sans-serif;direction:rtl;word-break:break-all';
 d.innerHTML='<div style="font-size:30px">'+(ok?'✓ المرتل اشتغل':'✗ المرتل ما اشتغل')+'</div>'+lines.map(l=>'<div style="font:13px/1.5 monospace;direction:ltr;opacity:.95">'+l+'</div>').join('')+'<button style="padding:10px 28px;font:700 16px sans-serif;border:0;background:#fff;color:#222" onclick="this.parentNode.remove()">إغلاق</button>';
-document.body.appendChild(d);if(ok)setTimeout(()=>{try{d.remove()}catch(e){}},6000)}
+document.body.appendChild(d);}
 async function run(){
  try{if(typeof QD!=='undefined'&&!QD.ok&&!QD.busy&&typeof loadQ==='function')loadQ()}catch(e){}
  let t=0;while(!((typeof QD!=='undefined'&&QD.ok))&&t<24){await new Promise(r=>setTimeout(r,500));t++}
@@ -4891,7 +4891,9 @@ async function run(){
  const prim=h?h.sv:'https://server13.mp3quran.net/husr/';
  const u1=prim+'001.mp3',u2=ALT+'001.mp3';
  const [a,b]=await Promise.all([probe(u1),probe(u2)]);
- show(a,[(a?'OK  ':'FAIL ')+'الأساسي: '+u1,(b?'OK  ':'FAIL ')+'الاحتياطي: '+u2,'المصحف: '+(h?h.mn:'?')])}
+ let list=[];try{const j=await (await fetch('https://www.mp3quran.net/api/v3/reciters?language=ar')).json();(j.reciters||[]).forEach(r=>{if(!(r.name||'').includes('الحصري'))return;(r.moshaf||[]).forEach(m=>list.push('#'+m.id+' | '+m.name+' | '+m.server+' | '+String(m.surah_list||'').split(',').length+' سورة'))})}catch(e){list.push('تعذّر جلب القائمة: '+e)}
+ show(a,[(a?'OK  ':'FAIL ')+'الأساسي: '+u1,(b?'OK  ':'FAIL ')+'الاحتياطي: '+u2,'المصحف الحالي: '+(h?h.mn:'?'),'— كل تسجيلات الحصري في الـAPI —'].concat(list));
+ const d=document.getElementById('mtres');if(d){d.style.justifyContent='flex-start';d.style.overflowY='auto';d.style.paddingTop='40px';d.style.fontSize='15px'}}
 setTimeout(run,2500);
 })();
 </script>
