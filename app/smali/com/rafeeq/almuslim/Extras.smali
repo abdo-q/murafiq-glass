@@ -40,7 +40,20 @@
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v0
     if-nez v0, :sstart
+    const-string v0, "adhanOn"
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    if-nez v0, :adhanon
     const/4 v0, 0x0
+    return-object v0
+
+    :adhanon
+    sget-boolean v0, Lcom/rafeeq/almuslim/AdhanService;->playing:Z
+    if-eqz v0, :adhanoff
+    const-string v0, "{\"on\":true}"
+    return-object v0
+    :adhanoff
+    const-string v0, "{\"on\":false}"
     return-object v0
 
     :sinfo
