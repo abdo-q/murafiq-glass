@@ -5174,6 +5174,12 @@ buildSchedule=function(){var l=_bs();try{
 #rrpop .mgs{bottom:18px}
 #rrpop .mgn{text-align:center;padding-top:14px}
 #rrpop .mgc{background:linear-gradient(155deg,rgba(255,255,255,.26),rgba(255,255,255,.06) 55%,rgba(255,255,255,.16)),rgba(18,26,22,.62);-webkit-backdrop-filter:blur(34px) saturate(170%);backdrop-filter:blur(34px) saturate(170%)}
+#rrpop{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(0,0,0,.28)}
+#rrpop .mgc{background:linear-gradient(155deg,rgba(255,255,255,.3),rgba(255,255,255,.08) 55%,rgba(255,255,255,.18));-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%)}
+#rrpop{opacity:1;transition:none;background:rgba(0,0,0,0);pointer-events:auto}
+#rrpop.on{background:rgba(0,0,0,.28)}
+#rrpop .mgc{opacity:0;transition:transform .45s cubic-bezier(.2,1.1,.3,1),opacity .35s ease}
+#rrpop.on .mgc{opacity:1}
 </style>
 <script id="rr-js">
 (function(){try{
@@ -5229,5 +5235,6 @@ pages.quran=function(){var h=_q2.call(pages);var c=card(),i=h.indexOf('<div clas
 </script>
 
 
+<style id="rr-blur">#rrpop .mgc{-webkit-backdrop-filter:blur(26px) saturate(170%)!important;backdrop-filter:blur(26px) saturate(170%)!important}</style>
 </body>
 </html>
