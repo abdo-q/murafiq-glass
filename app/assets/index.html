@@ -5182,6 +5182,10 @@ buildSchedule=function(){var l=_bs();try{
 #rrpop.on .mgc{opacity:1}
 #rrpop .mgv{width:fit-content!important;max-width:100%;padding:5px!important;margin:4px auto 0!important;aspect-ratio:auto!important;border-radius:22px!important;line-height:0}
 #rrpop .mgv video{display:block!important;aspect-ratio:auto!important;border-radius:17px!important;object-fit:fill;background:#000}
+#rrpop .mgc{width:min(88vw,380px)}
+#rrpop .mgv{width:100%!important;max-width:none!important;padding:0!important;margin:2px 0 0!important;border:0!important;border-radius:0!important;background:#000!important;box-shadow:none!important;aspect-ratio:auto!important;line-height:0}
+#rrpop .mgv video{display:block!important;width:100%!important;border-radius:0!important;object-fit:contain;background:#000;box-shadow:none!important}
+#rrpop .mgs{bottom:56px}
 </style>
 <script id="rr-js">
 (function(){try{
@@ -5213,7 +5217,7 @@ function play(i){
   var v=o.querySelector('video');v.onended=function(){};
   o.querySelector('.mgn').textContent=ttl(it,i)+' · '+fmt(it.duration_sec);
   set(0)}
-function fit(v,r){var o=document.getElementById('rrpop');if(!o)return;var c=o.querySelector('.mgc'),cw=Math.min(c.clientWidth||320,360)*0.78,mh=Math.max(160,window.innerHeight*0.42);r=r||(v.videoWidth&&v.videoHeight?v.videoWidth/v.videoHeight:4/3);var w=cw,h=w/r;if(h>mh){h=mh;w=h*r}v.style.width=Math.round(w)+'px';v.style.height=Math.round(h)+'px'}
+function fit(v,r){var o=document.getElementById('rrpop');if(!o)return;var c=o.querySelector('.mgc'),w=c.clientWidth||340;r=r||(v.videoWidth&&v.videoHeight?v.videoWidth/v.videoHeight:4/3);var h=Math.min(w/r,Math.max(180,window.innerHeight*0.42));v.style.width='100%';v.style.height=Math.round(h)+'px'}
 function set(pos){var o=document.getElementById('rrpop');if(!o)return;var it=items[cur],v=o.querySelector('video'),sb=o.querySelector('.mgs'),b=base,swapped=false,wd=0,my=++tok;
   o.querySelectorAll('.mgf button[data-rrx=v],.mgf button[data-rrx=a]').forEach(function(x){x.classList.toggle('on',x.dataset.rrx===mode)});
   fit(v);v.addEventListener('loadedmetadata',function(){fit(v)});
