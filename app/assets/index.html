@@ -2376,13 +2376,27 @@ const _bs=buildSchedule;buildSchedule=function(){const l=_bs();if(!resting())ret
 const _al=alertMe;alertMe=function(t,b){if(resting()&&/أذان|حان وقت صلاة/.test(t)){t='تذكير لطيف';b=gentle(new Date().getHours())}return _al(t,b)};
 
 /* --- الصفحات --- */
-const _td=pages.today;pages.today=()=>_td().replace('<div class="sec a" style="--i:7">',restCard()+snHtml()+'<div class="sec a" style="--i:7">');
+/* --- متتبّع الصيام --- */
+let fsOpen=false;
+const FDAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const hp=d=>{const p={};new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'}).formatToParts(new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),12))).forEach(x=>p[x.type]=+x.value);return p};
+const fastKind=d=>{const p=hp(d),w=d.getDay();if(p.month===9)return null;if(p.month===10&&p.day===1)return null;if(p.month===12&&p.day>=10&&p.day<=13)return null;
+ if(p.day>=13&&p.day<=15)return'الأيام البيض';if(w===1)return'الاثنين';if(w===4)return'الخميس';return null};
+const fastNext=n=>{const o=[],d=new Date();for(let i=0;i<40&&o.length<n;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i),k=fastKind(x);if(k)o.push({i,k,d:x})}return o};
+const fastHtml=()=>{const f=S.fs||{},now=new Date(),tk=fastKind(now),done=!!f[TD],cp=hp(now);
+ let mc=0,all=0;Object.keys(f).forEach(k=>{if(!f[k])return;all++;const q=hp(new Date(k+'T12:00:00'));if(q.month===cp.month&&q.year===cp.year)mc++});
+ const nx=fastNext(4),first=nx[0];
+ const sub=tk?(done?'صمت اليوم':'اليوم: '+tk):first?(first.i===1?'غدًا: '+first.k:'القادم: '+first.k+' بعد '+AR(first.i)+' أيام'):'';
+ return `<button class="card glass set a snb" data-x="fso" style="--i:6"><span>متتبّع الصيام</span><small class="mth">${sub} ${AIc(fsOpen?'up':'down')}</small></button>`+(fsOpen?`<div class="snl glass" style="flex-direction:column;align-items:stretch;gap:10px"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="chip ${done?'on':''}" data-x="fsd" aria-pressed="${done}">صمت اليوم</button></div><div class="sub" style="margin:0">هذا الشهر الهجري: <b>${AR(mc)}</b> يوم · الإجمالي: <b>${AR(all)}</b> يوم</div><div class="sub" style="margin:0">الأيام المستحبة القادمة:<br>${nx.map(x=>FDAYS[x.d.getDay()]+' '+AR(hp(x.d).day)+' · '+x.k+(x.i===0?' (اليوم)':x.i===1?' (غدًا)':'')).join('<br>')}</div><div class="sub" style="margin:0;font-size:12px">يصلك تنبيه مساء اليوم السابق. لا يُستحب الصيام في العيدين وأيام التشريق، ورمضان فريضة.</div></div>`:'')};
+const _td=pages.today;pages.today=()=>_td().replace('<div class="sec a" style="--i:7">',restCard()+snHtml()+fastHtml()+'<div class="sec a" style="--i:7">');
 const sw=(on,x,l)=>`<div class="card glass a set" style="--i:6;margin-top:12px"><span>${l}</span><button class="sw ${on?'on':''}" data-x="${x}" role="switch" aria-checked="${on}" aria-label="${l}"><i></i></button></div>`;
 const _st=pages.set;pages.set=()=>_st().replace('<button class="card glass a set" data-a="pcfg"',
  `${sw(isNight(),'night','الوضع الليلي')}${sw(resting(),'rest','وضع الاستراحة / العذر')}<button class="card glass a set" data-a="pcfg"`);
 const _cl=pages.cal;pages.cal=function(){const n=owed()-(S.qd||0);return _cl.apply(this,arguments)+(n>0?`<div class="card glass set" style="margin-top:12px"><span>قضاء صيام رمضان: <b>${AR(n)}</b> يوم</span><button class="chip" data-x="qd">قضيت يومًا</button></div>`:'')};
 $('screen').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x,id=b.dataset.id;
  if(x==='sno')snOpen=!snOpen;
+  else if(x==='fso')fsOpen=!fsOpen;
+  else if(x==='fsd'){const f=(S.fs=S.fs||{});f[TD]=f[TD]?0:1;sfx(f[TD]?'done':'undo')}
  else if(x==='sn'){const v=((S.sn=S.sn||{})[TD]=S.sn[TD]||{});v[id]=v[id]?0:1;sfx(v[id]?'done':'undo')}
  else if(x==='night'){S.night=isNight()?'off':'on';sfx('tap')}
  else if(x==='rest'){S.rest={on:!resting(),since:TD};mark();ntSync();sfx('tap')}
