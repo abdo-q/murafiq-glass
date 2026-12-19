@@ -4876,5 +4876,24 @@ document.addEventListener('pointerup',up);document.addEventListener('pointercanc
 const _r=render;render=function(a){_r(a);if(tab==='snip')draw()};
 })()</script>
 
+<script id="mt-selftest">/* اختبار ذاتي للحصري المرتل: أخضر = اشتغل، أحمر = فشل */
+(function(){
+const ALT='https://download.quranicaudio.com/quran/mahmood_khaleel_al-husaree/';
+const probe=u=>new Promise(res=>{const a=new Audio();let d=0;const f=v=>{if(d)return;d=1;try{a.removeAttribute('src');a.load()}catch(e){}res(v)};a.preload='metadata';a.onloadedmetadata=()=>f(true);a.oncanplay=()=>f(true);a.onerror=()=>f(false);setTimeout(()=>f(false),15000);a.src=u});
+function show(ok,lines){let d=document.getElementById('mtres');if(d)d.remove();d=document.createElement('div');d.id='mtres';
+d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:'+(ok?'#14a04a':'#c4161c')+';color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font:700 18px/1.8 sans-serif;direction:rtl;word-break:break-all';
+d.innerHTML='<div style="font-size:30px">'+(ok?'✓ المرتل اشتغل':'✗ المرتل ما اشتغل')+'</div>'+lines.map(l=>'<div style="font:13px/1.5 monospace;direction:ltr;opacity:.95">'+l+'</div>').join('')+'<button style="padding:10px 28px;font:700 16px sans-serif;border:0;background:#fff;color:#222" onclick="this.parentNode.remove()">إغلاق</button>';
+document.body.appendChild(d);if(ok)setTimeout(()=>{try{d.remove()}catch(e){}},6000)}
+async function run(){
+ try{if(typeof QD!=='undefined'&&!QD.ok&&!QD.busy&&typeof loadQ==='function')loadQ()}catch(e){}
+ let t=0;while(!((typeof QD!=='undefined'&&QD.ok))&&t<24){await new Promise(r=>setTimeout(r,500));t++}
+ const h=(typeof QD!=='undefined'&&QD.rec||[]).find(x=>x.n&&x.n.includes(nz('الحصري')));
+ const prim=h?h.sv:'https://server13.mp3quran.net/husr/';
+ const u1=prim+'001.mp3',u2=ALT+'001.mp3';
+ const [a,b]=await Promise.all([probe(u1),probe(u2)]);
+ show(a,[(a?'OK  ':'FAIL ')+'الأساسي: '+u1,(b?'OK  ':'FAIL ')+'الاحتياطي: '+u2,'المصحف: '+(h?h.mn:'?')])}
+setTimeout(run,2500);
+})();
+</script>
 </body>
 </html>
