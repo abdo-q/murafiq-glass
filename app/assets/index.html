@@ -652,8 +652,7 @@ html.night.night:root #app .add{background:linear-gradient(145deg,#3f9b63,#1f5a3
 <style>.hp{display:none!important}</style><style id="qzcss">
 .qzo{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(10,14,12,.28);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);opacity:0;transition:opacity .28s;direction:rtl}
 .qzo.on{opacity:1}
-.qzc{width:min(420px,100%);max-height:86vh;overflow:auto;border-radius:26px;padding:18px;background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(236,244,240,.5));border:1px solid rgba(255,255,255,.6);box-shadow:0 24px 60px rgba(0,0,0,.28);color:#10201a;transform:scale(.92) translateY(14px);transition:transform .32s cubic-bezier(.2,1.3,.4,1)}
-.qzo.on .qzc{transform:none}
+.qzc{width:min(420px,100%);max-height:86vh;overflow:auto;border-radius:26px;padding:18px;background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(236,244,240,.5));border:1px solid rgba(255,255,255,.6);box-shadow:0 24px 60px rgba(0,0,0,.28);color:#10201a;touch-action:none;will-change:transform,opacity;-webkit-user-select:none;user-select:none}
 .qzh{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;opacity:.75;margin-bottom:8px}
 .qzx{border:0;background:rgba(0,0,0,.08);width:30px;height:30px;border-radius:50%;font-size:20px;line-height:1;color:inherit}
 .qzc h3{font-size:19px;line-height:1.6;margin:6px 0 14px}
@@ -4516,7 +4515,7 @@ function physIn(el){el.style.transform='none';const r=el.getBoundingClientRect()
  let y0=0,t0=0,moved=0,pid=null;
  el.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;pid=e.pointerId;try{el.setPointerCapture(pid)}catch(_){}P.drag=1;moved=0;y0=e.clientY;t0=performance.now();P.tv=0;P.kick()});
  el.addEventListener('pointermove',e=>{if(!P.drag||e.pointerId!==pid)return;const d=e.clientY-y0;moved=Math.max(moved,Math.abs(d));P.ty=d>0?d*.45:d;P._lv=(d-(P._ld||0))/Math.max(1,e.timeStamp-(P._lt||e.timeStamp-16))*1000;P._ld=d;P._lt=e.timeStamp;P.draw()});
- const up=e=>{if(!P.drag||e.pointerId!==pid)return;P.drag=0;const fling=Math.abs(P._lv||0)>900;P._ld=0;P._lt=0;if(P.ty<-50||fling&&P.ty<0||Math.abs(P.ty)>110){P.tv=(P._lv||0)*.5;hideB()}else{P.tv=(P._lv||0)*.3;P.kick()}};
+ const up=e=>{if(!P.drag||e.pointerId!==pid)return;P.drag=0;const fling=Math.abs(P._lv||0)>900;P._ld=0;P._lt=0;if(P.ty<-50||fling&&P.ty<0||Math.abs(P.ty)>110){P.tv=(P._lv||0)*.5;(el._dismiss||hideB)()}else{P.tv=(P._lv||0)*.3;P.kick()}};
  el.addEventListener('click',e=>{if(moved>6){e.stopImmediatePropagation();e.preventDefault()}},true);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
  el.style.opacity=0;P.last=0;requestAnimationFrame(tick)}
 function physOut(el){const P=el._ph;if(!P){el.remove();return}
@@ -4556,8 +4555,8 @@ const QZ=[{"c": "القرآن", "q": "كم عدد سور القرآن الكري
    const opts=Q.o.map((t,i)=>({t,ok:i===0})).sort(()=>Math.random()-.5);
    const m=document.createElement('div');m.id='qzm';m.className='qzo';
    m.innerHTML=`<div class="qzc" role="dialog" aria-label="سؤال اليوم"><div class="qzh"><span>سؤال اليوم · ${esc(Q.c)}</span><button type="button" class="qzx" aria-label="إغلاق">×</button></div><h3>${esc(Q.q)}</h3><div class="qzl">${opts.map((o,i)=>`<button type="button" class="qzb" data-i="${i}">${esc(o.t)}</button>`).join('')}</div><p class="qze"></p><button type="button" class="qzd">تم</button></div>`;
-   document.body.appendChild(m);requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('on')));try{sfx('open')}catch(e){}
-   const close=()=>{m.classList.remove('on');setTimeout(()=>m.remove(),300)};let done=false;
+   document.body.appendChild(m);const card=m.querySelector('.qzc');m.classList.add('on');physIn(card);try{sfx('open')}catch(e){}
+   let closed=false;const close=()=>{if(closed)return;closed=true;m.classList.remove('on');physOut(card);setTimeout(()=>m.remove(),800)};card._dismiss=close;let done=false;
    m.onclick=e=>{const b=e.target.closest('.qzb');
     if(b&&!done){done=true;const i=+b.dataset.i,all=m.querySelectorAll('.qzb');all.forEach((x,n)=>{x.disabled=true;if(opts[n].ok)x.classList.add('ok')});if(!opts[i].ok)b.classList.add('bad');
      const e2=m.querySelector('.qze');e2.textContent=(opts[i].ok?'أحسنت. ':'الإجابة الصحيحة: '+Q.o[0]+'. ')+Q.e;m.querySelector('.qzd').classList.add('show');try{sfx(opts[i].ok?'pick':'tap')}catch(_){}return}
