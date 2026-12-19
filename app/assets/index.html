@@ -665,6 +665,12 @@ html.night.night:root #app .add{background:linear-gradient(145deg,#3f9b63,#1f5a3
 .qzd.show{display:block}
 @media(prefers-color-scheme:dark){.qzc{background:linear-gradient(145deg,rgba(40,48,44,.8),rgba(24,30,27,.66));color:#eef4f0;border-color:rgba(255,255,255,.12)}.qzb{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}.qzx{background:rgba(255,255,255,.14)}}
 </style>
+<style id="huefix">
+/* وضع المصحف الكامل: نفس تدوير اللون العام للتطبيق، فتبقى الألوان كما اختارها المستخدم وتبقى الصور بألوانها */
+html:not(.night) #app .fs.mus{filter:hue-rotate(var(--h,140deg)) saturate(.9)!important}
+/* الليلي: الشاشة بدون فلتر، فلا نعكس لون الصور */
+html.night #app .fs.mus :is(.rav img,.tsi,.tdimg,.ax-keep){filter:none!important}
+</style>
 </head>
 <body>
 <div id="app">
