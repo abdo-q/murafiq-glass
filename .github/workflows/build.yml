@@ -1,7 +1,7 @@
 name: Build APK
 on:
   push:
-    branches: [main]
+    branches: [main, dl-wijha]
     tags: ['v*']
   workflow_dispatch:
 permissions:
@@ -16,8 +16,16 @@ jobs:
       - name: Build + sign (debug key)
         run: ./build.sh
       - name: Publish rolling release "latest"
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete latest --yes --cleanup-tag || true
           gh release create latest dist/murafiq-glass.apk --title "Murafiq Glass (latest build)" --notes "Automatic build of the latest commit on main. Direct link: https://github.com/${{ github.repository }}/releases/latest/download/murafiq-glass.apk" --target "${{ github.sha }}"
+      - name: Publish release "wijha-1219"
+        if: github.ref == 'refs/heads/dl-wijha'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete wijha-1219 --yes --cleanup-tag || true
+          gh release create wijha-1219 dist/murafiq-glass.apk --title "Wijha - new logo, Husary murattal" --notes "Same code as main at 8577c25." --target "${{ github.sha }}"
