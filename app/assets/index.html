@@ -5172,7 +5172,7 @@ buildSchedule=function(){var l=_bs();try{
 (function(){try{
 var FB=[102.3,136.2,29.2,37.9,68.1,289.0,68.0,40.4,55.1,128.7,37.3,49.1,15.8,37.8];
 var IDX=['https://cdn.jsdelivr.net/gh/abdo-q/hosary-api@main/media/','https://raw.githubusercontent.com/abdo-q/hosary-api/main/media/'];
-var KK='mg_rr_v1',items=FB.map(function(d,i){var n=('0'+(i+1)).slice(-2);return{id:i+1,duration_sec:d,video:'video/'+n+'.mp4',audio:'audio/'+n+'.mp3'}}),base=0,cur=-1,mode='v',loaded=false;
+var tok=0,KK='mg_rr_v1',items=FB.map(function(d,i){var n=('0'+(i+1)).slice(-2);return{id:i+1,duration_sec:d,video:'video/'+n+'.mp4',audio:'audio/'+n+'.mp3'}}),base=0,cur=-1,mode='v',loaded=false;
 function pn(a){return String(a).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
 function fmt(t){t=Math.round(t||0);var m=Math.floor(t/60),s=t%60;return pn(m+':'+('0'+s).slice(-2))}
 function ttl(it,i){return it.title_ar||('تلاوة نادرة '+pn(('0'+(it.id||i+1)).slice(-2)))}
@@ -5198,16 +5198,23 @@ function play(i){
   var v=o.querySelector('video');v.onended=function(){};
   o.querySelector('.mgn').textContent=ttl(it,i)+' · '+fmt(it.duration_sec);
   set(0)}
-function set(pos){var o=document.getElementById('rrpop');if(!o)return;var it=items[cur],v=o.querySelector('video'),sb=o.querySelector('.mgs'),tried=false;
-  o.querySelectorAll('.mgf button[data-rrx=v],.mgf button[data-rrx=a]').forEach(function(b){b.classList.toggle('on',b.dataset.rrx===mode)});
-  sb.style.display='none';
-  v.onerror=function(){if(!tried){tried=true;v.src=url(base===0?1:0,it,mode);v.load();go()}else{sb.textContent='تعذّر التشغيل، تحقق من الإنترنت';sb.style.display='block'}};
-  v.src=url(base,it,mode);if(pos){v.onloadedmetadata=function(){try{v.currentTime=pos}catch(e){}v.onloadedmetadata=null}}
-  v.onended=function(){setTimeout(function(){if(document.getElementById('rrpop'))play(cur+1)},800)};
-  sb.onclick=function(){v.muted=false;sb.style.display='none';v.play().catch(function(){})};
-  v.onvolumechange=function(){if(!v.muted)sb.style.display='none'};
-  function go(){v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;var q=v.play();if(q&&q.catch)q.catch(function(){});sb.textContent='اضغط لتشغيل الصوت';sb.style.display='block'})}
-  go()}
+function set(pos){var o=document.getElementById('rrpop');if(!o)return;var it=items[cur],v=o.querySelector('video'),sb=o.querySelector('.mgs'),b=base,swapped=false,wd=0,my=++tok;
+  o.querySelectorAll('.mgf button[data-rrx=v],.mgf button[data-rrx=a]').forEach(function(x){x.classList.toggle('on',x.dataset.rrx===mode)});
+  function msg(t,btn){sb.textContent=t;sb.style.display=t?'block':'none';sb.dataset.act=btn||''}
+  function alt(){return b===0?1:0}
+  function watch(){clearTimeout(wd);wd=setTimeout(function(){if(my!==tok||!v.paused&&v.readyState>=3)return;
+    if(!swapped){swapped=true;b=alt();start()}else msg('الاتصال بطيء — اضغط لإعادة المحاولة','retry')},9000)}
+  function start(){msg('جارٍ التحميل…');v.src=url(b,it,mode);v.load();if(pos){v.onloadedmetadata=function(){try{v.currentTime=pos}catch(e){}v.onloadedmetadata=null}}watch();tryPlay()}
+  function tryPlay(){v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(e){
+    if(e&&e.name==='NotAllowedError'){v.muted=true;var q=v.play();if(q&&q.catch)q.catch(function(){});msg('اضغط لتشغيل الصوت','unmute')}
+    else{v.addEventListener('canplay',function f(){v.removeEventListener('canplay',f);if(my===tok&&v.paused){var r=v.play();if(r&&r.catch)r.catch(function(){})}})}})}
+  v.onerror=function(){if(my!==tok)return;if(!swapped){swapped=true;b=alt();start()}else msg('تعذّر التشغيل — اضغط لإعادة المحاولة','retry')};
+  v.onplaying=function(){clearTimeout(wd);if(v.muted)msg('اضغط لتشغيل الصوت','unmute');else msg('')};
+  v.onwaiting=function(){if(my===tok&&!v.paused)watch()};
+  v.onended=function(){setTimeout(function(){if(document.getElementById('rrpop')&&my===tok)play(cur+1)},800)};
+  v.onvolumechange=function(){if(!v.muted&&sb.dataset.act==='unmute')msg('')};
+  sb.onclick=function(){var a=sb.dataset.act;if(a==='unmute'){v.muted=false;msg('');v.play().catch(function(){})}else if(a==='retry'){swapped=false;b=base;pos=v.currentTime||pos;start()}};
+  start()}
 document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-rr]');if(!t)return;ev.stopPropagation();play(+t.dataset.rr)},true);
 var _q2=pages.quran;
 pages.quran=function(){var h=_q2.call(pages);var c=card(),i=h.indexOf('<div class="mcn');if(i>=0)h=h.slice(0,i)+c+h.slice(i);else h+=c;return h};
