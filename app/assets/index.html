@@ -994,7 +994,7 @@ const audioUrl=(rc,n)=>rc&&rc.set.has(n)?rc.sv+String(n).padStart(3,'0')+'.mp3':
 const shortN=s=>s.split(' ').slice(0,2).join(' ');
 
 const FBR=[['مشاري راشد العفاسي','https://server8.mp3quran.net/afs/'],['عبدالباسط عبدالصمد','https://server7.mp3quran.net/basit/'],['عبدالرحمن السديس','https://server11.mp3quran.net/sds/'],['سعود الشريم','https://server7.mp3quran.net/shur/'],['محمود خليل الحصري','https://server13.mp3quran.net/husr/'],['محمد صديق المنشاوي','https://server10.mp3quran.net/minsh/'],['ماهر المعيقلي','https://server12.mp3quran.net/maher/'],['سعد الغامدي','https://server7.mp3quran.net/s_gmd/']];
-const HUS_SV='https://www.el-hosary.com/Elmojawed/'; function husFix(){const all=new Set(Array.from({length:114},(_,i)=>i+1));(QD.rec||[]).forEach(r=>{if(r&&r.n&&r.n.includes(nz('الحصري'))){r.sv=HUS_SV;r.set=all;r.mn='الحصري - مجوّد'}})} function useFB(){const all=new Set(Array.from({length:114},(_,i)=>i+1));
+const HUS_SV='https://www.el-hosary.com/Elmojawed/'; function husFix(){} function useFB(){const all=new Set(Array.from({length:114},(_,i)=>i+1));
  QD.rec=FBR.map((x,i)=>({id:9000+i,name:x[0],n:nz(x[0]),sv:x[1],set:all,mn:'حفص عن عاصم - مرتل'}));husFix();
  QD.cur=[];CUR.forEach(([k,wp,pic,pic2])=>{const r=QD.rec.find(x=>!x.wp&&x.n.includes(nz(k)));if(r){r.wp=wp;r.pic=PICS[wp]||pic;r.pic2=pic2;QD.cur.push(r)}});
  QD.ok=true;QD.err=false;QD.fb=true;const Q=QS();if(!recById(Q.r)){Q.r=(QD.cur[0]||QD.rec[0]).id;save()}}
@@ -4723,11 +4723,11 @@ go()})()</script>
  radial-gradient(ellipse at 88% 92%,rgba(217,180,90,.34),transparent 52%),
  radial-gradient(ellipse at 90% 10%,rgba(120,150,255,.18),transparent 40%),
  rgba(8,16,12,.26);
- -webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);animation:wqdrift 14s linear infinite}
+ -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 @keyframes wqdrift{to{background-position:52px 26px,0 40px,0 0,0 0,0 0}}
 .wqc{position:relative;border:0;border-radius:0;clip-path:var(--pxl);padding:26px 22px 22px;
  background:linear-gradient(150deg,rgba(255,255,255,.68),rgba(228,246,238,.54) 55%,rgba(255,246,220,.5));
- -webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);box-shadow:none;isolation:isolate}
+ box-shadow:none;isolation:isolate}
 .wqc::before{content:"";position:absolute;inset:9px;z-index:0;pointer-events:none;
  background:
   repeating-linear-gradient(90deg,rgba(255,255,255,.95) 0 10px,transparent 10px 17px) top/100% 3px no-repeat,
@@ -4763,11 +4763,11 @@ go()})()</script>
 .sqch:active{transform:scale(.9)}.sqch.on{background:var(--red);color:#fff}
 .sqstage{position:relative;margin:20px 6px 0;height:min(43vh,360px);touch-action:pan-y}
 .sqg,.sqcard{position:absolute;inset:0;border-radius:0;clip-path:var(--pxl)}
-.sqg{background:rgba(255,59,48,.12);box-shadow:inset 0 0 0 2px rgba(255,255,255,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.sqg{background:rgba(255,59,48,.12);box-shadow:inset 0 0 0 2px rgba(255,255,255,.4);transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
 .sqg.g1{transform:translateY(12px) scale(.955) rotate(-1.6deg);opacity:.8}.sqg.g2{transform:translateY(24px) scale(.91) rotate(1.8deg);opacity:.55}
 .sqcard{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:16px;padding:34px 30px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),inset 0 -50px 70px rgba(255,59,48,.16),inset 0 40px 50px rgba(255,255,255,.4);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y;will-change:transform;
  background:linear-gradient(150deg,rgba(255,59,48,.20),rgba(255,255,255,.22) 55%,rgba(255,59,48,.12));
- -webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%)}
+ -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .sqcard:active{cursor:grabbing}
 .sqcard::before{content:"";position:absolute;inset:9px;pointer-events:none;background:
  repeating-linear-gradient(90deg,#fff 0 10px,transparent 10px 17px) top/100% 3px no-repeat,
@@ -4794,7 +4794,7 @@ go()})()</script>
 .sqtoast.on{opacity:1;transform:translate(-50%,0)}
 
 /* بلور حقيقي للنافذة وبطاقة المقتطفات فقط (القاعدة العامة تلغيه في باقي التطبيق للأداء) */
-.wqo{-webkit-backdrop-filter:blur(26px) saturate(170%)!important;backdrop-filter:blur(26px) saturate(170%)!important}
+.wqo{-webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important}
 .sqcard{-webkit-backdrop-filter:blur(16px) saturate(180%)!important;backdrop-filter:blur(16px) saturate(180%)!important}
 </style>
 
