@@ -671,6 +671,11 @@ html:not(.night) #app .fs.mus{filter:hue-rotate(var(--h,140deg)) saturate(.9)!im
 /* الليلي: الشاشة بدون فلتر، فلا نعكس لون الصور */
 html.night #app .fs.mus :is(.rav img,.tsi,.tdimg,.ax-keep){filter:none!important}
 </style>
+<style id="hf-css">
+/* العناصر الزجاجية (backdrop-filter) على أندرويد تتجاهل فلتر اللون على نفس العنصر، فنطبّقه على أبنائها بدلًا منه */
+html:not(.night):not(.mono) #app>.hf{filter:none!important}
+html:not(.night):not(.mono) #app>.hf>*{filter:hue-rotate(var(--h,140deg)) saturate(.9);-webkit-backdrop-filter:none;backdrop-filter:none}
+</style>
 </head>
 <body>
 <div id="app">
@@ -4656,5 +4661,11 @@ setInterval(()=>{let adhan=nat;E.forEach(a=>{if(live(a)&&isAd(a))adhan=true});
   paused.forEach((_,a)=>{if(!a.ended&&!a.error){const p=P.call(a);p&&p.catch&&p.catch(()=>{})}});paused.clear()},1200)}},400);
 })();
 </script>
+<script id="hf-js">(()=>{
+const fix=()=>{const a=document.getElementById('app');if(!a)return;
+ for(const el of a.children){let bad=false;try{const c=getComputedStyle(el),b=c.backdropFilter||c.webkitBackdropFilter;bad=!!b&&b!=='none'}catch(e){}
+  if(el.classList.contains('hf')!==bad)el.classList.toggle('hf',bad)}};
+const go=()=>{const a=document.getElementById('app');if(!a)return setTimeout(go,300);fix();new MutationObserver(fix).observe(a,{childList:true});setInterval(fix,1500)};
+go()})()</script>
 </body>
 </html>
