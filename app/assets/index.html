@@ -997,7 +997,7 @@ const FBR=[['مشاري راشد العفاسي','https://server8.mp3quran.net/a
 const HUS_SV='https://www.el-hosary.com/Elmojawed/'; function husFix(){} function useFB(){const all=new Set(Array.from({length:114},(_,i)=>i+1));
  QD.rec=FBR.map((x,i)=>({id:9000+i,name:x[0],n:nz(x[0]),sv:x[1],set:all,mn:'حفص عن عاصم - مرتل'}));husFix();
  QD.cur=[];CUR.forEach(([k,wp,pic,pic2])=>{const r=QD.rec.find(x=>!x.wp&&x.n.includes(nz(k)));if(r){r.wp=wp;r.pic=PICS[wp]||pic;r.pic2=pic2;QD.cur.push(r)}});
- QD.ok=true;QD.err=false;QD.fb=true;const Q=QS();if(!recById(Q.r)){Q.r=(QD.cur[0]||QD.rec[0]).id;save()}}
+ QD.ok=true;QD.err=false;QD.fb=true;const Q=QS();const HR=QD.rec.find(x=>x.n&&x.n.includes(nz('الحصري')));if(HR&&!Q.hm){Q.hm=1;Q.r=HR.id;save()}if(!recById(Q.r)){Q.r=(QD.cur[0]||QD.rec[0]).id;save()}}
 function loadQ(){QD.busy=true;QD.err=false;
  const a=fetch('https://www.mp3quran.net/api/v3/reciters?language=ar&rewaya=1').then(r=>r.json()),
  b=fetch('https://api.alquran.cloud/v1/surah').then(r=>r.json()).then(j=>{QD.sj=j.data}).catch(()=>{});
@@ -1005,7 +1005,7 @@ function loadQ(){QD.busy=true;QD.err=false;
   QD.rec=(j.reciters||[]).map(r=>{const ms=r.moshaf||[],m=ms.find(x=>/مرتل/.test(x.name)&&/حفص/.test(x.name))||ms.find(x=>/حفص/.test(x.name))||ms[0];if(!m||!m.server)return null;
    return{id:r.id,name:r.name,n:nz(r.name),sv:m.server.endsWith('/')?m.server:m.server+'/',set:new Set(String(m.surah_list||'').split(',').map(Number)),mn:String(m.name||'').replace(/^رواية\s*/,'')}}).filter(Boolean);husFix();
   QD.cur=[];CUR.forEach(([k,wp,pic,pic2])=>{const kk=nz(k),r=QD.rec.find(x=>!x.wp&&x.n.includes(kk));if(r){r.wp=wp;r.pic=PICS[wp]||pic;r.pic2=pic2;QD.cur.push(r)}});
-  const Q=QS();if(!recById(Q.r)){const d=QD.cur[1]||QD.cur[0]||QD.rec[0];if(d)Q.r=d.id}
+  const Q=QS();const HR=QD.rec.find(x=>x.n&&x.n.includes(nz('الحصري')));if(HR&&!Q.hm){Q.hm=1;Q.r=HR.id}if(!recById(Q.r)){const d=HR||QD.cur[1]||QD.cur[0]||QD.rec[0];if(d)Q.r=d.id}
   if(!QD.rec.length)throw 0;QD.ok=true;QD.err=false;QD.fb=false;
   const rc=curRec();if(rc&&!rc.set.has(Q.s))Q.s=[...rc.set][0]||1;save()}).catch(()=>{useFB()}).finally(()=>{QD.busy=false;if(tab==='quran'){render();if(QS().ap&&QD.ok&&QA.paused)qLoad(true)}})}
 const wj=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
