@@ -1060,7 +1060,7 @@ function qStep(d,auto){const rc=curRec(),Q=QS();if(!rc)return;let k=Q.s;for(let 
 function pickRec(id){const Q=QS();Q.r=id;const rc=recById(id);if(rc&&!rc.set.has(Q.s))Q.s=[...rc.set][0]||1;save();qLoad(!QA.paused||Q.ap);render()}
 function pickSur(n){const Q=QS(),rc=curRec();Q.s=n;save();qLoad(!QA.paused||Q.ap);render()}
 QA.onplay=QA.onpause=QA.onloadedmetadata=QA.ontimeupdate=()=>qUI();
-QA.onerror=()=>{if(QA.src)qMsg('تعذّر تحميل الصوت، جرّب قارئًا آخر')};
+QA.onerror=()=>{const rc=curRec();if(rc&&rc.n&&rc.n.includes(nz('الحصري'))&&!rc.alt){rc.alt=1;rc.sv='https://download.quranicaudio.com/quran/mahmood_khaleel_al-husaree/';QA.dataset.u='';try{qLoad(true);return}catch(e){}}if(QA.src)qMsg('تعذّر تحميل الصوت، جرّب قارئًا آخر')};
 const PMN=['التشغيل: سورة واحدة','التشغيل: تكرار السورة','التشغيل: كل السور بلا توقف'];
 function pmGet(){const Q=QS();if(Q.pm==null)Q.pm=Q.nx?2:0;return Q.pm}
 function spGet(){return QS().sp||1}
