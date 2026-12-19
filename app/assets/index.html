@@ -5082,7 +5082,7 @@ function start(){
 function toggle(){if(st.playing){st.playing=false;try{MQA.pause()}catch(x){}ui()}else if(MQA.src&&MQA.paused&&st.k>0&&MQA.currentTime>0&&!MQA.ended){st.playing=true;try{MQA.play()}catch(x){};ui()}else start()}
 function nextReader(d){var q=MS(),w=st.playing;q.r=(q.r+d+RD.length)%RD.length;save();stop(true);rerender();if(w)start()}
 function setMode(m){var q=MS();if(q.m===m)return;q.m=m;save();var w=st.playing;stop(true);rerender();if(w)start()}
-function rerender(){try{if(typeof tab!=='undefined'&&tab==='quran')render()}catch(x){}}
+function rerender(){try{if(typeof tab!=='undefined'&&(tab==='quran'||tab==='snip'))render()}catch(x){}}
 /* ===== البطاقة ===== */
 function card(){
   var q=MS(),e=entry(0),tx=fullTxt(e)||('سورة '+SN[e.s-1]+' · الآيات '+pn(e.a)+'–'+pn(e.b));
@@ -5137,7 +5137,6 @@ var _q=pages.quran;
 pages.quran=function(){
   ensure();var h=_q.call(pages);
   var i=h.indexOf('<div class="sec a" style="--i:8">'),c=card();
-  if(h.indexOf('<div class="qsel')>=0)h=h.replace('<div class="qsel',c+'<div class="qsel');else h+=c;
   if(i>=0&&typeof QD!=='undefined'&&QD.ok){var j=h.indexOf('<div class="sec a" style="--i:8">');h=h.slice(0,j)+council()}
   setTimeout(function(){ui();fillDur();var e=entry(0);loadTxt(e).then(function(){if(!st.playing)setTx(fullTxt(e))}).catch(function(){})},60);return h};
 document.addEventListener('click',function(ev){
@@ -5147,6 +5146,11 @@ document.addEventListener('click',function(ev){
   else if(a==='nt'){var q2=MS();q2.n=!q2.n;save();try{ntSync()}catch(x){}rerender()}
   else if(a==='more'){cn.more=true;rerender()}},true);
 document.addEventListener('input',function(ev){if(ev.target&&ev.target.id==='mcs'){cn.q=ev.target.value;var g=document.getElementById('mcg');if(!g)return;rc0=curRec();var n=QS().s,qs=cn.q.trim(),l=tiles();g.innerHTML=l.length?l.map(function(r){return tileHtml(r,n,qs)}).join(''):'<div style="grid-column:1/3;text-align:center;opacity:.6;padding:14px">لا توجد نتائج</div>';fillDur()}},true);
+/* ===== نقل «من القلب» لصفحة المقتطفات ===== */
+var _sn=pages.snip;
+pages.snip=function(){ensure();var h=_sn.call(pages);
+  setTimeout(function(){try{ui();fillDur();var e=entry(0);loadTxt(e).then(function(){if(!st.playing)setTx(fullTxt(e))}).catch(function(){})}catch(x){}},60);
+  return h+card().replace('--i:1','--i:6')};
 /* ===== الإشعار اليومي ===== */
 var _bs=buildSchedule;
 buildSchedule=function(){var l=_bs();try{
