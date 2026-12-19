@@ -1037,7 +1037,7 @@ function quranPage(){
  <div class="qctl a" style="--i:5"><button data-q="pv" aria-label="السابقة">${SVV}</button><button data-q="b10" aria-label="رجوع ١٠ ثوانٍ">${SVB}</button><button class="pl" id="qpl" data-q="pl" aria-label="تشغيل">${SVP}</button><button data-q="f10" aria-label="تقديم ١٠ ثوانٍ">${SVF}</button><button data-q="nx" aria-label="التالية">${SVN}</button></div>
  ${QD.fb?'<div class="qdet a" style="--i:5;margin-top:8px">تعذّر تحميل قائمة القرّاء الكاملة، المعروض قائمة مختصرة.<br><button class="qchip" data-q="retry">إعادة المحاولة</button></div>':''}<div class="qmsg" id="qmsg">${esc(QD.msg)}</div>
  <button class="qopen a" style="--i:6" data-q="mus">فتح المصحف</button><button class="qopen alt a" style="--i:6;margin-top:10px" data-q="dl">تنزيل السور</button>
- <div class="qrow a" style="--i:7"><span>الانتقال للسورة التالية تلقائيًا</span><button class="sw ${Q.nx?'on':''}" data-q="swn" aria-label="التالية تلقائيًا"><i></i></button></div>
+ <div class="qrow a" style="--i:7;flex-wrap:wrap;gap:8px;justify-content:center"><button class="qchip" data-q="pm">${PMN[pmGet()]}</button><button class="qchip" data-q="spd">السرعة: ${AR(String(spGet()).replace('.','٫'))}×</button><button class="qchip" data-q="slp">${slLabel()}</button>${posBtn()}</div>
  <div class="qrow a" style="--i:7"><span>تشغيل تلقائي عند الفتح والاختيار</span><button class="sw ${Q.ap?'on':''}" data-q="swa" aria-label="تشغيل تلقائي"><i></i></button></div>
  <div class="sec a" style="--i:8">المشايخ<button data-q="rc">عرض الكل</button></div>
  <div class="qgal a" style="--i:9">${QD.cur.map(r=>`<button class="qg ${r.id===(rc&&rc.id)?'on':''}" data-q="pick" data-id="${r.id}">${rav(r)}<small>${esc(shortN(r.name))}</small></button>`).join('')}</div>`}
@@ -1061,7 +1061,20 @@ function pickRec(id){const Q=QS();Q.r=id;const rc=recById(id);if(rc&&!rc.set.has
 function pickSur(n){const Q=QS(),rc=curRec();Q.s=n;save();qLoad(!QA.paused||Q.ap);render()}
 QA.onplay=QA.onpause=QA.onloadedmetadata=QA.ontimeupdate=()=>qUI();
 QA.onerror=()=>{if(QA.src)qMsg('تعذّر تحميل الصوت، جرّب قارئًا آخر')};
-QA.onended=()=>{if(QS().nx)qStep(1,true);else qUI()};
+const PMN=['التشغيل: سورة واحدة','التشغيل: تكرار السورة','التشغيل: كل السور بلا توقف'];
+function pmGet(){const Q=QS();if(Q.pm==null)Q.pm=Q.nx?2:0;return Q.pm}
+function spGet(){return QS().sp||1}
+const SPD=[1,1.25,1.5,0.75];window.pmGet=pmGet;window.spGet=spGet;
+function applyRate(){const r=spGet();try{QA.defaultPlaybackRate=r;QA.playbackRate=r}catch(e){}try{window.maRate&&window.maRate(r)}catch(e){}}
+QA.addEventListener('loadstart',applyRate);QA.addEventListener('play',applyRate);
+let slT=0,slEnd=0;const SLM=[0,15,30,60];
+function slLabel(){return slEnd>Date.now()?'مؤقّت النوم: '+AR(Math.ceil((slEnd-Date.now())/6e4))+' د':'مؤقّت النوم: إيقاف'}
+function slSet(m){clearTimeout(slT);slEnd=0;if(!m)return;slEnd=Date.now()+m*6e4;slT=setTimeout(()=>{const v=QA.volume;let i=0;const f=setInterval(()=>{i++;QA.volume=Math.max(0,v*(1-i/20));if(i>=20){clearInterval(f);QA.pause();QA.volume=v;try{window.maStop&&window.maStop()}catch(e){}slEnd=0;const b=document.querySelector('[data-q=slp]');if(b)b.textContent=slLabel()}},250)},m*6e4)}
+let seekTo=null,posT=0;
+function posBtn(){const q=QS().pos;if(!q||!q.t||q.t<5)return '';return `<button class="qchip" data-q="rsm">كمّل: ${SN[q.s-1]} ${AR(Math.floor(q.t/60))}:${AR(String(q.t%60).padStart(2,'0'))}</button>`}
+QA.addEventListener('loadedmetadata',()=>{if(seekTo!=null){QA.currentTime=seekTo;seekTo=null}});
+QA.addEventListener('timeupdate',()=>{if(QA.paused||QA.currentTime<3||Date.now()-posT<5000)return;posT=Date.now();const Q=QS();Q.pos={r:Q.r,s:Q.s,t:Math.floor(QA.currentTime)};save()});
+QA.onended=()=>{const Q=QS(),pm=pmGet();Q.pos=null;if(pm===1){QA.currentTime=0;qPlay()}else if(pm===2)qStep(1,true);else qUI()};
 function recRows(f){const k=nz(f||'');return QD.rec.filter(r=>!k||r.n.includes(k)).sort((a,b)=>(!!b.wp-!!a.wp)||0).slice(0,200).map(r=>`<button class="qli ${r.id===QS().r?'on':''}" data-q="pick" data-id="${r.id}" data-s="1">${rav(r)}<b>${esc(r.name)}</b></button>`).join('')||'<div class="empty">لا نتائج</div>'}
 function openRecSheet(){openSheet(`<div class="top"><b>اختر القارئ</b><button class="link" data-q="done" style="font-weight:700">تم</button></div><label class="search glass"><i class="px i-search"></i><input id="qs" placeholder="بحث عن قارئ"></label><div class="qlist" id="ql">${recRows()}</div>`);hydrate($('sheet'))}
 function openSurSheet(){const rc=curRec();openSheet(`<div class="top"><b>اختر السورة</b><button class="link" data-q="done" style="font-weight:700">تم</button></div><div class="qlist">${SN.map((s,i)=>`<button class="qli ${i+1===QS().s?'on':''}" data-q="pg" data-id="${i+1}" ${rc&&!rc.set.has(i+1)?'style="opacity:.4"':''}><span class="no">${dg(i+1)}</span><span><b>${s}</b><small>${dg(AY[i])} آية${QD.sj&&QD.sj[i]?' · '+(QD.sj[i].revelationType==='Meccan'?'مكية':'مدنية'):''}</small></span></button>`).join('')}</div>`)}
@@ -1083,7 +1096,11 @@ function qAct(a,id,b){
  else if(a==='full'){sfx('tap');closeSheet();openFull()}
  else if(a==='mp'||a==='mn'){const Q=QS();Q.s=(Q.s-1+(a==='mn'?1:-1)+114)%114+1;save();qLoad(!QA.paused);qText(Q.s);if(tab==='quran')render()}
  else if(a==='fs+'||a==='fs-'){const Q=QS();Q.fs=Math.max(18,Math.min(48,Q.fs+(a==='fs+'?3:-3)));save();if($('mx'))$('mx').style.fontSize=Q.fs+'px'}
- else if(a==='swn'){const Q=QS();Q.nx=!Q.nx;save();sfx('tap');b.classList.toggle('on',Q.nx)}
+ else if(a==='pm'){const Q=QS();Q.pm=(pmGet()+1)%3;Q.nx=Q.pm===2;save();sfx('tap');b.textContent=PMN[Q.pm]}
+  else if(a==='spd'){const Q=QS();Q.sp=SPD[(SPD.indexOf(spGet())+1)%SPD.length];save();applyRate();sfx('tap');b.textContent='السرعة: '+AR(String(Q.sp).replace('.','٫'))+'×'}
+  else if(a==='slp'){const cur=slEnd>Date.now()?(QS().slm||0):0,nx=SLM[(SLM.indexOf(cur)+1)%SLM.length];QS().slm=nx;slSet(nx);sfx('tap');b.textContent=slLabel()}
+  else if(a==='rsm'){const Q=QS(),q=Q.pos;if(q){seekTo=q.t;Q.r=q.r;Q.s=q.s;save();qLoad(true);render()}}
+  else if(a==='swn'){const Q=QS();Q.nx=!Q.nx;save();sfx('tap');b.classList.toggle('on',Q.nx)}
  else if(a==='swa'){const Q=QS();Q.ap=!Q.ap;save();sfx('tap');b.classList.toggle('on',Q.ap);if(Q.ap&&QA.paused)qLoad(true)}
  else if(a==='retry'){QD.err=false;if(!QD.busy)loadQ();render()}
  else if(a==='done')closeSheet();else dlAct(a,id,b)}
@@ -2388,7 +2405,13 @@ const fastHtml=()=>{const f=S.fs||{},now=new Date(),tk=fastKind(now),done=!!f[TD
  const nx=fastNext(4),first=nx[0];
  const sub=tk?(done?'صمت اليوم':'اليوم: '+tk):first?(first.i===1?'غدًا: '+first.k:'القادم: '+first.k+' بعد '+AR(first.i)+' أيام'):'';
  return `<button class="card glass set a snb" data-x="fso" style="--i:6"><span>متتبّع الصيام</span><small class="mth">${sub} ${AIc(fsOpen?'up':'down')}</small></button>`+(fsOpen?`<div class="snl glass" style="flex-direction:column;align-items:stretch;gap:10px"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="chip ${done?'on':''}" data-x="fsd" aria-pressed="${done}">صمت اليوم</button></div><div class="sub" style="margin:0">هذا الشهر الهجري: <b>${AR(mc)}</b> يوم · الإجمالي: <b>${AR(all)}</b> يوم</div><div class="sub" style="margin:0">الأيام المستحبة القادمة:<br>${nx.map(x=>FDAYS[x.d.getDay()]+' '+AR(hp(x.d).day)+' · '+x.k+(x.i===0?' (اليوم)':x.i===1?' (غدًا)':'')).join('<br>')}</div><div class="sub" style="margin:0;font-size:12px">يصلك تنبيه مساء اليوم السابق. لا يُستحب الصيام في العيدين وأيام التشريق، ورمضان فريضة.</div></div>`:'')};
-const _td=pages.today;pages.today=()=>_td().replace('<div class="sec a" style="--i:7">',restCard()+snHtml()+fastHtml()+'<div class="sec a" style="--i:7">');
+/* --- تتبّع الختمة --- */
+let khOpen=false;const KHT=[2,5,10,20];
+const KH=()=>{const k=S.kh=S.kh||{};if(k.n==null)k.n=0;if(!k.t)k.t=5;if(!k.h)k.h=[];if(!k.d)k.d=0;if(!k.log)k.log={};return k};
+const khHtml=()=>{const k=KH(),pc=Math.min(100,Math.round(k.n/604*100)),td=k.log[TD]||0,rem=604-k.n,days=Math.ceil(rem/k.t),fin=new Date();fin.setDate(fin.getDate()+days);
+ const sub=`${AR(k.n)} من ${AR(604)} صفحة · ${AR(pc)}٪`;
+ return `<button class="card glass set a snb" data-x="kho" style="--i:6"><span>تتبّع الختمة</span><small class="mth">${sub} ${AIc(khOpen?'up':'down')}</small></button>`+(khOpen?`<div class="snl glass" style="flex-direction:column;align-items:stretch;gap:10px"><div style="height:10px;border-radius:6px;background:rgba(0,0,0,.1);overflow:hidden"><div style="height:100%;width:${pc}%;background:var(--red);border-radius:6px"></div></div><div class="sub" style="margin:0">قرأت اليوم: <b>${AR(td)}</b> من <b>${AR(k.t)}</b> صفحة${k.d?' · ختمات مكتملة: <b>'+AR(k.d)+'</b>':''}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="chip" data-x="kha" data-id="1">+١ صفحة</button><button class="chip" data-x="kha" data-id="5">+٥</button><button class="chip" data-x="kha" data-id="10">+١٠</button><button class="chip" data-x="kha" data-id="20">+جزء (٢٠)</button><button class="chip" data-x="khz">تراجع</button></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="chip" data-x="kht">الهدف اليومي: ${AR(k.t)} صفحات</button></div><div class="sub" style="margin:0;font-size:13px">بهذا الهدف تنتهي في حوالي ${fin.toLocaleDateString('ar',{day:'numeric',month:'long'})} (بعد ${AR(days)} يوم).</div></div>`:'')};
+const _td=pages.today;pages.today=()=>_td().replace('<div class="sec a" style="--i:7">',restCard()+snHtml()+fastHtml()+khHtml()+'<div class="sec a" style="--i:7">');
 const sw=(on,x,l)=>`<div class="card glass a set" style="--i:6;margin-top:12px"><span>${l}</span><button class="sw ${on?'on':''}" data-x="${x}" role="switch" aria-checked="${on}" aria-label="${l}"><i></i></button></div>`;
 const _st=pages.set;pages.set=()=>_st().replace('<button class="card glass a set" data-a="pcfg"',
  `${sw(isNight(),'night','الوضع الليلي')}${sw(resting(),'rest','وضع الاستراحة / العذر')}<button class="card glass a set" data-a="pcfg"`);
@@ -2396,6 +2419,10 @@ const _cl=pages.cal;pages.cal=function(){const n=owed()-(S.qd||0);return _cl.app
 $('screen').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x,id=b.dataset.id;
  if(x==='sno')snOpen=!snOpen;
   else if(x==='fso')fsOpen=!fsOpen;
+  else if(x==='kho')khOpen=!khOpen;
+  else if(x==='kht'){const k=KH();k.t=KHT[(KHT.indexOf(k.t)+1)%KHT.length];sfx('tap')}
+  else if(x==='khz'){const k=KH(),l=k.h.pop();if(l){k.n=Math.max(0,k.n-l);k.log[TD]=Math.max(0,(k.log[TD]||0)-l);sfx('undo')}}
+  else if(x==='kha'){const k=KH(),n=+id||1;k.n+=n;k.h.push(n);k.h=k.h.slice(-30);k.log[TD]=(k.log[TD]||0)+n;sfx('done');if(k.n>=604){k.d++;k.n=0;k.h=[];try{alertMe('ما شاء الله','أتممت ختمة كاملة، تقبّل الله منك.')}catch(e){}}}
   else if(x==='fsd'){const f=(S.fs=S.fs||{});f[TD]=f[TD]?0:1;sfx(f[TD]?'done':'undo')}
  else if(x==='sn'){const v=((S.sn=S.sn||{})[TD]=S.sn[TD]||{});v[id]=v[id]?0:1;sfx(v[id]?'done':'undo')}
  else if(x==='night'){S.night=isNight()?'off':'on';sfx('tap')}
@@ -2738,7 +2765,9 @@ function follow(){if(!M||MA.paused)return;requestAnimationFrame(follow);if(!M.tm
   const el=M.d.querySelectorAll(`.ay[data-n="${k.split(':')[1]}"] w`)[seg[0]-1];if(el&&el!==last){showPg(+el.parentNode.dataset.p);mark();el.classList.add('now');last=el;el.scrollIntoView({block:'center',behavior:'smooth'})}return}}
 const lab=()=>{const b=M&&M.d.querySelector('[data-m=pl]');if(b)b.textContent=MA.paused?'تشغيل':'إيقاف'};
 MA.onplay=()=>{lab();last=null;follow()};MA.onpause=lab;
-MA.onended=()=>{if(M&&QS().nx&&M.n<114)load(M.n+1,true)};
+MA.onended=()=>{if(!M)return;const pm=pmGet();if(pm===1){MA.currentTime=0;MA.play().catch(()=>{})}else if(pm===2)load(M.n%114+1,true)};
+window.maRate=r=>{MA.defaultPlaybackRate=r;MA.playbackRate=r};window.maStop=()=>MA.pause();
+['loadstart','play'].forEach(e=>MA.addEventListener(e,()=>window.maRate(spGet())));
 MA.onerror=()=>{if(M&&MA.src)msg('تعذّر تحميل الصوت، جرّب قارئًا آخر')};
 window.tlCtx={get M(){return M},MA,pick};
 if(S.onb&&S.gender)render();
