@@ -650,20 +650,20 @@ html.mono #app canvas.ax-fl.ax-fl{filter:none!important}
 html.night.night:root #app .add{background:linear-gradient(145deg,#3f9b63,#1f5a37)!important}
 </style>
 <style>.hp{display:none!important}</style><style id="qzcss">
-.qzo{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(10,14,12,.28);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);opacity:0;transition:opacity .28s;direction:rtl}
-.qzo.on{opacity:1}
-.qzc{width:min(420px,100%);max-height:86vh;overflow:auto;border-radius:26px;padding:18px;background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(236,244,240,.5));border:1px solid rgba(255,255,255,.6);box-shadow:0 24px 60px rgba(0,0,0,.28);color:#10201a;touch-action:none;will-change:transform,opacity;-webkit-user-select:none;user-select:none}
-.qzh{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;opacity:.75;margin-bottom:8px}
-.qzx{border:0;background:rgba(0,0,0,.08);width:30px;height:30px;border-radius:50%;font-size:20px;line-height:1;color:inherit}
-.qzc h3{font-size:19px;line-height:1.6;margin:6px 0 14px}
-.qzl{display:grid;gap:9px}
-.qzb{border:1px solid rgba(0,0,0,.1);background:rgba(255,255,255,.6);border-radius:16px;padding:12px 14px;font:inherit;font-size:16px;text-align:right;color:inherit}
-.qzb.ok{background:rgba(52,199,89,.28);border-color:#34c759}
-.qzb.bad{background:rgba(255,59,48,.22);border-color:#ff3b30}
-.qze{font-size:14px;line-height:1.7;margin:12px 2px 0}
-.qzd{display:none;width:100%;margin-top:12px;border:0;border-radius:16px;padding:12px;font:inherit;font-weight:700;background:#d9b45a;color:#15120a}
-.qzd.show{display:block}
-@media(prefers-color-scheme:dark){.qzc{background:linear-gradient(145deg,rgba(40,48,44,.8),rgba(24,30,27,.66));color:#eef4f0;border-color:rgba(255,255,255,.12)}.qzb{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}.qzx{background:rgba(255,255,255,.14)}}
+.wqo{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(10,14,12,.28);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);opacity:0;transition:opacity .28s;direction:rtl}
+.wqo.on{opacity:1}
+.wqc{width:min(420px,100%);max-height:86vh;overflow:auto;border-radius:26px;padding:18px;background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(236,244,240,.5));border:1px solid rgba(255,255,255,.6);box-shadow:0 24px 60px rgba(0,0,0,.28);color:#10201a;touch-action:none;will-change:transform,opacity;-webkit-user-select:none;user-select:none}
+.wqh{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;opacity:.75;margin-bottom:8px}
+.wqx{border:0;background:rgba(0,0,0,.08);width:30px;height:30px;border-radius:50%;font-size:20px;line-height:1;color:inherit}
+.wqc h3{font-size:19px;line-height:1.6;margin:6px 0 14px}
+.wql{display:grid;gap:9px}
+.wqb{border:1px solid rgba(0,0,0,.1);background:rgba(255,255,255,.6);border-radius:16px;padding:12px 14px;font:inherit;font-size:16px;text-align:right;color:inherit}
+.wqb.ok{background:rgba(52,199,89,.28);border-color:#34c759}
+.wqb.bad{background:rgba(255,59,48,.22);border-color:#ff3b30}
+.wqe{font-size:14px;line-height:1.7;margin:12px 2px 0}
+.wqd{display:none;width:100%;margin-top:12px;border:0;border-radius:16px;padding:12px;font:inherit;font-weight:700;background:#d9b45a;color:#15120a}
+.wqd.show{display:block}
+@media(prefers-color-scheme:dark){.wqc{background:linear-gradient(145deg,rgba(40,48,44,.8),rgba(24,30,27,.66));color:#eef4f0;border-color:rgba(255,255,255,.12)}.wqb{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}.wqx{background:rgba(255,255,255,.14)}}
 </style>
 <style id="huefix">
 /* وضع المصحف الكامل: نفس تدوير اللون العام للتطبيق، فتبقى الألوان كما اختارها المستخدم وتبقى الصور بألوانها */
@@ -4559,14 +4559,14 @@ const QZ=[{"c": "القرآن", "q": "كم عدد سور القرآن الكري
   const qzPick=(d,j)=>QZ[((Math.floor(+d/864e5)*2+j)*31)%QZ.length];
   function showQuiz(Q){const old=document.getElementById('qzm');if(old)old.remove();
    const opts=Q.o.map((t,i)=>({t,ok:i===0})).sort(()=>Math.random()-.5);
-   const m=document.createElement('div');m.id='qzm';m.className='qzo';
-   m.innerHTML=`<div class="qzc" role="dialog" aria-label="سؤال اليوم"><div class="qzh"><span>سؤال اليوم · ${esc(Q.c)}</span><button type="button" class="qzx" aria-label="إغلاق">×</button></div><h3>${esc(Q.q)}</h3><div class="qzl">${opts.map((o,i)=>`<button type="button" class="qzb" data-i="${i}">${esc(o.t)}</button>`).join('')}</div><p class="qze"></p><button type="button" class="qzd">تم</button></div>`;
-   document.body.appendChild(m);const card=m.querySelector('.qzc');m.classList.add('on');physIn(card);try{sfx('open')}catch(e){}
+   const m=document.createElement('div');m.id='qzm';m.className='wqo';
+   m.innerHTML=`<div class="wqc" role="dialog" aria-label="سؤال اليوم"><div class="wqh"><span>سؤال اليوم · ${esc(Q.c)}</span><button type="button" class="wqx" aria-label="إغلاق">×</button></div><h3>${esc(Q.q)}</h3><div class="wql">${opts.map((o,i)=>`<button type="button" class="wqb" data-i="${i}">${esc(o.t)}</button>`).join('')}</div><p class="wqe"></p><button type="button" class="wqd">تم</button></div>`;
+   document.body.appendChild(m);const card=m.querySelector('.wqc');m.classList.add('on');physIn(card);try{sfx('open')}catch(e){}
    let closed=false;const close=()=>{if(closed)return;closed=true;m.classList.remove('on');physOut(card);setTimeout(()=>m.remove(),800)};card._dismiss=close;let done=false;
-   m.onclick=e=>{const b=e.target.closest('.qzb');
-    if(b&&!done){done=true;const i=+b.dataset.i,all=m.querySelectorAll('.qzb');all.forEach((x,n)=>{x.disabled=true;if(opts[n].ok)x.classList.add('ok')});if(!opts[i].ok)b.classList.add('bad');
-     const e2=m.querySelector('.qze');e2.textContent=(opts[i].ok?'أحسنت. ':'الإجابة الصحيحة: '+Q.o[0]+'. ')+Q.e;m.querySelector('.qzd').classList.add('show');try{sfx(opts[i].ok?'pick':'tap')}catch(_){}return}
-    if(e.target.closest('.qzd')||e.target.closest('.qzx')||e.target===m)close()}}
+   m.onclick=e=>{const b=e.target.closest('.wqb');
+    if(b&&!done){done=true;const i=+b.dataset.i,all=m.querySelectorAll('.wqb');all.forEach((x,n)=>{x.disabled=true;if(opts[n].ok)x.classList.add('ok')});if(!opts[i].ok)b.classList.add('bad');
+     const e2=m.querySelector('.wqe');e2.textContent=(opts[i].ok?'أحسنت. ':'الإجابة الصحيحة: '+Q.o[0]+'. ')+Q.e;m.querySelector('.wqd').classList.add('show');try{sfx(opts[i].ok?'pick':'tap')}catch(_){}return}
+    if(e.target.closest('.wqd')||e.target.closest('.wqx')||e.target===m)close()}}
   function today(){const d=new Date(),k=iso(d);S.wj=S.wj||{};const sh=S.wj;
  events(d).filter(e=>e.T<=Date.now()&&Date.now()-e.T<90*6e4).forEach((e,i)=>{const id=k+'e'+i;if(!sh[id]){sh[id]=1;banner({t:e.ti,b:e.bo})}});
  QZT.forEach((h,j)=>{const T=+at(d,h[0],h[1]),zid=k+'z'+j;if(!sh[zid]&&Date.now()>=T&&Date.now()-T<3*36e5&&!document.hidden&&!document.getElementById('qzm')){sh[zid]=1;showQuiz(qzPick(d,j))}});
