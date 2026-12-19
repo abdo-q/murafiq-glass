@@ -1,7 +1,7 @@
 name: Build APK
 on:
   push:
-    branches: [main]
+    branches: [main, dl-husary]
     tags: ['v*']
   workflow_dispatch:
 permissions:
@@ -16,8 +16,16 @@ jobs:
       - name: Build + sign (debug key)
         run: ./build.sh
       - name: Publish rolling release "latest"
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete latest --yes --cleanup-tag || true
           gh release create latest dist/murafiq-glass.apk --title "Murafiq Glass (latest build)" --notes "Automatic build of the latest commit on main. Direct link: https://github.com/${{ github.repository }}/releases/latest/download/murafiq-glass.apk" --target "${{ github.sha }}"
+      - name: Publish release "husary-murattal"
+        if: github.ref == 'refs/heads/dl-husary'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete husary-murattal --yes --cleanup-tag || true
+          gh release create husary-murattal dist/murafiq-glass.apk --title "Murafiq Glass - Husary murattal default" --notes "Same code as main: Husary murattal default, red screen on audio failure." --target "${{ github.sha }}"
