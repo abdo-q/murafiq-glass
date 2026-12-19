@@ -60,7 +60,7 @@
 
     const-string v4, "relative_path"
 
-    const-string v5, "Pictures/Murafiq"
+    const-string v5, "Pictures/Wijha"
 
     invoke-virtual {v3, v4, v5}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
